@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handbook — FMZBL Studio</title>
+  <meta name="description" content="Reference for Kaos and Rebis: install steps, examples, commands and language notes.">
+  <meta property="og:title" content="Handbook — FMZBL Studio">
+  <meta property="og:description" content="Reference for Kaos and Rebis: install steps, examples, commands and language notes.">
+  <meta property="og:image" content="https://fmzbl.com/assets/studio.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://fmzbl.com/handbook.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/touch.png">
+  <link rel="preload" href="assets/fonts/inter-tight-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="site.js?v=4"></script>
+</head>
+<body class="handbook-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topline" id="page-top">
+    <a href="index.html" class="home"><img src="assets/mark.svg" alt="" width="36" height="36">FMZBL STUDIO</a>
+    <nav aria-label="Primary">
+      <a href="about.html">Studio</a>
+      <a href="firm.html">Services</a>
+      <a aria-current="page" href="open-source.html">Open source</a>
+    </nav>
+    <div class="top-actions"><button class="lang" type="button" aria-label="Switch to Spanish" title="Switch to Spanish">ES</button><button class="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></button><a class="reach" href="mailto:hello@fmzbl.com">Contact <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main id="main" class="manual">
+    <header class="intro">
+      <h1 id="page-title">Handbook</h1>
+      <div><p>Quick reference for both tools. For full walkthroughs, see the Kaos or Rebis documentation.</p><div class="actions">
+<a class="btn btn-ink" href="#start">Start here ↓</a>
+<a class="tlink" href="kaos.html">Kaos docs →</a>
+<a class="tlink" href="rebis.html">Rebis docs →</a>
+</div></div>
+    </header>
+    <div class="reading">
+      <nav aria-label="On this page" class="contents"><span>On this page</span><a href="#overview">How the two fit together</a><a href="#start">Start here</a><a href="#kaos">Kaos</a><a href="#rebis">Rebis</a><a href="#commands">Commands</a><a href="#reference">Reference</a></nav>
+      <div class="chapters"><section aria-labelledby="overview-title" class="chapter" id="overview">
+
+<h2 id="overview-title">How the two fit together</h2>
+<div class="overview-figure">
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">kaos rebis tree release.rebis</span><button class="copy" data-copy="hb-overview-tree" type="button">Copy</button></figcaption>
+<pre><code id="hb-overview-tree">Rebis
+<span class="c-rule">□</span> mediator square
+├─ <span class="c-str">○</span> "Should we ship?"
+├─ <span class="c-str">○</span> "Review the code"
+└─ <span class="c-str">○</span> "Check the tests"</code></pre>
+</figure>
+<p><a href="kaos.html#teams">Kaos coordinates agents</a> across workspaces. <a href="rebis.html#workflow">Rebis describes the work</a> they do and how their results combine. An agent's available tools depend on its permissions. Both are open source under the GNU AGPL v3 or later.</p>
+</div>
+</section>
+
+<section aria-labelledby="start-title" class="chapter" id="start">
+
+<h2 id="start-title">Start here</h2>
+<p>Each quick start gives one install command and one thing to run. Below: build both tools from source and run two examples without a model.</p>
+<div class="next-rows">
+<a class="next-row" href="kaos-start.html"><small>01 · Quick start</small><strong>Try Kaos</strong><span>Install and run →</span></a>
+<a class="next-row" href="rebis-start.html"><small>02 · Quick start</small><strong>Try Rebis</strong><span>Install and run →</span></a>
+</div>
+<div class="doc-article">
+<h3>Build Kaos</h3>
+<p>Requires stable Rust and Git. Rebis ships with Kaos.</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Build Kaos</span><button class="copy" data-copy="hb-build-kaos" type="button">Copy</button></figcaption>
+<pre><code id="hb-build-kaos">git clone https://github.com/fmzbl-studio/kaos.git
+cd kaos
+cargo build --locked --bin kaos
+./target/debug/kaos --help</code></pre>
+</figure>
+</div>
+<div class="doc-article">
+<h3>Install Rebis on its own</h3>
+<p>Requires Rust 1.89 or newer and Git.</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Install Rebis</span><button class="copy" data-copy="hb-install-rebis" type="button">Copy</button></figcaption>
+<pre><code id="hb-install-rebis">git clone https://github.com/fmzbl-studio/rebis.git
+cd rebis
+cargo install --path . --locked
+rebis --help</code></pre>
+</figure>
+</div>
+<div class="doc-article">
+<h3>Run the release example</h3>
+<p>Save <a download="" href="examples/release.rebis">release.rebis</a> to the kaos directory. Checking it and printing its tree need no model or API key.</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Check and print the tree</span><button class="copy" data-copy="hb-release-example" type="button">Copy</button></figcaption>
+<pre><code id="hb-release-example">./target/debug/kaos rebis check release.rebis
+./target/debug/kaos rebis tree release.rebis</code></pre>
+</figure>
+</div>
+<div class="doc-article">
+<h3>Add two numbers</h3>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Arithmetic</span><button class="copy" data-copy="hb-run-local" type="button">Copy</button></figcaption>
+<pre><code id="hb-run-local">printf '%s\n' '|($ 2 3)|' &gt; sum.rebis
+rebis run sum.rebis</code></pre>
+</figure>
+<p>The result is <code>5</code>. No model is involved.</p>
+</div>
+</section>
+
+<section aria-labelledby="kaos-title" class="chapter" id="kaos">
+
+<h2 id="kaos-title">Kaos</h2>
+<div class="doc-article">
+<h3>One workspace</h3>
+<p><strong>Terminal.</strong> Start <code>kaos</code> in a project. Ask where a feature lives, see which files the agent reads, and switch to <code>/code</code> when you want a change.</p>
+<p><strong>Desktop.</strong> Edit a Rebis program, check its structure and follow a live run in Runs.</p>
+<p><strong>Command line.</strong> Check a program before running it. The terminal, desktop app and CLI share one workspace and one set of settings.</p>
+</div>
+<div class="doc-article">
+<h3>Start a session</h3>
+<p>Run <code>./target/debug/kaos</code>. Use <code>/model</code> for an Ollama model or hosted provider. Try asking the agent to explain how the project handles failed requests, cite the files it reads and leave them unchanged.</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Start Kaos</span><button class="copy" data-copy="hb-kaos-session" type="button">Copy</button></figcaption>
+<pre><code id="hb-kaos-session">./target/debug/kaos
+./target/debug/kaos config path</code></pre>
+</figure>
+</div>
+<div class="doc-article">
+<h3>Open the desktop</h3>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Desktop app</span><button class="copy" data-copy="hb-kaos-desktop" type="button">Copy</button></figcaption>
+<pre><code id="hb-kaos-desktop">cargo run --locked --features visual --bin kaos -- visual</code></pre>
+</figure>
+<p>See <a href="https://github.com/fmzbl-studio/kaos#quick-start">build requirements</a> for native dependencies.</p>
+</div>
+<div class="doc-article">
+<h3>Working memory</h3>
+<p>Kaos can shorten older tool results and keep a key to retrieve the omitted details. <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/MEMDEX.md">Observation cache ↗</a></p>
+</div>
+<div class="doc-article">
+<h3>Multiverse</h3>
+<p>Coordinate workers, inspect queues and compare usage across workspaces. Open a worker to trace an individual decision. <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/UNIVERSE.md">Architecture ↗</a></p>
+</div>
+<div class="doc-article">
+<h3>Models and data</h3>
+<p>Hosted requests can send prompts, files and tool results to the provider. Review settings with <code>kaos config path</code>. Credentials are stored separately. <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/CONFIGURATION.md">Configuration ↗</a></p>
+</div>
+</section>
+
+<section aria-labelledby="rebis-title" class="chapter" id="rebis">
+
+<h2 id="rebis-title">Rebis</h2>
+<div class="doc-article">
+<h3>Sequence</h3>
+<p>Pass the answer from one prompt to the next. <a download="" href="examples/notes.rebis">notes.rebis ↓</a></p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Sequence</span><button class="copy" data-copy="hb-rebis-seq" type="button">Copy</button></figcaption>
+<pre><code id="hb-rebis-seq">(-&gt; "Summarize the diff" "Draft release notes")</code></pre>
+</figure>
+<p>The first answer becomes input to the second. This example requires at least two model calls.</p>
+</div>
+<div class="doc-article">
+<h3>Branch</h3>
+<p>The <a download="" href="examples/release.rebis">release example</a> has two branches and a mediator:</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Branch</span><button class="copy" data-copy="hb-rebis-branch" type="button">Copy</button></figcaption>
+<pre><code id="hb-rebis-branch">(<span class="c-str">["Should we ship?"]</span>
+ <span class="c-str">"Review the code"</span>
+ <span class="c-str">"Check the tests"</span>)</code></pre>
+</figure>
+<p>The brackets hold the final prompt. Each branch answers separately; the final prompt reads both results. Minimum: three calls. Supply the diff and test evidence through the host before relying on the result.</p>
+</div>
+<div class="doc-article">
+<h3>Arithmetic</h3>
+<p>Vertical bars mark numeric evaluation. Here, <code>$</code> adds the two numbers without a model call. <a download="" href="examples/sum.rebis">sum.rebis ↓</a></p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Arithmetic</span><button class="copy" data-copy="hb-rebis-local" type="button">Copy</button></figcaption>
+<pre><code id="hb-rebis-local">|($ 2 3)|</code></pre>
+</figure>
+<p>The result is <code>5</code>. No model is involved.</p>
+</div>
+<div class="doc-article">
+<h3>Decisions</h3>
+<p><code>(% C A B)</code> evaluates C and follows only the chosen branch. An exact 1 selects A and an exact 0 selects B.</p>
+</div>
+<div class="doc-article">
+<h3>Reuse</h3>
+<p><code>(~ name (x) body)</code> defines a reusable form.</p>
+</div>
+<div class="doc-article">
+<h3>Evidence</h3>
+<p><code>(? topic)</code> looks up evidence already collected in the current run.</p>
+</div>
+<div class="doc-article">
+<h3>Model routing</h3>
+<p><code>(/ model E)</code> requests a specific model for a single expression. The host configures providers and decides which models are available. A model can run on the host machine or through a remote service.</p>
+</div>
+<div class="doc-article">
+<h3>Check a model workflow</h3>
+<p>From the Rebis checkout, check the incident example and its call estimate.</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Check a workflow</span><button class="copy" data-copy="hb-rebis-workflow" type="button">Copy</button></figcaption>
+<pre><code id="hb-rebis-workflow">rebis check examples/incident.rebis
+rebis typecheck examples/incident.rebis
+rebis fmt examples/incident.rebis</code></pre>
+</figure>
+<p>The checker reports a lower bound of four calls. <a href="kaos.html#workspace">Configure a host in Kaos →</a></p>
+</div>
+</section>
+
+<section aria-labelledby="commands-title" class="chapter" id="commands">
+
+<h2 id="commands-title">Commands</h2>
+<p>Commands, grouped by tool.</p>
+<h3>Kaos</h3>
+<div class="cmd-list">
+<div class="cmd-row"><code id="cmd-kaos-help">kaos --help</code><button class="copy" data-copy="cmd-kaos-help" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-config-path">kaos config path</code><button class="copy" data-copy="cmd-config-path" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-check-release">kaos rebis check release.rebis</code><button class="copy" data-copy="cmd-rebis-check-release" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-tree-release">kaos rebis tree release.rebis</code><button class="copy" data-copy="cmd-rebis-tree-release" type="button">Copy</button></div>
+</div>
+<h3>Rebis</h3>
+<div class="cmd-list">
+<div class="cmd-row"><code id="cmd-check-incident">rebis check examples/incident.rebis</code><button class="copy" data-copy="cmd-check-incident" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-typecheck-incident">rebis typecheck examples/incident.rebis</code><button class="copy" data-copy="cmd-typecheck-incident" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-fmt-incident">rebis fmt examples/incident.rebis</code><button class="copy" data-copy="cmd-fmt-incident" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-run-sum">rebis run sum.rebis</code><button class="copy" data-copy="cmd-run-sum" type="button">Copy</button></div>
+</div>
+</section>
+
+<section aria-labelledby="reference-title" class="chapter" id="reference">
+
+<h2 id="reference-title">Reference</h2>
+<div class="ref-grid">
+<div class="ref-group">
+<h3>Kaos documentation</h3>
+<ul>
+<li><a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/MEMDEX.md">Observation cache ↗</a></li>
+<li><a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/UNIVERSE.md">Architecture ↗</a></li>
+<li><a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/CONFIGURATION.md">Configuration ↗</a></li>
+<li><a href="https://github.com/fmzbl-studio/kaos">Source and releases ↗</a></li>
+</ul>
+</div>
+<div class="ref-group">
+<h3>Rebis documentation</h3>
+<ul>
+<li><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/GUIDE.md">Guide ↗</a></li>
+<li><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/REFERENCE.md">Reference ↗</a></li>
+<li><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/STD.md">Standard library ↗</a></li>
+<li><a href="https://github.com/fmzbl-studio/rebis">Source and releases ↗</a></li>
+</ul>
+</div>
+<div class="ref-group">
+<h3>Examples</h3>
+<ul>
+<li><a download="" href="examples/release.rebis">release.rebis ↓</a></li>
+<li><a download="" href="examples/notes.rebis">notes.rebis ↓</a></li>
+<li><a download="" href="examples/sum.rebis">sum.rebis ↓</a></li>
+</ul>
+</div>
+<div class="ref-group">
+<h3>Pages</h3>
+<ul>
+<li><a href="kaos.html">Kaos →</a></li>
+<li><a href="rebis.html">Rebis →</a></li>
+<li><a href="kaos-start.html">Try Kaos →</a></li>
+<li><a href="rebis-start.html">Try Rebis →</a></li>
+<li><a href="firm.html">What we do →</a></li>
+</ul>
+</div>
+</div>
+</section></div>
+    </div>
+    <div class="more"><a href="kaos.html">Kaos <span aria-hidden="true">→</span></a><a href="rebis.html">Rebis <span aria-hidden="true">→</span></a><a href="firm.html">What we do <span aria-hidden="true">→</span></a></div>
+  </main>
+  <footer class="base">
+    <div><a href="index.html">FMZBL Studio</a><span>Montevideo, Uruguay</span></div>
+    <a href="https://github.com/fmzbl-studio">GitHub ↗</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a>
+  </footer>
+</body>
+</html>

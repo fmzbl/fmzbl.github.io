@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try Rebis — FMZBL Studio</title>
+  <meta name="description" content="Install Rebis and run your first program in three steps. You need Rust 1.89 or newer and Git.">
+  <meta property="og:title" content="Try Rebis — FMZBL Studio">
+  <meta property="og:description" content="Install Rebis and run your first program in three steps. You need Rust 1.89 or newer and Git.">
+  <meta property="og:image" content="https://fmzbl.com/assets/studio.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://fmzbl.com/rebis-start.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/touch.png">
+  <link rel="preload" href="assets/fonts/inter-tight-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="site.js?v=4"></script>
+</head>
+<body class="rebis-start-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topline" id="page-top">
+    <a href="index.html" class="home"><img src="assets/mark.svg" alt="" width="36" height="36">FMZBL STUDIO</a>
+    <nav aria-label="Primary">
+      <a href="about.html">Studio</a>
+      <a href="firm.html">Services</a>
+      <a aria-current="page" href="open-source.html">Open source</a>
+    </nav>
+    <div class="top-actions"><button class="lang" type="button" aria-label="Switch to Spanish" title="Switch to Spanish">ES</button><button class="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></button><a class="reach" href="mailto:hello@fmzbl.com">Contact <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main id="main" class="manual">
+    <header class="intro">
+      <div class="product-name"><a href="rebis.html" class="sigil rebis-link" aria-label="Open Rebis documentation"><svg class="product-mark rebis-mark" viewBox="0 0 128 128" width="96" height="96" role="img" aria-label="Rebis"><g fill="none" stroke="currentColor" stroke-width="13"><path class="r1" d="M48.07 98.63A35 35 0 1 1 72.69 82.03"/><path class="r2" d="M79.93 29.37A35 35 0 1 1 55.31 45.97"/><path class="r1-gap" pathLength="1" d="M72.69 82.03A35 35 0 0 1 48.07 98.63"/><path class="r2-gap" pathLength="1" d="M55.31 45.97A35 35 0 0 1 79.93 29.37"/></g></svg></a><h1 id="page-title">Try Rebis</h1></div>
+      <div><p>Install Rebis, run a program without a model and inspect a workflow before running it. Requires Rust 1.89 or newer and Git.</p><div class="actions">
+<a class="btn btn-ink" href="#start">Start ↓</a>
+<a class="tlink" href="rebis.html">Rebis documentation →</a>
+</div><div class="quick-install"><code id="start-install-rebis">curl -fsSL https://fmzbl.com/install/rebis.sh | sh</code><button type="button" class="copy" data-copy="start-install-rebis">Copy</button></div><p class="install-hint">Paste this into a terminal and press Enter.</p></div>
+    </header>
+    <div class="reading">
+      <nav aria-label="On this page" class="contents"><span>On this page</span><a href="#start">Three steps</a></nav>
+      <div class="chapters"><section aria-labelledby="steps-title" class="chapter" id="start">
+
+<h2 class="disp" id="steps-title">Three steps</h2>
+
+<div class="step">
+
+<div>
+<h3><span class="sr-only">1. </span>Install</h3>
+<p>Builds and installs the <code>rebis</code> command line. No third-party dependencies.</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Install Rebis</span><button class="copy" data-copy="rs-install" type="button">Copy</button></figcaption>
+<pre><code id="rs-install">git clone https://github.com/fmzbl-studio/rebis.git
+cd rebis
+cargo install --path . --locked
+rebis --help</code></pre>
+</figure>
+</div>
+</div>
+<div class="step">
+
+<div>
+<h3><span class="sr-only">2. </span>Add two numbers</h3>
+<p>No model or API key is needed. This prints <code>5</code>.</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Arithmetic</span><button class="copy" data-copy="rs-local" type="button">Copy</button></figcaption>
+<pre><code id="rs-local">printf '%s\n' '|($ 2 3)|' &gt; sum.rebis
+rebis run sum.rebis</code></pre>
+</figure>
+</div>
+</div>
+<div class="step">
+
+<div>
+<h3><span class="sr-only">3. </span>Check a workflow</h3>
+<p>From the Rebis checkout, check the bundled incident example without running it.</p>
+<figure class="exhibit">
+<figcaption class="ex-bar"><span class="tag">Check a workflow</span><button class="copy" data-copy="rs-check" type="button">Copy</button></figcaption>
+<pre><code id="rs-check">rebis check examples/incident.rebis
+rebis typecheck examples/incident.rebis</code></pre>
+</figure>
+<p><code>check</code> prints <code>ok</code>, and <code>typecheck</code> reports a lower bound of four model calls: <code>ok (fires at least 4 model calls; declare a signature with `(_ f A B)` to check one — see docs/CATEGORY.md)</code>. To run with a model, set up <a href="kaos-start.html">Kaos →</a> with a provider, then run <code>kaos rebis run examples/incident.rebis</code>. For a guided walkthrough, continue to <a href="rebis.html#task">the Rebis documentation →</a>.</p>
+</div>
+</div>
+
+</section></div>
+    </div>
+    <div class="more"><a href="handbook.html">Read the handbook <span aria-hidden="true">→</span></a><a href="kaos.html">Kaos <span aria-hidden="true">→</span></a></div>
+  </main>
+  <footer class="base">
+    <div><a href="index.html">FMZBL Studio</a><span>Montevideo, Uruguay</span></div>
+    <a href="https://github.com/fmzbl-studio">GitHub ↗</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a>
+  </footer>
+</body>
+</html>

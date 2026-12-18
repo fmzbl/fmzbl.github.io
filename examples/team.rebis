@@ -1,0 +1,3 @@
+(software-org "Parser"
+  "Keep the parser compatible with existing files."
+  "cargo test")

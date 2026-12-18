@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rebis documentation — FMZBL Studio</title>
+  <meta name="description" content="Rebis is FMZBL Studio's workflow language for AI systems: write model calls, branching and exact local decisions as an inspectable program you can check, test and run with the provider you choose.">
+  <meta property="og:title" content="Rebis documentation — FMZBL Studio">
+  <meta property="og:description" content="Rebis is FMZBL Studio's workflow language for AI systems: write model calls, branching and exact local decisions as an inspectable program you can check, test and run with the provider you choose.">
+  <meta property="og:image" content="https://fmzbl.com/assets/studio.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://fmzbl.com/rebis.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/touch.png">
+  <link rel="preload" href="assets/fonts/inter-tight-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="site.js?v=4"></script>
+</head>
+<body class="rebis-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topline" id="page-top">
+    <a href="index.html" class="home"><img src="assets/mark.svg" alt="" width="36" height="36">FMZBL STUDIO</a>
+    <nav aria-label="Primary">
+      <a href="about.html">Studio</a>
+      <a href="firm.html">Services</a>
+      <a aria-current="page" href="open-source.html">Open source</a>
+    </nav>
+    <div class="top-actions"><button class="lang" type="button" aria-label="Switch to Spanish" title="Switch to Spanish">ES</button><button class="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 0 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></button><a class="reach" href="mailto:hello@fmzbl.com">Contact <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main id="main" class="manual guide rebis">
+    <header class="intro rebis">
+      <div class="product-name"><a href="rebis.html" class="sigil rebis-link" aria-label="Open Rebis documentation"><svg class="product-mark rebis-mark" viewBox="0 0 128 128" width="96" height="96" role="img" aria-label="Rebis"><g fill="none" stroke="currentColor" stroke-width="13"><path class="r1" d="M48.07 98.63A35 35 0 1 1 72.69 82.03"/><path class="r2" d="M79.93 29.37A35 35 0 1 1 55.31 45.97"/><path class="r1-gap" pathLength="1" d="M72.69 82.03A35 35 0 0 1 48.07 98.63"/><path class="r2-gap" pathLength="1" d="M55.31 45.97A35 35 0 0 1 79.93 29.37"/></g></svg></a><p>Workflow language</p><h1 id="page-title">Rebis</h1></div>
+      <div><p>Write AI workflows as programs. Split a question across models, combine their answers and keep decisions exact, inspectable and testable before any provider is called.</p><div class="actions">
+<a class="btn btn-ink" href="rebis-start.html">Try Rebis →</a>
+<a class="tlink" href="#build">Install ↓</a>
+<a class="tlink" href="https://github.com/fmzbl-studio/rebis" rel="noopener" target="_blank">GitHub ↗</a>
+</div><div class="quick-install"><code id="hero-install-rebis">curl -fsSL https://fmzbl.com/install/rebis.sh | sh</code><button type="button" class="copy" data-copy="hero-install-rebis">Copy</button></div><p class="install-hint">Paste this into a terminal and press Enter.</p></div>
+    </header>
+    <div class="reading">
+      <nav aria-label="Rebis documentation" class="contents">
+        <span>Rebis documentation</span>
+        <a href="#why">Why Rebis</a>
+        <a href="#overview">What Rebis is and is not</a>
+        <a href="#build">Install Rebis</a>
+        <a href="#task">First task: build a release gate</a>
+        <a href="#programs">Programs, prompts and symbols</a>
+        <a href="#flow">Flow, branches and decisions</a>
+        <a href="#numbers">Exact numbers, vectors and matrices</a>
+        <a href="#macros">Macros and quotation</a>
+        <a href="#memory">Memory, context and self-reference</a>
+        <a href="#types">Types and signatures</a>
+        <a href="#runtime">Execution model, cost and failure</a>
+        <a href="#cli">Command line and stdin record</a>
+        <a href="#repl">Interactive REPL</a>
+        <a href="#hosts">Embedding in Rust</a>
+        <a href="#stdlib">Standard library</a>
+        <a href="#repo">Repository, docs and development</a>
+      </nav>
+      <div class="chapters">
+
+<section class="chapter" id="why" aria-labelledby="why-title">
+<h2 id="why-title">Why Rebis</h2>
+<p>Rebis turns an AI workflow into a readable program: sequence, branches, review steps and local decisions are visible before anything runs, and the same program works with any host or model.</p>
+<dl class="facts">
+<dt>Inspectable</dt><dd>The source is the plan. Branches, mediators and gates are explicit, so a workflow reads like code.</dd>
+<dt>Economical</dt><dd>Counting, comparisons and numeric logic run exactly with no model calls. Only written prompts go to a provider.</dd>
+<dt>Testable</dt><dd>A scripted host checks routing, failures, limits and call order before a real model is connected.</dd>
+<dt>Independent</dt><dd>No network I/O and no chosen vendor. Your host decides the provider, tools, evidence and storage.</dd>
+</dl>
+<p>Those properties matter most at the boundary between a model and a decision: a threshold, an escalation route or a review step should not depend on a model guessing arithmetic or on a provider-specific SDK. In Rebis the threshold is an exact expression, the route is a visible branch and the model call is a quoted prompt you can count before paying for it.</p>
+</section>
+
+<section class="chapter" id="overview" aria-labelledby="overview-title">
+<h2 id="overview-title">What Rebis is and is not</h2>
+<p>Rebis is a small S-expression language for describing model calls, branching, memory and local computation in one readable text file. Its source is both an execution plan, an agent hierarchy and a graph a visual host can draw. It ships as a command-line tool and a dependency-free Rust library.</p>
+<p>The central forms are small. Quoted strings are raw model prompts. Bare atoms are Lisp-like symbols. <code>~</code> defines named macro abstractions by structural substitution. <code>-&gt;</code> and <code>&lt;-</code> route actual answers between programs. <code>[M]</code> runs branches and an executable mediator over their results; <code>%</code> is a separate lazy control gate. <code>(# module)</code> imports definition-only abstractions. <code>|...|</code> performs exact deterministic work without a model call. Memory, correction, invariants, input ports, thought modes and meta-execution make long-lived and self-extending programs explicit.</p>
+<table>
+<thead><tr><th>Rebis is</th><th>Rebis is not</th></tr></thead>
+<tbody>
+<tr><td>A language and evaluator for composing model work and local decisions</td><td>A model provider, vendor SDK or network client. The evaluator performs no network I/O.</td></tr>
+<tr><td>A dependency-free Rust library with a CLI and REPL</td><td>A credential store or secret loader. It holds no credentials and reads no environment secrets.</td></tr>
+<tr><td>Host-neutral: a host supplies model access, records, inputs, modules, budgets and persistence</td><td>A tool runner or filesystem sandbox by itself. A host grants those capabilities or they do not exist.</td></tr>
+<tr><td>A source program whose call floor and structure can be checked offline</td><td>A proof that generated prose is true, or a replacement for runtime limits and host policy.</td></tr>
+</tbody>
+</table>
+<p>The host owns the seams. An <code>Oracle</code> answers model requests; a <code>Record</code> carries accepted evidence and the host-supplied context archive; an <code>Inlet</code> supplies external input and named files; a <code>ModuleResolver</code> resolves <code>#</code> imports; and runtime limits, observers and persistence wrap the run. The reference host <a href="kaos.html#overview">Kaos</a> turns its configured Claude, OpenAI, OpenRouter or Ollama model into an oracle and adds tools, visual replay and saved modules.</p>
+<p>Syntax checks, type checks, tree inspection, formatting, exact numeric decisions and scripted test runs all happen locally with no credentials and no network. A production host should set runtime limits, enforce provider timeouts and handle failures explicitly.</p>
+<p>Local examples run without a model provider; commands that would contact one are labelled, and the standalone CLI never does. Outputs shown are observed unless a caption says trimmed or illustrative.</p>
+
+<h3 id="best-of">Three attempts, one decision</h3>
+<p>Ask for a plan three times and someone still has to choose. Rebis collects three independent answers, then a deterministic judge selects the one that best round-trips onto the required concepts <code>{staged, rollback, plan}</code> without a model call.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag"><a href="examples/best-of.rebis" download>best-of.rebis ↓</a></span><button type="button" class="copy" data-copy="best-of-rebis">Copy</button></figcaption>
+  <pre><code id="best-of-rebis">(
+  (# std/spread)
+  (# std/shape)
+  (std-best-of-three staged-rollback-plan
+    (std-final-only "Write a staged rollback plan for the billing migration.")))</code></pre>
+</figure>
+<p>Check it offline and inspect how the imports expand:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell</span><button type="button" class="copy" data-copy="best-of-check">Copy</button></figcaption>
+  <pre><code id="best-of-check">rebis check examples/best-of.rebis
+rebis typecheck examples/best-of.rebis</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Tree output</span><button type="button" class="copy" data-copy="best-of-tree">Copy</button></figcaption>
+  <pre><code id="best-of-tree">Rebis
+◌ group
+├─ ⇲ import std/spread
+├─ ⇲ import std/shape
+└─ @ call std-best-of-three
+   ├─ ◇ staged-rollback-plan
+   └─ @ call std-final-only
+      └─ ○ "Write a staged rollback plan for the billing migration."</code></pre>
+</figure>
+<p><code>typecheck</code> reports the solved signatures, including <code>std-best-of-three : Spread⟨?c, ?d⟩ → ?d · free</code> and <code>std-final-only : ?g → ?g · 1 call</code>, then the floor <code>ok (5 declared, 14 inferred; fires at least 6 model calls)</code>. Imported modules re-export many helpers, so the full solve prints more signatures; these are the ones this program uses. Run it with <code>kaos rebis run examples/best-of.rebis</code>. Only written prompts reach a provider; selection stays local.</p>
+<p>The tree figure is the terminal view; when stdin is piped, <code>rebis tree</code> adds record score and line-count annotations. If <code>rebis check</code> succeeds but <code>typecheck</code> prints <code>std/</code> signatures, that is expected: imports are definition-only modules whose declarations are solved with the program. Pass a file to <code>check</code> for syntax alone; use <code>typecheck</code> for contracts and the call floor.</p>
+</section>
+
+<section class="chapter" id="build" aria-labelledby="build-title">
+<h2 id="build-title">Install Rebis</h2>
+<div class="install-primary">
+  <span class="install-badge">Recommended · one command install</span>
+  <div class="install-command"><code id="one-install">curl -fsSL https://fmzbl.com/install/rebis.sh | sh</code><button type="button" class="copy" data-copy="one-install">Copy</button></div>
+  <p class="install-hint">Paste this into a terminal and press Enter.</p>
+  <p>Installs Rust if needed, then installs the <code>rebis</code> command line. Run <code>rebis --help</code> to begin.</p>
+</div>
+<details class="install-alt">
+  <summary>Build from source</summary>
+  <p>Install Git and Rust 1.89 or newer. Rebis is a single crate with no third-party dependencies, so it builds offline. The crate is named <code>rebis-lang</code>, the library import is <code>rebis_lang</code> and the binary is <code>rebis</code>.</p>
+  <figure class="exhibit">
+    <figcaption class="ex-bar"><span class="tag">Shell · install from source</span><button type="button" class="copy" data-copy="install">Copy</button></figcaption>
+    <pre><code id="install">git clone https://github.com/fmzbl-studio/rebis.git
+cd rebis
+cargo install --path . --locked
+rebis --help</code></pre>
+  </figure>
+  <p>The checkout also contains the examples, tests, reference documents and editor helper. <code>rebis --help</code>, <code>rebis -h</code> and <code>rebis help</code> print the command summary and selected forms.</p>
+</details>
+<h3>Run a local calculation</h3>
+<p>Save this program as <code>sum.rebis</code>. Vertical bars select the exact numeric plane, where <code>$</code> adds. No model or API key is involved.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">sum.rebis</span><button type="button" class="copy" data-copy="sum-rebis">Copy</button></figcaption>
+  <pre><code id="sum-rebis">|($ 2 3)|</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell</span><button type="button" class="copy" data-copy="sum-run">Copy</button></figcaption>
+  <pre><code id="sum-run">rebis check sum.rebis
+rebis run sum.rebis</code></pre>
+</figure>
+<p>Observed output: <code>ok</code> from <code>check</code>, then <code>5</code> from <code>run</code>. The other inspection commands are <code>rebis typecheck FILE</code> for signatures and a model-call floor, <code>rebis tree 'PROGRAM'</code> for structure, <code>rebis fmt FILE</code> for canonical source and <code>rebis mandala FILE</code> for the typed circuit.</p>
+<h3>What you have now</h3>
+<p><code>rebis --help</code> works, and you have seen the CLI's two modes: exact local evaluation with <code>rebis run</code>, and inspection without execution with <code>check</code>, <code>typecheck</code>, <code>tree</code>, <code>fmt</code> and <code>mandala</code>. A prompt is inert until a host supplies an oracle; see <a href="#hosts">Embedding in Rust</a> or <a href="kaos.html#overview">Kaos</a>.</p>
+<h3>If installation fails</h3>
+<ul>
+<li><strong>Rust is too old or missing:</strong> the crate requires Rust 1.89 or newer. Check <code>rustc --version</code> and <code>cargo --version</code>; after installing Rust with <code>rustup</code>, open a new shell or add <code>$HOME/.cargo/bin</code> to <code>PATH</code> so <code>rebis</code> is found.</li>
+<li><strong>No network for the clone:</strong> the one-command installer fetches the repository with Cargo, and the source instructions start with <code>git clone</code>. Rebis has no third-party crate dependencies, so once the checkout exists, <code>cargo install --path . --locked</code> builds without downloading libraries.</li>
+<li><strong>Examples not found:</strong> commands that refer to <code>examples/incident.rebis</code> or <code>examples/best-of.rebis</code> run from the Rebis checkout. If you installed only the binary, create the small files shown in this guide in your own directory or clone the repository for the bundled examples.</li>
+<li><strong><code>rebis: command not found</code> after building:</strong> Cargo installs into <code>$HOME/.cargo/bin</code>; add that directory to <code>PATH</code>, or run the installed binary by its full path.</li>
+</ul>
+<p>To run a workflow that calls models, connect a host through <a href="#hosts">the Rust interface</a> or use <a href="kaos.html#overview">Kaos</a> with a provider configured.</p>
+</section>
+
+<section class="chapter" id="task" aria-labelledby="task-title">
+<span id="workflow"></span>
+<h2 id="task-title">First task: build a release gate</h2>
+<p>This walkthrough builds a small release gate: a reusable macro, an exact numeric decision, a lazy gate and a two-branch model workflow. The cheap decision computes locally; the expensive review runs only when the gate allows it.</p>
+<h3>1. Write and run an exact local gate</h3>
+<p>Create <code>gate.rebis</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">gate.rebis</span><button type="button" class="copy" data-copy="task-gate">Copy</button></figcaption>
+  <pre><code id="task-gate">(~ below (value limit) |([less] value limit)|)
+(% (below 3 5) |($ 5 (^ 3))| |0|)</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell</span><button type="button" class="copy" data-copy="task-gate-run">Copy</button></figcaption>
+  <pre><code id="task-gate-run">rebis check gate.rebis
+rebis typecheck gate.rebis
+rebis run gate.rebis</code></pre>
+</figure>
+<p>Observed output: <code>check</code> prints <code>ok</code>. <code>typecheck</code> prints the inferred signature and the spend line:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">typecheck output</span><button type="button" class="copy" data-copy="task-gate-typecheck">Copy</button></figcaption>
+  <pre><code id="task-gate-typecheck">  below ? : ?a → ?b  ·  free
+ok (0 declared, 1 inferred; nothing fires at the top level)</code></pre>
+</figure>
+<p><code>run</code> prints <code>2</code>. Change <code>(below 3 5)</code> to <code>(below 5 5)</code> and run again: it prints <code>0</code>. Here <code>|...|</code> is the exact numeric plane, <code>[less]</code> answers <code>0</code> or <code>1</code>, <code>^</code> negates, and <code>%</code> runs only the selected branch. The whole program runs locally with zero model calls.</p>
+<p>The comparison and arithmetic are exact, so a model cannot talk the gate into a different answer. The macro names the threshold once, and the gate makes the choice explicit. Try the false condition too, and use <code>rebis fmt gate.rebis</code> to see canonical source.</p>
+
+<h3>2. Add a model workflow</h3>
+<p>Create <code>review.rebis</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">review.rebis</span><button type="button" class="copy" data-copy="task-review">Copy</button></figcaption>
+  <pre><code id="task-review">(["Should we ship?"]
+  "Review the code"
+  "Check the tests")</code></pre>
+</figure>
+<p>The prompt in brackets is the mediator. The two branches run first and their answers feed it. Inspect the workflow offline:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · inspect the plan</span><button type="button" class="copy" data-copy="task-inspect">Copy</button></figcaption>
+  <pre><code id="task-inspect">rebis check review.rebis
+rebis typecheck review.rebis
+rebis tree '(["Should we ship?"] "Review the code" "Check the tests")'
+rebis fmt review.rebis</code></pre>
+</figure>
+<p><code>check</code> prints <code>ok</code>. <code>typecheck</code> reports <code>ok (fires at least 3 model calls; declare a signature with `(_ f A B)` to check one — see docs/CATEGORY.md)</code>. <code>tree</code> shows the mediator square with both branches:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Tree output</span><button type="button" class="copy" data-copy="task-tree-out">Copy</button></figcaption>
+  <pre><code id="task-tree-out">Rebis
+□ mediator square
+├─ ○ "Should we ship?"
+├─ ○ "Review the code"
+└─ ○ "Check the tests"</code></pre>
+</figure>
+<p>When stdin is piped to <code>rebis tree</code>, each node also carries its deterministic record score and line count; in a terminal it prints the structure above. <code>fmt</code> prints the canonical source <code>(["Should we ship?"] "Review the code" "Check the tests")</code>. None of these commands contacts a provider. <code>rebis run review.rebis</code> reports <code>OracleFailure</code> for each prompt because the local runner provides no model; it exits nonzero. Use <code>rebis run</code> for local-only programs, not programs with prompts.</p>
+
+<h3>3. Execute it and inspect the result</h3>
+<p>Rebis performs no network calls. Run the workflow locally in the live image and supply answers yourself, or use echo mode for a deterministic dry run:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · execute the workflow</span><button type="button" class="copy" data-copy="task-exec">Copy</button></figcaption>
+  <pre><code id="task-exec">printf ':echo on\n:load review.rebis\n:quit\n' | rebis repl</code></pre>
+</figure>
+<p>Echo mode answers every prompt with its own effective prompt text, so no model is called. The REPL prints <code>? Review the code</code> and <code>? Check the tests</code>, then fires the mediator with the labelled results. Output is trimmed of blank lines and repeated <code>INPUT:</code> blocks:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed output</span><button type="button" class="copy" data-copy="task-exec-out">Copy</button></figcaption>
+  <pre><code id="task-exec-out">Rebis live image · :help for commands
+rebis&gt; echo on
+rebis&gt; ? Review the code
+? Check the tests
+? Should we ship?
+INPUT:
+RESULT 1:
+Review the code
+RESULT 2:
+Check the tests
+= Should we ship?
+rebis&gt;</code></pre>
+</figure>
+<p>Run <code>rebis repl</code> interactively to answer each prompt yourself. Each firing prints <code>? prompt</code>, then waits after <code>&gt; </code> for one line; an empty line is a decline. Type a form such as <code>($ "Hello " "world")</code>, answer <code>Alice</code>, and the image prints <code>= Alice</code>. Use <code>:stats</code> to inspect compiled modules, check counts and generation, <code>:defs</code> to list definitions, <code>:show NAME</code> to print one definition and <code>:undef NAME</code> to remove it. A definition such as <code>(~ greet (who) ($ "hello " who))</code> reports <code>defined greet</code>; redefining it reports <code>redefined greet</code>.</p>
+<p>To hand the prompts to a real model, run the same file through <a href="kaos.html#overview">Kaos</a> with a provider configured:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · with Kaos</span><button type="button" class="copy" data-copy="task-kaos">Copy</button></figcaption>
+  <pre><code id="task-kaos">kaos rebis check review.rebis
+kaos rebis run --dry review.rebis
+kaos rebis run review.rebis</code></pre>
+</figure>
+<p><code>kaos rebis check</code> resolves imports strictly and checks types. <code>run --dry</code> traverses and expands the real program while every prompt returns <code>nothing</code>, which shows execution order without network access. The live run uses your configured model and may incur provider charges.</p>
+<p>When scripting the standalone REPL, echo mode keeps it silent: without <code>:echo on</code>, each model prompt reads the next line from stdin as its answer. Use <code>:echo on</code> for dry runs, or answer prompts interactively. Definitions persist across REPL forms, but records do not; see <a href="#repl">Interactive REPL</a>.</p>
+
+<h3>4. Put the pieces together</h3>
+<p>Combine the exact gate with the model workflow. The gate decides whether the review runs; when closed, no prompt is sent and the program answers locally with held text. Save this as <code>release-gate.rebis</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">release-gate.rebis</span><button type="button" class="copy" data-copy="task-workflow">Copy</button></figcaption>
+  <pre><code id="task-workflow">(
+  (~ below (value limit) |([less] value limit)|)
+  (~ review (change)
+    (-&gt; change "Review this change and list concrete risks."))
+  (% (below 3 5)
+    (["Should we ship? Compare both reports, then answer ship or hold."]
+      (review "the parser diff")
+      (-&gt; "Run the test suite" "Report pass, fail and flaky results"))
+    '"Blocked by the local release gate."))</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · inspect and dry-run the complete workflow</span><button type="button" class="copy" data-copy="task-workflow-run">Copy</button></figcaption>
+  <pre><code id="task-workflow-run">rebis check release-gate.rebis
+rebis typecheck release-gate.rebis
+rebis fmt release-gate.rebis
+rebis tree "$(cat release-gate.rebis)"
+printf ':echo on\n:load release-gate.rebis\n:quit\n' | rebis repl</code></pre>
+</figure>
+<p>Observed output: <code>check</code> prints <code>ok</code>; <code>typecheck</code> reports the inferred signatures and <code>ok (0 declared, 2 inferred; nothing fires at the top level)</code>; <code>fmt</code> prints the canonical single-line source; <code>tree</code> shows the group, both macro definitions, the gate and the square inside the open branch. The REPL dry run prints the four prompts in execution order:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed REPL output · trimmed</span><button type="button" class="copy" data-copy="task-workflow-out">Copy</button></figcaption>
+  <pre><code id="task-workflow-out">Rebis live image · :help for commands
+rebis&gt; echo on
+rebis&gt; defined below
+defined review
+? the parser diff
+? Review this change and list concrete risks.
+? Run the test suite
+? Report pass, fail and flaky results
+? Should we ship? Compare both reports, then answer ship or hold.
+= Should we ship? Compare both reports, then answer ship or hold.</code></pre>
+</figure>
+<p>The typecheck floor of zero is not a mistake: the checker prices <code>%</code> as the condition plus the cheaper branch, and the closed branch returns held text for free, so the floor is the lower bound over both paths. On the open path shown in the dry run, four model calls actually run (two in <code>review</code>, two in the test-report arrow). This is why the floor is useful for comparison but is never a bill.</p>
+<p>Now change the condition to <code>(below 5 5)</code> in <code>release-gate.rebis</code> and run it locally:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · closed gate</span><button type="button" class="copy" data-copy="task-workflow-closed">Copy</button></figcaption>
+  <pre><code id="task-workflow-closed">rebis run release-gate.rebis</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed output · with (below 5 5)</span><button type="button" class="copy" data-copy="task-workflow-closed-out">Copy</button></figcaption>
+  <pre><code id="task-workflow-closed-out">Blocked by the local release gate.</code></pre>
+</figure>
+<p>With the gate closed, <code>rebis run</code> succeeds and exits 0 without a provider; with <code>(below 3 5)</code> it reports the expected <code>OracleFailure</code> for the four prompts. You can swap branch prompts, route branches to different models, add a rescue with <code>%?</code>, or run the file through Kaos or an embedded host.</p>
+<h3>Pitfalls to remember</h3>
+<ul>
+<li><code>rebis run</code> is only for programs without model calls; use the REPL for dry runs and a host or Kaos for real prompts.</li>
+<li>A gate condition must answer with exactly one <code>0</code>-or-<code>1</code> token; words such as <code>yes</code> do not decide and emit a diagnostic.</li>
+<li>Held text such as <code>'"Blocked by the local release gate."</code> starts with a quote before the string; without it the string would be a prompt and fire.</li>
+<li>Typecheck stops at the first mismatch and exits nonzero; fix declarations before running.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="programs" aria-labelledby="programs-title">
+<h2 id="programs-title">Programs, prompts and symbols</h2>
+<p>A Rebis program is one or more expressions. Like a Lisp source file, a program may contain multiple top-level forms without a surrounding group: they share one lexical definition scope and execute in source order. Whitespace separates forms but otherwise has no meaning. A <code>;</code> outside a quoted prompt starts a comment to the end of the line and is treated as whitespace; inside a prompt it is literal text. Comments are not syntax nodes, so <code>rebis fmt</code> omits them. Multiple top-level forms still produce one program value: in the live image and orchestration the last executed form is the output, while <code>rebis run</code> prints only that final output.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Grammar</span><button type="button" class="copy" data-copy="programs-grammar">Copy</button></figcaption>
+  <pre><code id="programs-grammar">program := expr+ EOF
+expr    := primary
+primary := context | prompt | symbol | numeral | '&lt;&gt;' | "'" primary
+         | "`" primary | "," primary | "(" form ")" | "{" expr+ "}" | "|" expr+ "|"
+prompt  := quoted string
+context := "?&lt;" expr context-branch* "&gt;"
+context-branch := "&lt;" expr context-branch* "&gt;"
+form    := "~" symbol "(" symbol* ")" expr
+         | "#" module
+         | "[" expr "]" expr+
+         | "$" expr+
+         | "?" expr+ | "?~" expr | "?#" expr+
+         | "*" expr expr+ | "@" expr expr+ | "!" expr
+         | "=" symbol expr expr+
+         | "&amp;" | "&amp;:" expr
+         | "+" expr expr+
+         | "/" model expr+
+         | "^" expr | "&lt;-&gt;" expr | "&gt;-&lt;" expr
+         | ":" effort expr+
+         | "%" expr expr expr | "%?" expr expr
+         | "&lt;/&gt;" expr*
+         | "'" expr+              ; quote then whitespace: a learned function
+         | "&gt;&lt;" expr+
+         | "-&gt;" expr expr+ | "&lt;-" expr expr+
+         | symbol expr* | expr+
+model   := host-defined selector using ASCII letters, digits, '.', '-', '_', ':', '/'
+effort  := low | medium | high | max | ',' symbol
+numeral := integer | integer '/' integer    (only inside | ... |)
+comment := ';' to end of line             (whitespace; literal in prompts)</code></pre>
+</figure>
+<p>Rebis has no infix operators. <code>/</code> heads a parenthesized routing form like every other annotation on an expression. A slash inside a bare word such as <code>std/loops</code> stays part of the symbol. The structural tokens are <code>(</code> <code>)</code> <code>[</code> <code>]</code> <code>{</code> <code>}</code> <code>|</code> <code>~</code> <code>#</code> <code>'</code> <code>`</code> <code>,</code> <code>$</code> <code>?</code> <code>?~</code> <code>?&lt;</code> <code>?#</code> <code>&gt;</code> <code>!</code> <code>*</code> <code>=</code> <code>&amp;</code> <code>&amp;:</code> <code>+</code> <code>@</code> <code>^</code> <code>%</code> <code>%?</code> <code>&lt;&gt;</code> <code>&lt;/&gt;</code> <code>&gt;&lt;</code> <code>-&gt;</code> <code>&lt;-</code> <code>;</code> and the double quote.</p>
+
+<h3>Prompts and symbols</h3>
+<p>Only a quoted string fires a model call. Everything inside the quotes belongs to the prompt: spaces, punctuation, casing, newlines, tabs and carriage returns; escaped quotes and backslashes are supported. A prompt is opaque text. When an arrow or mediator supplies data, the runtime appends an <code>INPUT:</code> section to the effective prompt; it never interpolates or rewrites the quoted source text. Accepted answers are labelled <code>RESULT 1:</code>, <code>RESULT 2:</code> and so on in execution order when a mediator receives them. Those labels are transport, not variables reachable from source.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Prompts</span><button type="button" class="copy" data-copy="programs-prompts">Copy</button></figcaption>
+  <pre><code id="programs-prompts">"Inspect the parser and identify the first incorrect state"
+"Fix parser.rs: preserve UTF-8, brackets, and quoted text"</code></pre>
+</figure>
+<p>A bare atom is a symbol and is never sent to a model. Symbols name macros, lexical parameters and modules. Thus <code>target</code> is a symbol while <code>"target"</code> is a model prompt. Unquoted prose such as <code>(Inspect the parser)</code> is parsed as a call to macro <code>Inspect</code> with arguments, not as a prompt.</p>
+<p>An oracle may decline: returning no value, or the exact text <code>nothing</code> compared without case, is a refusal. Refusals stay visible in the firing trace but arrows and mediators drop them rather than forwarding them as answers. A provider error is not a refusal; it becomes an <code>OracleFailure</code> diagnostic.</p>
+
+<h3>Held text, quote and lists</h3>
+<p><code>'"…"</code> is held text: a quoted prompt that is not asked. Executed, it answers its own characters; interpolated, it contributes them without quotes; it never fires. A <code>'</code> before any expression marks syntax as data. A quoted group is a list, <code>'()</code> is the empty list, and a quote is also a value that a name can hold and call later.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Text, quote and lists</span><button type="button" class="copy" data-copy="programs-quote">Copy</button></figcaption>
+  <pre><code id="programs-quote">(= plan '(-> "Investigate" "Write it up")
+   ((plan) ($ "That was produced by: " plan)))</code></pre>
+</figure>
+<p>Calling <code>(plan)</code> executes the held arrow, so the two prompts fire; the final <code>$</code> fires once with the held syntax rendered as text. In <code>rebis repl</code> with <code>:echo on</code>, the trimmed transcript is:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed REPL output · trimmed</span><button type="button" class="copy" data-copy="programs-quote-out">Copy</button></figcaption>
+  <pre><code id="programs-quote-out">? Investigate
+? Write it up
+? That was produced by: (-&gt; "Investigate" "Write it up")
+= That was produced by: (-&gt; "Investigate" "Write it up")</code></pre>
+</figure>
+<p>To compose text without firing anything, keep it as an argument to another prompt or quote it; an executable <code>$</code> is itself a prompt where it sits.</p>
+<p>Holding syntax costs nothing; calling the name runs it, which is <code>eval</code> without a separate operator. Lists are read by the existing operators: <code>$</code> appends, <code>^</code> reverses, <code>+</code> puts a prefix before every element and <code>|([count] '(4 9 2))|</code> counts. <code>,</code> spreads a list into call arguments and gathers remaining arguments in a parameter list such as <code>(~ first (a ,more) a)</code>. Text may fill a hole in syntax, but text never becomes structure: a name bound to a model's answer and called is an undefined macro, not executed source.</p>
+
+<h3>Composition with <code>$</code></h3>
+<p><code>($ A B …)</code> interpolates its operands into one string and yields that string. Nothing nested inside <code>$</code> fires or executes. A prompt contributes its characters; a symbol contributes its name or bound value; a macro call contributes its expanded text rather than firing; a nested <code>$</code> contributes its assembled text; held text contributes its characters; quoted syntax and numeric quantities render as text. The assembled string is itself a prompt in the position where the <code>$</code> sits, so it fires there once. <code>$</code> is an operator, not in-string interpolation, so a <code>$</code> inside a quoted prompt is ordinary text.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">String composition</span><button type="button" class="copy" data-copy="programs-compose">Copy</button></figcaption>
+  <pre><code id="programs-compose">(~ era () '"the streaming era")
+(~ case (self rival)
+  ($ "Make the case that " self " beats " rival " in hip-hop during " (era) "."))
+(["Deliver the verdict: who has the greater legacy, and why?"]
+  (case "Jay-Z" "Kanye West")
+  (case "Kanye West" "Jay-Z"))</code></pre>
+</figure>
+<p>Variables are macro parameters. Reusing a text value costs nothing and creates no extra firing. A computed model answer reaches a later prompt as <code>INPUT:</code> through an arrow, or by binding it with <code>=</code> and using the name where a value flows. <code>$</code> builds text; <code>-&gt;</code> carries results.</p>
+<p><code>(?# A …)</code> interpolates like <code>$</code> and reads the text for its items: numbered or bulleted lines when there are any (<code>1.</code> <code>1)</code> <code>(1)</code> <code>-</code> <code>*</code> <code>+</code> <code>•</code>), otherwise every non-blank line. It answers a list of held text items that never fire, so a model's list can be spread, framed, counted and fanned out for free. Bind a model's answer with <code>=</code> first, then use <code>(?# name)</code>.</p>
+<h3>Practice and pitfalls</h3>
+<p>This dry run uses echo mode so the prompt is answered with its own effective text; the numeric product crosses into the prompt as <code>6</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · text composition dry run</span><button type="button" class="copy" data-copy="programs-practice">Copy</button></figcaption>
+  <pre><code id="programs-practice">printf ':echo on\n($ "keep it under " |([product] 2 3)| " lines")\n:quit\n' | rebis repl</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed output · trimmed</span><button type="button" class="copy" data-copy="programs-practice-out">Copy</button></figcaption>
+  <pre><code id="programs-practice-out">? keep it under 6 lines
+= keep it under 6 lines</code></pre>
+</figure>
+<p>Common mistakes to watch for:</p>
+<ul>
+<li><strong>Bare words are symbols, not text.</strong> <code>(Inspect the parser)</code> calls macro <code>Inspect</code>; quote prompts. Join text and values with <code>$</code>.</li>
+<li><strong><code>$</code> inside a quoted prompt is ordinary text.</strong> Interpolation uses <code>$</code> or <code>+</code> around the prompt.</li>
+<li><strong>A computed answer travels by <code>-&gt;</code> or <code>=</code>.</strong> A prompt nested inside <code>$</code> is inert and does not fire.</li>
+<li><strong>Model text never becomes structure.</strong> Calling a name bound to model text raises <code>UndefinedMacro</code>; only <code>&gt;&lt;</code> runs generated code.</li>
+<li><strong><code>rebis fmt</code> drops comments and normalizes whitespace.</strong> Keep comments in your source, not formatted output.</li>
+</ul>
+
+
+<h3>Bindings with <code>=</code></h3>
+<p><code>(= name A body …)</code> runs <code>A</code> once, binds its answer to <code>name</code>, then runs the body forms with that name available. It is the only way to mention one answer more than once without running its producer again; a bound name is free to reuse.</p>
+<ul>
+<li>The value fires once where the binding is written; the body may mention the name any number of times.</li>
+<li>The value cannot see its own name, so <code>(= x (f x) …)</code> reads the enclosing <code>x</code> and is never accidentally recursive.</li>
+<li>A declined value emits <code>UnboundValue</code> and the body still runs with the name standing for nothing, so the body can test the absence.</li>
+<li>A bound name carries a type inferred from the value, checked wherever the body uses it. Macro parameters are syntax and are not checked the same way.</li>
+<li>Several body forms are one body, grouped as under <code>+</code> and <code>&amp;</code>. A bound name also interpolates inside <code>$</code>.</li>
+</ul>
+<p>Inside a macro body, names the body binds with <code>=</code> are private to that expansion and cannot capture a caller's name; <code>it</code> is the documented exemption. <code>^</code> inverts syntax, not bound values: write <code>(= n (^ (step v)) (judge n))</code>, not <code>(= n (step v) (judge (^ n)))</code>.</p>
+
+<h3>Routing, thinking, effort and framing</h3>
+<p><code>(/ selector E)</code> routes every model call in <code>E</code> through a host-defined model selector, for example <code>(/ ollama:qwen4:4b "Summarize locally")</code> or <code>(/ claude:opus5 (-&gt; "Research" "Decide"))</code>. The binding is lexical: it is inherited by calls anywhere below, nested bindings override their parent, and completing the subtree restores the parent. It adds no call, changes no returned value and adds no graph node. The selector is opaque to Rebis, which validates only a safe ASCII selector; the host decides which names exist and may refuse a computed selector. A written selector is a person's choice; a selector supplied by a run through <code>(/ ,name E)</code> may be checked by <code>Oracle::permits_model</code> and refused with a <code>ModelRefused</code> diagnostic while the run continues under the ambient route.</p>
+<p><code>(&lt;-&gt; A)</code> asks for reasoning and keeps it in a context separate from the record, so only the answer becomes evidence. <code>(&gt;-&lt; A)</code> closes deliberation, which matters for reasoning models that share one budget between thinking and answering. Both take exactly one expression; group several with <code>( )</code>. Both are lexical over the subtree, override outer wrappers, and cost exactly what their body costs; prompts are byte-identical. An inner wrapper overrides an outer one.</p>
+<p><code>(: level A …)</code> sets effort for its body: <code>low</code>, <code>medium</code>, <code>high</code> or <code>max</code>, and only those. <code>(: ,name A)</code> takes the rung from a run value; a refused or non-rung value emits a diagnostic and the body still runs at the ambient effort. Effort and thought modality are orthogonal: <code>(: max (&lt;-&gt; A))</code> thinks hard and keeps the reasoning apart; where they conflict, <code>&gt;-&lt;</code> wins because it asked for no deliberation. Effort changes how much work is asked for, never which calls run or what prompts say.</p>
+<p><code>(+ context body …)</code> puts <code>context</code> in front of every prompt in <code>body</code>. The context interpolates like a <code>$</code> operand and fires nothing, is read once where the <code>+</code> is written, accumulates outermost first when nested, and does not enter the record. A prompt inside receives the framing, then its own text, then any <code>INPUT:</code>. Attachments from <code>&amp;:</code> are in scope inside the framing.</p>
+<p><code>(&amp;)</code> obtains a value with no source named from the host inlet; a host may block until input arrives, which makes <code>&amp;</code> the language's stop-and-wait input. <code>(&amp;: source)</code> obtains a value the program named; a host grants file reads only by implementing <code>Inlet::load</code>, and the default grants nothing. Neither fires a model. Bind and frame them with <code>=</code> and <code>+</code> because there are no port names. A text file's value is its contents; a picture's value is its name with bytes carried as an attachment beside the prompt. Unavailable input emits <code>InputUnavailable</code> and the program continues.</p>
+</section>
+
+<section class="chapter" id="flow" aria-labelledby="flow-title">
+<h2 id="flow-title">Flow, branches and decisions</h2>
+<p>Rebis makes order explicit with the arrow, mediator square and gate. Arrows sequence answers, squares gather independent branches and gates choose a branch lazily; a square is never a substitute for a conditional.</p>
+<h3>Groups and sequencing</h3>
+<p>Parentheses are a structural and abstraction boundary. A group runs its children in source order; children execute one abstraction level above the containing node. A group is not an implicit pipeline: sibling prompts run independently and if answers must flow, use an arrow. Definitions (<code>~</code>, <code>#</code>) inside a group are registered before that group's executable forms run. Nested groups remain meaningful even with one expression.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Group</span><button type="button" class="copy" data-copy="flow-group">Copy</button></figcaption>
+  <pre><code id="flow-group">(
+  "Inspect the parser"
+  "Inspect the tokenizer"
+  "Inspect the tests")</code></pre>
+</figure>
+<p><code>(.)</code> is the free identity: it fires nothing and answers whatever input it was handed, including absence. It is the neutral element of <code>-&gt;</code> and is the mediator that gathers all branch results unchanged: <code>[(.)]</code>.</p>
+
+<h3>Arrows <code>-&gt;</code> and <code>&lt;-</code></h3>
+<p><code>(-> A B …)</code> sends actual answers left to right. The accepted answer of each stage becomes the next stage's <code>INPUT:</code>. The arrow itself never calls a model; only the prompts or calls at its stages do. The value of the whole expression is the last stage. <code>(&lt;- A B …)</code> expresses the same relationship with the consumer written first: <code>(-> A B) = (&lt;- B A)</code>, the right operand runs first and flows into the left, and the value is the left operand. Arrows need at least two operands; a one-operand arrow is a syntax error.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Arrows</span><button type="button" class="copy" data-copy="flow-arrows">Copy</button></figcaption>
+  <pre><code id="flow-arrows">(->
+  "Reproduce the bug"
+  "Trace the failing execution path"
+  "Write a root-cause report")
+
+(&lt;-
+  "Write a root-cause report"
+  "Trace the failing execution path")</code></pre>
+</figure>
+<p>Nested arrows execute normally. The pinned-deliverable idiom writes the deliverable's wording first with <code>&lt;-</code> so the shape a later mediator judges is the goal that was written, not whatever a pipeline's tail happened to say. <code>$</code> builds text; arrows transport computed answers.</p>
+<p><code>(^ E)</code> is a pure, involutive orientation dual of syntax: it recursively exchanges <code>-&gt;</code> and <code>&lt;-</code> while preserving written operand order. Applying it twice returns exactly <code>E</code>. It maps through groups, squares, quotes and unquotes, leaves atoms, imports, macro definitions and all of <code>$</code> and <code>?</code> fixed, and expands a macro call before inverting the graph it returns. It does not reverse the meaning of natural-language instructions in prompts.</p>
+
+<h3>Mediator squares <code>[]</code></h3>
+<p>The square form is <code>([M] A B …)</code>. <code>M</code> is executable Rebis code and the remaining expressions are branches. Execution is ordered:</p>
+<ol>
+<li>Every branch runs, in source order.</li>
+<li>Absent answers and the refusal <code>nothing</code> are dropped.</li>
+<li>Accepted answers are labelled <code>RESULT 1</code>, <code>RESULT 2</code>, and so forth in execution order.</li>
+<li><code>M</code> executes with those results as its <code>INPUT:</code>.</li>
+<li>The mediator's result is the square's value.</li>
+</ol>
+<p>There is no hidden mediator prompt. A square needs exactly one mediator expression and at least one branch. The mediator can be a prompt, a whole program, an arrow chain, a nested square or a macro call. Squares nest freely.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Mediator square</span><button type="button" class="copy" data-copy="flow-square">Copy</button></figcaption>
+  <pre><code id="flow-square">(["Combine the reports into one verified conclusion"]
+  "Inspect the implementation"
+  "Run the relevant tests"
+  "Search for related regressions")
+
+([(->
+    "Compare every branch result"
+    (&lt;-
+      "Resolve contradictions"
+      "Check each claim against the supplied evidence")
+    "Write the final decision")]
+  "Inspect the code"
+  "Trace the failure"
+  "Run the tests")</code></pre>
+</figure>
+<p>Branches are semantically unordered and mutually isolated: no branch can observe a sibling's answers or definitions. Under <code>orchestrate_parallel</code> (used by Kaos) they evaluate concurrently, bounded by <code>RuntimeLimits::with_max_concurrency</code> (default 4). Branch answers, events and <code>RESULT n</code> labels always merge in source order, so the result is deterministic regardless of schedule. A bound of 1 reproduces sequential evaluation exactly. Arrows, groups and <code>%</code> conditions are always sequential.</p>
+<p>A mediator of <strong>pure symbols</strong> fires no model: the calculus judges deterministically. Each accepted answer is reflected to its content tokens and round-tripped onto the mediator's tokens through the answers' own record; the best round-trip wins, ties resolve to source order, an answer that cannot round-trip is refused, and if every answer is refused the square yields nothing. Spell the mediator as a single hyphenated symbol; the tokenizer splits <code>verified-root-cause</code> into tokens, while a multi-word head like <code>(check value)</code> parses as an ordinary call.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Deterministic mediation</span><button type="button" class="copy" data-copy="flow-symbol-mediator">Copy</button></figcaption>
+  <pre><code id="flow-symbol-mediator">([verified-root-cause]
+  "Trace the failure backward from the symptom"
+  "Inspect recent changes for the earliest wrong state")</code></pre>
+</figure>
+<p><code>(&gt;&lt; …)</code> is an ordinary expression, so it may fill a mediator bracket as <code>[(>< …)]</code>. The mediator's own firing answers with Rebis, which is parsed and run, so a judge can write and run a program instead of only choosing in prose. The branches' <code>RESULT n</code> transport still reaches the generated program's firing as <code>INPUT:</code>.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Generative mediator</span><button type="button" class="copy" data-copy="flow-generative">Copy</button></figcaption>
+  <pre><code id="flow-generative">([(>< "Decide which result is correct and write a program that returns it")]
+  "Inspect the code"
+  "Trace the failure")</code></pre>
+</figure>
+<p>A host may also claim a pure-symbol mediator by name through <code>Oracle::mediate</code>. It receives only the mediator word and accepted branch answers, fires nothing, and returns <code>Mediation::Declined</code>, <code>Chose</code>, <code>Refused</code> or <code>Failed</code>. Hosted judgements are documented in <a href="#hosts">Embedding in Rust</a>.</p>
+
+<h3>The binary gate <code>%</code></h3>
+<p><code>(% condition when-one when-zero)</code> is the core lazy flow-control form with exactly three operands. It evaluates the condition first; the final answer must contain exactly one <code>0</code>-or-<code>1</code> token, with non-alphanumeric characters trimmed from the ends of each whitespace-separated word. <code>1</code> selects the second operand and <code>0</code> selects the third; only the selected continuation expands and executes. The unselected branch never runs and costs nothing. A token is matched exactly, so <code>0</code>, <code> 1 </code>, <code>0.</code>, <code>**1**</code> and <code>The correct result is 0.</code> decide, while <code>10</code>, <code>1.000</code> and <code>0/1</code> do not. Words such as <code>Yes</code> do not decide; negation is not detected, so <code>The answer is not 1.</code> decides <code>1</code>. No verdict token emits <code>InvalidCondition</code>; several emit <code>AmbiguousCondition</code>; both run neither branch. <code>[]</code> is never conditional: it always runs all branches before mediation.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Lazy gate</span><button type="button" class="copy" data-copy="flow-gate">Copy</button></figcaption>
+  <pre><code id="flow-gate">(% (ready task)
+   (ship task)
+   (hold task))</code></pre>
+</figure>
+<p>The embedded <code>std/control</code> module builds <code>std-if</code>, <code>std-when</code>, <code>std-unless</code> and <code>std-guard</code> on <code>%</code>; <code>std-binary</code> wraps a condition with a prompt that asks for one exact <code>0</code>/<code>1</code> token, and the core gate still validates the answer. Because <code>%</code> is lazy, a recursive macro can call itself in the unselected branch and terminate when the stop condition selects the base case.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Loop with a recursive macro</span><button type="button" class="copy" data-copy="flow-loop">Copy</button></figcaption>
+  <pre><code id="flow-loop">(
+  (~ improve (current)
+    (-&gt; current "Improve this implementation once."))
+  (~ finished (current)
+    (-&gt; current "Is it finished? Answer exactly 0 or 1."))
+  (~ loop (current step stop)
+    (% (stop current)
+      current
+      (loop (step current) step stop)))
+  (loop "The original implementation" improve finished))</code></pre>
+</figure>
+
+<h3>Invariants <code>@</code></h3>
+<p><code>(@ check A …)</code> applies <code>check</code> to every arrow inside its body, at any depth, including arrows inside macros the body calls. After each stage the check receives both sides as <code>RESULT 1</code> (what flowed in) and <code>RESULT 2</code> (what the stage answered) and must answer with exactly one <code>0</code>-or-<code>1</code> token, read like a <code>%</code> condition. A refusal stops the scope and answers nothing; invariants do not apply inside their own check. Cost is one check per arrow (zero if there are no arrows), and a check behind <code>std/seam</code>'s input port can be free.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Invariant across a chain</span><button type="button" class="copy" data-copy="flow-invariant">Copy</button></figcaption>
+  <pre><code id="flow-invariant">(@ balanced (-&gt; molecule (add-group) (protect) (couple)))</code></pre>
+</figure>
+
+<h3>Rescue <code>%?</code> and close <code>&lt;/&gt;</code></h3>
+<p><code>(%? attempt repair)</code> chooses on whether there was an answer at all. <code>attempt</code> runs; if it answered, that is the answer and the repair never runs. If it answered nothing — a refused gate, an unbound value, a generator that wrote nonsense, a model that declined — the repair runs with the diagnostics the attempt raised as its <code>INPUT:</code>, so it reads the failure it repairs. When the attempt declined without a diagnostic, the repair receives the input the attempt was given, which makes <code>(%? (.) seed)</code> read as what was handed in, or a seed. Caught diagnostics are handled: they leave the run's diagnostics and appear as a <code>Rescued</code> event. A close or a refused invariant is not a failure and passes through. The attempt and repair must answer the same kind of thing. Cost is the attempt plus the repair at most; the checker's floor counts the attempt alone.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Rescue</span><button type="button" class="copy" data-copy="flow-rescue">Copy</button></figcaption>
+  <pre><code id="flow-rescue">(%? (&gt;&lt; "Write the migration")
+    (-&gt; "That program failed. Write a safer one." (.)))
+
+(%? (fragile) (.))        ; answer the failure itself, firing nothing more</code></pre>
+</figure>
+<p><code>(&lt;/&gt; A …)</code> runs its operands as a group, answers with that value and ends the innermost enclosing <code>{ }</code> space, or the whole run when there is none. Nothing written after it inside that boundary runs. <code>(&lt;/&gt;)</code> closes with nothing. A close inside a macro closes the caller's boundary; a close inside a square branch ends the square and the first close in source order wins; a <code>{ }</code> catches every close inside it and its own continuation runs. A close fires nothing of its own, so it can only lower what a program spends. Together with <code>(.)</code>, which answers the input re-entry handed in, <code>&lt;/&gt;</code> makes a self-reentering loop with state and an explicit exit:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Loop by re-entry and close</span><button type="button" class="copy" data-copy="flow-close-loop">Copy</button></figcaption>
+  <pre><code id="flow-close-loop">(= draft (%? (.) "Write the first draft")
+   (% (-&gt; draft "Is this finished? 1 or 0")
+      (&lt;/&gt; draft)
+      (-&gt; draft "Improve it once" &lt;&gt;)))</code></pre>
+</figure>
+<h3>Practice and pitfalls</h3>
+<p>See the gate work without a provider. Save a one-line program and run it twice, changing the comparison:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">gate-num.rebis</span><button type="button" class="copy" data-copy="flow-gate-file">Copy</button></figcaption>
+  <pre><code id="flow-gate-file">(% |([less] 3 5)| |2| |0|)</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell</span><button type="button" class="copy" data-copy="flow-gate-run">Copy</button></figcaption>
+  <pre><code id="flow-gate-run">rebis check gate-num.rebis
+rebis run gate-num.rebis</code></pre>
+</figure>
+<p><code>check</code> prints <code>ok</code> and <code>run</code> prints <code>2</code>. Replace <code>([less] 3 5)</code> with <code>([less] 5 5)</code> and <code>run</code> prints <code>0</code>; the unselected branch is never evaluated. <code>(% C A B)</code> evaluates <code>C</code>, then expands only the selected branch, so the other branch's prompts never fire.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong><code>[]</code> is eager.</strong> Every branch runs before mediation. Use <code>%</code> for lazy choices and <code>[]</code> for independent work.</li>
+<li><strong>An arrow needs at least two operands.</strong> <code>(-> "one")</code> is a syntax error; arrows and groups are sequential.</li>
+<li><strong>A gate condition must be one <code>0</code> or <code>1</code> token.</strong> <code>yes</code>, <code>10</code> and <code>0/1</code> do not decide. No token gives <code>InvalidCondition</code>, several give <code>AmbiguousCondition</code>, and neither branch runs.</li>
+<li><strong>Squares drop <code>nothing</code> answers.</strong> <code>RESULT</code> numbers follow accepted answers in execution order; deterministic ties resolve to source order.</li>
+<li><strong><code>^</code> swaps <code>-&gt;</code> and <code>&lt;-</code> in syntax.</strong> It does not undo a model call or reverse prompt meaning. <code>%?</code> repairs an attempt that answers nothing; <code>&lt;/&gt;</code> ends the innermost <code>{ }</code> or run, or the square inside a branch.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="numbers" aria-labelledby="numbers-title">
+<h2 id="numbers-title">Exact numbers, vectors and matrices</h2>
+<p>The numeric plane carries exact rationals, complex-like turned quantities, vectors and matrices without model calls. Thresholds, budgets, counts, linear algebra and measurements belong in exact local code, not a model's arithmetic.</p>
+<p><code>| … |</code> is the numeric plane. Inside it values are quantities and every operator means what its abstract sense becomes when applied to one. Quantities are exact integers, rationals and turned quantities, never floating point: <code>|($ 1/3 1/3 1/3)|</code> is exactly <code>1</code>. Normal numeric forms fire no model calls, so counting, comparisons, folding and linear algebra are free. (<code>&gt;&lt;</code> remains the one form that must fire to produce a program.)</p>
+<table>
+<thead><tr><th>Operator</th><th>In the numeric plane</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>$</code></td><td>addition, entrywise over many; the monoid operation</td><td><code>|($ 2 3)|</code> is <code>5</code></td></tr>
+<tr><td><code>^</code></td><td>negation / inverse, still an involution</td><td><code>|($ 10 (^ 3))|</code> is <code>7</code></td></tr>
+<tr><td><code>[M]</code></td><td>fold with mediator <code>M</code>; one extent is itself many</td><td><code>|([max] 3 9 4)|</code> is <code>9</code></td></tr>
+<tr><td><code>/</code></td><td>the regime or modulus: <code>(/ modulus value)</code> gives <code>value mod modulus</code></td><td><code>|(/ 9 38)|</code> is <code>2</code></td></tr>
+<tr><td><code>+</code></td><td>framing: shifts every quantity written in scope</td><td><code>|(+ 10 ([sum] 1 2 3))|</code> is <code>36</code></td></tr>
+<tr><td><code>%</code></td><td>unchanged; comparisons answer <code>0</code> or <code>1</code></td><td><code>|([less] 2 3)|</code> is <code>1</code></td></tr>
+<tr><td><code>=</code> <code>?</code> <code>!</code> <code>-&gt;</code> <code>~</code></td><td>same meanings over quantities</td><td><code>|(= x 5 ($ x x))|</code> is <code>10</code></td></tr>
+</tbody>
+</table>
+<p>Overflow, division by zero and a regime of zero are diagnostics rather than saturated or wrong values. Text becomes a quantity only through an explicit crossing; a bare prompt inside the plane is reported as a <code>Quantity</code> diagnostic rather than given a default reading. A value crossing out renders as its decimal or fraction form and reads back in, so the planes compose: <code>(= n |($ 2 3)| |($ n 1)|)</code> is <code>6</code>, and <code>($ "keep it under " |([product] 2 3)| " lines")</code> makes the prompt <code>keep it under 6 lines</code> with no extra call.</p>
+
+<h3>The quarter turn</h3>
+<p><code>^</code> is a half turn because negating twice is the identity, so the plane also has <code>i</code>, whose square is <code>^1</code>. It needs no new operator: <code>$</code> assembles and <code>[product]</code> multiplies.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Turned quantities</span><button type="button" class="copy" data-copy="numbers-turn">Copy</button></figcaption>
+  <pre><code id="numbers-turn">|([product] i i)|                          -1
+|($ 2 ([product] 3 i))|                    2+3i
+|([norm] ($ 3 ([product] 4 i)))|           25
+|([conjugate] ($ 2 ([product] 3 i)))|      2-3i
+|([flat] ($ 2 ([product] 3 i)))|           2
+|([turned] ($ 2 ([product] 3 i)))|         3
+|([reciprocal] ($ 1 i))|                   1/2-1/2i</code></pre>
+</figure>
+<p>A flat quantity behaves as before and a cancelled turn prints without <code>+0i</code>. Division goes through the conjugate, so turned denominators stay exact. Magnitudes use <code>[norm]</code> (always exact) and <code>[abs]</code> when the square root is exact; an irrational magnitude is refused rather than rounded. There is no order on turned quantities, so <code>[less]</code>, <code>[more]</code>, <code>[max]</code>, <code>[min]</code> and <code>/</code> are diagnostics on them; <code>[same]</code> is structural. A bound name <code>i</code> wins over the numeral, and words ending in <code>i</code> are ordinary names. This turned quantity is unrelated to the imaginary memory space <code>{ }</code>.</p>
+
+<h3>Vectors, matrices and extents</h3>
+<p>A value in the plane may be many quantities. A quoted list is a vector, a list of quoted lists is a matrix: <code>'(1 2 3)</code> is an extent while <code>(1 2 3)</code> is a group answering its last. Every operator extends in the way that keeps its laws: <code>$</code> adds side by side, <code>^</code> negates entrywise, <code>/</code>, <code>[round]</code> and the turn reach leaves, and a fold given one extent converges it. <code>[product]</code> is the product the shapes mean: a lone quantity scales, two vectors contract to an inner product, a matrix and a vector give an image, and two matrices compose. <code>[reciprocal]</code> is its inverse, so it is the matrix inverse for a matrix. Addition needs agreeing shapes while scalar multiplication does not; shift with <code>+</code>. A gate, regime, framing shift or order refuses many quantities rather than reading the first entry; <code>[same]</code> is structural.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Extents and matrix operations</span><button type="button" class="copy" data-copy="numbers-extent">Copy</button></figcaption>
+  <pre><code id="numbers-extent">|($ '(1 2) '(3 4))|                         (4 6)
+|([product] 3 '(1 2))|                      (3 6)
+|([product] '(1 2) '(3 4))|                 11
+|([product] '('(1 2) '(3 4)) '(1 1))|       (3 7)
+|([sum] '(2 4 9))|                          15
+|([transpose] '('(1 2 3) '(4 5 6)))|        ('(1 4) '(2 5) '(3 6))
+|([determinant] '('(1 2) '(3 4)))|          -2
+|([rank] '('(1 2) '(2 4)))|                1
+|([solve] '('(2 1) '(1 3)) '(5 10))|       (1 3)
+|([identity] 3)|                            ('(1 0 0) '(0 1 0) '(0 0 1))
+|([reciprocal] '('(1 2) '(3 4)))|           ('(-2 1) '(3/2 -1/2))
+|([norm] '(3 4))|                           25
+|([abs] '(3 4))|                            5</code></pre>
+</figure>
+<p>Everything is exact, so a determinant is zero or exactly not, and a solved system is the answer rather than a residual. Irrational sizes and eigenvalues are refused rather than invented; <code>[root]</code> gives an exact square root where one exists, including a turned root for a negative value. Large or badly scaled elimination can overflow and report a diagnostic instead of carrying a wrong answer forward. The elements of a written extent are quantity forms; a call or macro parameter that belongs in a written vector should be bound outside with <code>=</code> and reach the vector as a name. An extent crosses out as the list it is, so <code>,</code> spreads it, a parameter list destructures it and <code>[count]</code> counts it.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Rounding and crossings</span><button type="button" class="copy" data-copy="numbers-crossings">Copy</button></figcaption>
+  <pre><code id="numbers-crossings">|([round] 22/7 10)|         22/7     ; nearest rational with denominator at most 10
+|([length] "abc")|          3
+|([lines] (? parser))|      lines the record holds on the topic
+|([calls] &lt;&gt;)|             model calls this run has started
+|([atoms] &lt;&gt;)|             size of this program
+|([count] 4 9 2)|           3
+|([gematria] "the parser")| a numeric reading of text
+|([abs] ($ 3 (^ 10)))|      7</code></pre>
+</figure>
+<p><code>[round]</code> takes the grid from the caller, never choosing a precision silently. <code>[calls]</code> counts oracle starts including refusals and failures and excludes free steps. Codepoint crossings <code>[ords]</code>, <code>[text]</code>, <code>[veil]</code>, <code>[unveil]</code> and <code>[shift]</code> convert and transform text through the numeric plane, used by <code>std/veil</code> for sealing and opening. Context measurements <code>[context-count]</code>, <code>[context-tokens]</code>, <code>[context-charge]</code>, <code>[context-charges]</code> and <code>[context-spans]</code> read complete selected-tree metadata without a model call. The standard vocabulary on top is <code>std/measure</code> (folds, comparisons, <code>std-spent</code>, context counts), <code>std/linear</code> (traces, cross products, projections, least squares, exact rotations and predicates), <code>std/sample</code> (statistics) and <code>std/list</code> (lists and context charge/span vectors).</p>
+<h3>Practice and pitfalls</h3>
+<p>Try an exact local computation. Save this as <code>exact.rebis</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">exact.rebis</span><button type="button" class="copy" data-copy="numbers-practice">Copy</button></figcaption>
+  <pre><code id="numbers-practice">|([product] '(1 2) '(3 4))|</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell</span><button type="button" class="copy" data-copy="numbers-practice-run">Copy</button></figcaption>
+  <pre><code id="numbers-practice-run">rebis check exact.rebis
+rebis typecheck exact.rebis
+rebis run exact.rebis</code></pre>
+</figure>
+<p>Observed output: <code>ok</code> from <code>check</code>; <code>ok (nothing fires at the top level; declare a signature with `(_ f A B)` to check one — see docs/CATEGORY.md)</code> from <code>typecheck</code>; and <code>11</code> from <code>run</code>. Try <code>|([solve] '('(2 1) '(1 3)) '(5 10))|</code> or another matrix operation above; a singular matrix such as <code>|([solve] '('(2 1) '(2 1)) '(5 4))|</code> reports a diagnostic instead of inventing an answer.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong>Text does not silently become a number.</strong> Prompts and bare strings inside the plane give a <code>Quantity</code> diagnostic; use <code>[length]</code>, <code>[gematria]</code> or <code>[ords]</code> to measure text.</li>
+<li><strong>Turned quantities are not ordered.</strong> <code>[less]</code>, <code>[more]</code>, <code>[max]</code>, <code>[min]</code> and <code>/</code> with a nonzero <code>i</code> part are diagnostics; <code>[same]</code> stays structural. Use <code>[norm]</code> for exact magnitude and <code>[abs]</code> only when the root is exact.</li>
+<li><strong>Written extents expect quantity forms.</strong> Bind a macro parameter outside with <code>=</code> before using it in a written vector; use <code>,</code> to spread an extent or a gathering parameter to destructure it.</li>
+<li><strong>Overflow, division by zero and a zero regime are diagnostics.</strong> Use <code>[round]</code> with an explicit grid when rounding is wanted.</li>
+<li><strong>Context matters for <code>/</code> and <code>i</code>.</strong> Outside the plane, <code>/</code> is model routing; inside, <code>|(/ 9 38)|</code> is <code>9 mod 38 = 2</code>. A bound name <code>i</code> wins over the turned unit; symbols ending in <code>i</code> are ordinary names.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="macros" aria-labelledby="macros-title">
+<h2 id="macros-title">Macros and quotation</h2>
+<p>Rebis packages repeated patterns as macros whose arguments are syntax, not pre-evaluated values, so a macro can place prompts, arrows, gates or numeric expressions wherever its parameters occur.</p>
+<h3>Defining macros with <code>~</code></h3>
+<p><code>(~ name (parameter …) body)</code> defines a named abstraction by structural substitution. Arguments are unevaluated Rebis syntax trees — prompts, arrows, squares, groups, symbols or other calls — and parameters are positional. Prompt text stays opaque: a parameter named <code>target</code> does not alter the string <code>"describe target"</code>. Calls require exact positional arity unless the parameter list ends with a gathering parameter such as <code>(a ,more)</code>, which makes arity a floor. A parameter may occur more than once and is substituted at each occurrence, so compact source can multiply model calls.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Macro definition and call</span><button type="button" class="copy" data-copy="macros-define">Copy</button></figcaption>
+  <pre><code id="macros-define">(
+  (~ inspect (target)
+    (-&gt; target "Analyze the evidence" "Write a detailed report"))
+  (inspect "Inspect the parser"))</code></pre>
+</figure>
+<p>Macros are hygienic for their own bindings: a name the body binds with <code>=</code> is renamed per expansion and cannot capture a caller's name, while a name arriving as an argument keeps the caller's spelling and <code>it</code> is never renamed. Parameter names are substitution sites, not bindings. The renaming is invisible to the formatter, trace and record.</p>
+<p><code>(~ (v) body)</code> omits the name and is an anonymous macro value: <code>=</code> can name it, a call site runs it, and it applies directly in operator position such as <code>((~ (n) |([product] ,n ,n)|) 5)</code>. A plain lambda carries no environment; free names resolve where it is applied. Rebis has named macros, anonymous abstractions and operator values, but no closures, currying, partial application, mutable variables or pattern matching by itself. A macro may call itself, and a lazy <code>%</code> gate bounds the recursion through the expansion budget (default 256).</p>
+
+<h3>Quote, unquote and quasiquote</h3>
+<p><code>'</code> marks a macro body as an output template: the quoted syntax is returned by expansion instead of executing during expansion, and <code>,</code> inserts complete parsed syntax supplied by the caller. An unquote in call-head position enables higher-order macros, and it never interpolates characters inside a prompt string.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Quote and unquote</span><button type="button" class="copy" data-copy="macros-quote">Copy</button></figcaption>
+  <pre><code id="macros-quote">(~ twice (work)
+  '(-> ,work ,work))
+
+(~ apply (worker value)
+  '(,worker ,value))
+
+(~ topic () "the fall of Rome")
+($ "Write a short explainer on " (topic) ".")   ; one call: (topic) is text</code></pre>
+</figure>
+<p>Outside a macro template, <code>'</code> answers with syntax as a value. Nothing fires to obtain a quote; holding syntax is free and <code>$</code> interpolates it. Calling a bound quoted name runs it. A quoted group is a list; <code>$</code> appends lists, <code>^</code> reverses one, <code>+</code> prefixes every item with a frame, and <code>,</code> both gathers and spreads depending on position.</p>
+<p>A backtick <code>`</code> is a quote whose <code>,name</code> holes are filled where it runs from names bound there. Syntax bound to a hole splices as itself; text bound to a hole arrives as held text <code>'"…"</code> and never becomes structure; an unbound hole stays a hole for a macro or lambda parameter to fill later. A macro parameter also fills a backtick at expansion. This is visible capture: every captured name is marked with <code>,</code> where it is used, so a lambda built with one carries its surroundings without a hidden environment. <code>'</code> fills nothing, ever.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Quasiquote capture</span><button type="button" class="copy" data-copy="macros-capture">Copy</button></figcaption>
+  <pre><code id="macros-capture">(= subsystem "Name the subsystem most likely at fault"
+   (= probe `(~ (symptom) ($ "Investigate " ,subsystem " for " symptom))
+      (["Summarize what the probes found"]
+        (probe "timeouts") (probe "memory growth"))))</code></pre>
+</figure>
+<p>Text may fill a hole in syntax; text may never become structure. A name bound to model text and called is an undefined macro, while <code>^</code> and a backtick only fill their documented roles. The only written constructors of syntax values are <code>'</code>, <code>`</code> and <code>&lt;&gt;</code>, plus the earned one <code>&gt;&lt;</code>, which fires.</p>
+
+<h3>Higher-order macros and operators as values</h3>
+<p>A named macro symbol can be passed as an argument and invoked through a parameter in call-head position. A parameter in call-head position may also hold an anonymous macro value. This separates orchestration topology from worker strategy.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Higher-order macro</span><button type="button" class="copy" data-copy="macros-higher">Copy</button></figcaption>
+  <pre><code id="macros-higher">(
+  (~ apply-to-both (worker left right)
+    (["Combine both worker results"]
+      (worker left)
+      (worker right)))
+  (~ investigate (task)
+    (-&gt; task "Find the root cause" "Propose a safe fix"))
+  (apply-to-both
+    investigate
+    "Inspect the parser failure"
+    "Inspect the tokenizer regression"))</code></pre>
+</figure>
+<p>Operators themselves are values in ordinary operand position: a bare unquoted <code>-&gt;</code>, <code>&lt;-</code>, <code>%</code>, <code>$</code>, <code>&gt;&lt;</code>, <code>?</code>, <code>!</code>, <code>*</code>, <code>@</code> or <code>^</code> can be held by a macro parameter and substituted structurally. The same arity rules apply, decided at expansion time. <code>(operate "name" a b …)</code> is the complementary dispatch when an operator's name arrives as text rather than in source; an unrecognized name or wrong arity emits <code>InvalidOperate</code>. <code>operate</code>, <code>.</code> and <code>_</code> are reserved and cannot be redefined with <code>~</code> or rebound with <code>=</code>. The square form needs no operator value because its mediator slot is already a full expression.</p>
+
+<h3>Learned functions</h3>
+<p>A parenthesis containing a quote, whitespace and one or more expressions — <code>(' E …)</code> — makes the block a learned function. The whitespace distinguishes it from <code>('x y)</code>, which is a group whose first item is quoted <code>x</code>. The block is both definition and teacher: the host is asked to recall an answer for the routed argument, and if it declines, the block runs as written and the host observes the argument, answer and, optionally, the module trace. Its identity is <code>lf-</code> plus a stable FNV-1a hash of the expanded block's canonical source, so the same block anywhere is the same function. A host that learns nothing makes <code>(' E)</code> behave as <code>E</code>. A declined recall runs the block and costs what it costs; a recall fires no model. The block can declare a student, settings, capacity and inputs using an outer route, effort rung and leading context/numeric stages; a host trainer reads those fields generically. <code>Oracle::try_recall</code>, <code>observe</code> and <code>observe_trace</code> are described in <a href="#hosts">Embedding in Rust</a>.</p>
+
+<h3>Modules and imports <code>#</code></h3>
+<p><code>(# name)</code> imports a definition-only module: its top-level <code>~</code> definitions join the containing lexical scope, nested imports are re-exported, and module source is cached for the run. A module is one <code>~</code> definition or a group containing only definitions, type declarations and nested imports. Imports never execute prompts. Module names are validated <code>/</code>-separated paths such as <code>engineering</code> or <code>std/loops</code>.</p>
+<p>The <code>std/</code> namespace is reserved for the embedded standard library and resolves identically under every host, offline, before any host resolver is consulted; an unknown <code>std/</code> name is a missing module rather than a fallthrough. <code>(# std)</code> imports the complete embedded library. Everything other than <code>std/</code> is host policy: Kaos maps a name to a saved sigil such as <code>~/.kaos/sigils/name.rebis</code> and can resolve saved-sigil folders recursively, with an exact module taking precedence over a same-named folder. Missing modules, resolver failures, invalid module bodies, cycles and the 64-module import limit produce typed diagnostics. Later definitions and imports in the same group shadow earlier names.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Module import</span><button type="button" class="copy" data-copy="macros-import">Copy</button></figcaption>
+  <pre><code id="macros-import">(
+  (# engineering)
+  (repair "Fix the cancellation lifecycle"))</code></pre>
+</figure>
+<h3>Practice and pitfalls</h3>
+<p>Check macro arity and expansion offline before involving a provider. Save this as <code>twice.rebis</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">twice.rebis</span><button type="button" class="copy" data-copy="macros-practice">Copy</button></figcaption>
+  <pre><code id="macros-practice">(~ twice (work) '(-> ,work ,work))
+(twice "a" "b")</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell</span><button type="button" class="copy" data-copy="macros-practice-run">Copy</button></figcaption>
+  <pre><code id="macros-practice-run">rebis check twice.rebis
+rebis typecheck twice.rebis</code></pre>
+</figure>
+<p><code>check</code> prints <code>ok</code> because the file parses, while <code>typecheck</code> fails with <code>rebis: arity mismatch in call: `twice` takes exactly 1 argument(s), but this call gives 2 — hint: this call cannot run as written; the evaluator refuses it with the same count (docs/CATEGORY.md)</code> and exits nonzero. Remove the extra argument and the macro expands to <code>(-> "a" "a")</code>; <code>typecheck</code> reports at least one model call.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong>Macro parameters are syntax.</strong> Repeating a parameter repeats its argument; if it contains a prompt, it fires once per occurrence. Bind expensive answers once with <code>=</code>.</li>
+<li><strong>Prompt text is opaque.</strong> A parameter named <code>target</code> is not substituted inside <code>"describe target"</code>; build dynamic prompts with <code>$</code> or a separate stage.</li>
+<li><strong>Quote before you template.</strong> A body written as <code>'(-> ,work ,work)</code> returns syntax; without <code>'</code> it executes during expansion. <code>,</code> splices caller syntax only inside quote/quasiquote.</li>
+<li><strong>Hygiene covers body bindings, not arguments.</strong> Names bound with <code>=</code> are renamed per expansion; argument names keep the caller's spelling, and <code>it</code> is the documented exemption.</li>
+<li><strong>Reserved names and imports.</strong> <code>operate</code>, <code>.</code> and <code>_</code> cannot be redefined or rebound. Modules are definition-only; unknown <code>std/</code> names are missing and never fall through to a host resolver. Later definitions or imports shadow earlier ones.</li>
+<li><strong>Arity is exact unless you gather.</strong> A trailing <code>(a ,more)</code> makes arity a floor and gathers the rest; otherwise counts must match. <code>rebis typecheck</code> catches mismatches before execution.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="memory" aria-labelledby="memory-title">
+<h2 id="memory-title">Memory, context and self-reference</h2>
+<p>Rebis separates several kinds of memory. Accepted answers enter the run record while the run lasts; <code>?</code> recalls what the record learned about a topic; <code>!</code> marks an answer to outlive the run for a host with durable memory; <code>*</code> corrects older evidence; <code>{ }</code> explores without keeping it; <code>?&lt; … &gt;</code> selects charged subtrees from the host-supplied context archive; <code>&lt;&gt;</code> reads the program as syntax and <code>&gt;&lt;</code> generates and runs a program.</p>
+
+<h3>Flashback <code>?</code> and supersession <code>*</code></h3>
+<p><code>(? A B …)</code> interpolates its operands into a topic exactly as <code>$</code> builds a string and answers with what the record already holds on that topic. No model fires. Recall is topical, not addressed: the topic's content tokens are broadened one hop through the record's co-occurrence graph, and matching lines are scored with a term asked for weighing more than one merely associated (2:1), newest breaking ties, capped at eight lines and at 1597 characters between them. The strongest line always returns, cut and marked with <code>…</code> if it alone exceeds the budget. Recall is a read: it does not append to the record, and it resolves where it sits, so later stages see earlier evidence and later identical recalls can answer differently. An unremembered topic answers <code>nothing</code>, which does not flow and contributes no text. Recall cannot distinguish a claim from its negation and does not supersede on its own.</p>
+<table>
+<thead><tr><th>Need</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>The previous stage's value exactly</td><td><code>-&gt;</code></td></tr>
+<tr><td>One exact answer used in several later places</td><td><code>=</code></td></tr>
+<tr><td>Several values at once for one step</td><td><code>[M]</code></td></tr>
+<tr><td>Whatever the run learned about a subject</td><td><code>?</code></td></tr>
+<tr><td>What a later run should still know</td><td><code>!</code></td></tr>
+<tr><td>An answer that replaces older evidence on a topic</td><td><code>*</code></td></tr>
+</tbody>
+</table>
+<p><code>(* topic A)</code> runs <code>A</code>, answers what <code>A</code> answered, and buries older evidence on the same topic. Burying is a tombstone rather than deletion: ids stay stable and the buried text remains in the trace. Only lines older than the form are eligible, matching is direct token matching without broadening, a declined answer buries nothing, and the buried text is reported in a <code>Superseded</code> event. Inside <code>{ }</code> the burial is local to the space.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Recall and correction</span><button type="button" class="copy" data-copy="memory-recall">Copy</button></figcaption>
+  <pre><code id="memory-recall">("What broke the retry queue?"
+ (-&gt; (? "retry queue") propose-a-fix))
+
+(* "retry queue" (-&gt; new-evidence "Restate what we now believe."))</code></pre>
+</figure>
+
+<h3>Dreams <code>!</code> and imaginary spaces <code>{ }</code></h3>
+<p><code>(! A)</code> runs <code>A</code>, answers exactly what <code>A</code> answered, and marks that answer to outlive the run. It costs no model call of its own and is transparent to the value. A declined answer is never kept. The runtime reports marked answers in <code>Orchestration::kept</code>; a host with no durable memory ignores the field and the program still means the same thing. It takes exactly one operand; group several forms to keep their group answer.</p>
+<p><code>{ A B … }</code> has the same nesting, order and value as a parenthesised group, with one difference: only the space's final answer becomes evidence in the enclosing record. The body runs against the record as it stands, so memory works normally inside the space, and all intermediate work remains in the trace and the context archive, but when the space closes the record is restored and only the final accepted answer is appended. The boundary fires nothing. A dream inside a space keeps for the <strong>imaginary store</strong> rather than <code>Orchestration::kept</code>: every later space can recall it, nothing outside a space can, and the record ends up holding neither attempt. Nested spaces are relative; only the outermost crossing reaches the record. To keep something past the run, put <code>!</code> outside the brace: <code>(! { … })</code>. A space isolates the record, not the world; it does not undo filesystem or tool effects a host allowed.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Imaginary space</span><button type="button" class="copy" data-copy="memory-space">Copy</button></figcaption>
+  <pre><code id="memory-space">(= chosen {([cheapest-route]
+             (plan "via the queue")
+             (plan "via the cache")
+             (plan "via the index"))}
+   (-&gt; chosen "Write the runbook."))
+
+({(! "Try the first route and report what failed.")}
+ {(-&gt; (? route) "Try again, avoiding what is already known to fail.")})</code></pre>
+</figure>
+<p>An empty <code>{}</code> is a syntax error. <code>{ }</code> is untouched by <code>^</code> except that arrows inside it invert normally.</p>
+
+<h3>Structural context selection <code>?&lt; … &gt;</code></h3>
+<p><code>?&lt; selector &lt;refinement&gt; … &gt;</code> selects immutable charged subtrees from the full host-supplied run archive. A text match keeps the whole current subtree; nested branches refine that scope; sibling branches form an ordered union with identical nodes deduplicated. Selection makes no model calls and does not promote archive text to accepted evidence. An empty result is still a valid context tree. Bindings and arrows preserve tree values; <code>$</code> and <code>+</code> render at most 1597 UTF-8 bytes of excerpts with provenance while the bound value keeps the complete selection.</p>
+<table>
+<thead><tr><th>Selector</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>.</code> or <code>(.)</code></td><td>Keep the current scope.</td></tr>
+<tr><td><code>(children)</code> / <code>(parent)</code></td><td>Descend or ascend one Fibonacci level within an entry; parent cannot leave its entry.</td></tr>
+<tr><td><code>(origin output)</code></td><td>Filter provenance: <code>source</code>, <code>input</code>, <code>prompt</code>, <code>output</code>, <code>imagined-output</code>, <code>refusal</code>, <code>diagnostic</code>, <code>trace</code>, <code>chat-user</code>, <code>chat-assistant</code>.</td></tr>
+<tr><td><code>(charge min max)</code></td><td>Inclusive total charge range. Charge is a stored retrieval weight, not confidence or authority.</td></tr>
+<tr><td><code>(span min max)</code></td><td>Inclusive occupied token count, including whitespace.</td></tr>
+<tr><td><code>(take n)</code></td><td>Keep the first <code>n</code> nodes in current order.</td></tr>
+<tr><td><code>(within tree)</code> or a bound context value</td><td>Intersect with that tree's nodes; standard helpers use it to require a bound tree scope.</td></tr>
+<tr><td><code>"text"</code> or bare query words</td><td>Require all query lexical tokens in the same selected node; matching is case-insensitive lexical matching, not phrases or synonyms.</td></tr>
+</tbody>
+</table>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Selecting context</span><button type="button" class="copy" data-copy="memory-context">Copy</button></figcaption>
+  <pre><code id="memory-context">(= selected
+   ?&lt; .
+      &lt;(origin output) &lt;"retry queue" &lt;(take 4)&gt;&gt;&gt;
+      &lt;(origin chat-assistant) &lt;"retry queue" &lt;(take 2)&gt;&gt;&gt;
+   &gt;
+   (-&gt; selected
+       ?&lt; (children) &lt;"timeout" &lt;(parent)&gt;&gt; &gt;))</code></pre>
+</figure>
+<p>Source includes the written query itself, so restrict provenance when looking only for observations. <code>children</code> splits an entry into subtrees; <code>parent</code> restores a larger region. Sibling selections combine nodes in written branch order. Work and node limits fail explicitly rather than silently truncating: the default context visit budget is 8,388,608 units per operation including nested selectors, the selection limit is 65,536 nodes, and <code>with_context_visits(0)</code> disables traversal. <code>?~ query</code> retains the compatible text-only excerpt search. The dedicated standard library modules are <code>std/archive</code>, <code>std/retrieve</code>, <code>std/provenance</code> and <code>std/investigate</code>; <code>examples/context-investigation.rebis</code> combines run findings, chat requirements, two levels of navigation and one final call.</p>
+
+<h3>Source <code>&lt;&gt;</code> and meta-generation <code>&gt;&lt;</code></h3>
+<p><code>&lt;&gt;</code> is the program itself as syntax, not as a string. In a <code>$</code> or <code>?</code> operand it contributes canonical source text and fires nothing; in an executable position it re-enters the whole program; inside a quote it is syntax to splice. Canonical text is what <code>rebis fmt</code> prints and the mandala draws, not the file's spacing. Running <code>&lt;&gt;</code> has no base case and consumes the expansion or nesting budget unless gated; a program that never writes it is unaffected. <code>'&lt;&gt;</code> holds the program as data. <code>&lt;&gt;</code> is punctuation, cannot be bound away, and terminates a bare word.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Reading the program</span><button type="button" class="copy" data-copy="memory-source">Copy</button></figcaption>
+  <pre><code id="memory-source">($ "Improve this program. Change one thing and say why: " &lt;&gt;)
+(= me '&lt;&gt; ($ "I am " me))</code></pre>
+</figure>
+<p><code>(&gt;&lt; A B …)</code> builds a prompt from its operands the way <code>$</code> does, fires it once, and parses the answer as Rebis. What comes back runs in the live definition scope, so it may call macros defined or imported around it. Generating and running are one act: under <code>$</code>, <code>&gt;&lt;</code> contributes nothing and does not fire like every executable form. Text that is not a program emits <code>GeneratedSyntax</code> carrying the source that was written rather than being skipped silently. The form is charged to the macro-expansion budget; the cost of what it generates cannot be read from the generating program, so the budget is a bound rather than a prediction. Answers under <code>&gt;&lt;</code> become executable authority, so bound generated work with a lazy gate, an imaginary space, budgets or invariants and treat untrusted material with care.</p>
+<p>A leading <code>:minimal</code> or <code>:full</code> operand selects a smaller or complete authoring context; a quoted list of form names such as <code>'("->" "%")</code> builds a context from exactly those form explanations, and unmatched names are skipped. Neither marker is interpolated into the request.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Generating and running a program</span><button type="button" class="copy" data-copy="memory-meta">Copy</button></figcaption>
+  <pre><code id="memory-meta">(&gt;&lt; "Write a Rebis program that reviews this diff in two stages.")
+(&gt;&lt; :minimal "Write a two-stage program: work it out, then check it.")
+(&gt;&lt; '("-&gt;" "%") "Write a two-stage program: work it out, then check it.")</code></pre>
+</figure>
+<h3>Practice and pitfalls</h3>
+<p>Memory forms that read a host archive or record need a host to supply it, but source can still be checked offline. Save the context selection example as <code>context.rebis</code> and run <code>rebis check context.rebis</code> and <code>rebis typecheck context.rebis</code>: both print <code>ok</code> with no additional model calls. At runtime the standalone REPL gives each form a fresh empty record, so put related steps in one form or <code>:load</code> one file, or run through a host that supplies the record.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong><code>?</code> is a read, not a write.</strong> Recall never appends or supersedes; an unremembered topic answers <code>nothing</code>, which arrows and squares drop. Recall cannot distinguish a claim from its negation; use <code>*</code> to replace older evidence.</li>
+<li><strong>Supersession is a tombstone.</strong> <code>*</code> buries only older lines with direct token matching; a declined answer buries nothing, and inside <code>{ }</code> burial stays local. The buried text remains in the trace and a <code>Superseded</code> event.</li>
+<li><strong>Dreams are host-dependent.</strong> <code>!</code> returns its body's value unchanged and asks a durable host to keep it; a host without durable memory ignores <code>Orchestration::kept</code>. A declined answer is never kept.</li>
+<li><strong>A space isolates the record, not the world.</strong> <code>{ }</code> restores the record when it closes and keeps only its final accepted answer outside; intermediate work stays in the trace and archive, and filesystem or tool effects are not undone. Empty <code>{}</code> is a syntax error. Put <code>!</code> outside <code>{ }</code> to keep past the run.</li>
+<li><strong>Context selection is not evidence promotion.</strong> <code>?&lt; … &gt;</code> reads the host archive without making text accepted evidence. Source includes the query itself, so filter provenance such as <code>(origin output)</code>; an empty selection is still a valid tree. Budgets fail explicitly.</li>
+<li><strong>Self-reference and meta-execution consume budgets.</strong> Bare <code>&lt;&gt;</code> re-enters the program with no base case, so gate it or hold it with <code>'&lt;&gt;</code>. <code>&gt;&lt;</code> executes generated Rebis, so treat its answer as untrusted code and gate it with a lazy check, space, limits or invariants. Malformed output raises <code>GeneratedSyntax</code>; <code>:minimal</code>, <code>:full</code> and form-name markers are context selectors, not prompt text.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="types" aria-labelledby="types-title">
+<h2 id="types-title">Types and signatures</h2>
+<p>With several stages, a common expensive mistake is connecting an answer to the wrong consumer. Types declare the contract between stages so <code>typecheck</code> catches disagreement before any model is called and shows the call floor beside each signature. Declarations are optional; inference still reports what it solved.</p>
+<p><code>_</code> declares a macro's contract or names a type alias. It is read by <code>typecheck</code> and enforced by <code>orchestrate</code>: a program whose declarations disagree with its composition is refused before any model call, with <code>TypeMismatch</code> diagnostics and no engine fired. Undeclared macros are inferred, and closed <code>__</code> pure terms are checked even without <code>_</code> declarations. Declarations are optional syntax, not a switch that enables checking.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Typed workflow</span><button type="button" class="copy" data-copy="types-example">Copy</button></figcaption>
+  <pre><code id="types-example">(_ classify Incident Severity)
+(_ triage Severity Plan)
+(~ classify (report) (-&gt; report "What severity is this?"))
+(~ triage () "What is the response plan?")
+
+(-&gt; (classify "disk full on db-3") (triage))</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">typecheck output</span><button type="button" class="copy" data-copy="types-out">Copy</button></figcaption>
+  <pre><code id="types-out">  classify : Incident → Severity  ·  1 call
+  triage : Severity → Plan  ·  1 call
+ok (2 declared, 0 inferred; fires at least 3 model calls)</code></pre>
+</figure>
+<p><code>(_ f DOMAIN CODOMAIN)</code> declares a morphism from domain to codomain; <code>(_ f DOMAIN CODOMAIN MAX)</code> adds a character ceiling on <code>f</code>'s answer; <code>(_ f DOMAIN CODOMAIN MAX FIRES)</code> adds a ceiling on the provable model-call floor, and <code>*</code> skips either ceiling. A two-operand declaration <code>(_ Name TYPE)</code> is a transparent type alias and may not be self-referential. Malformed declarations are reported, never ignored. A declaration that passes its check is inert at run time and expands to the free identity. <code>_</code> is reserved and cannot be redefined or rebound. The fourth-operand character ceiling is enforced at run time: an over-budget answer becomes nothing (a decline) with an <code>OverBudget</code> diagnostic rather than being truncated; <code>std-bounded</code> offers a retry shape when a shorter answer is wanted. The fifth-operand firing ceiling is checked against the static floor before the run when the floor already refutes it.</p>
+<table>
+<thead><tr><th>Written type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>A</code></td><td>A plain object, the leaf case.</td></tr>
+<tr><td><code>(-> A B)</code> or <code>(&lt;- B A)</code></td><td>The type of a morphism itself, from <code>A</code> to <code>B</code>, for a parameter or answer that is a macro.</td></tr>
+<tr><td><code>([Tag] A B)</code></td><td>A tagged product; a mediator declared this way is checked branch by branch against <code>A</code>, <code>B</code> in source order.</td></tr>
+<tr><td><code>(* Tag A)</code></td><td><code>A</code> marked by <code>Tag</code>, qualified.</td></tr>
+<tr><td><code>(.. (* X A) (* Y B))</code></td><td>An n-ary tagged sum with distinct, order-independent tags.</td></tr>
+<tr><td><code>(? A)</code></td><td>A generic variable scoped to the declaration, fresh at uses and rigid in its definition.</td></tr>
+<tr><td><code>0</code> / <code>1</code></td><td>Empty sum / unit product.</td></tr>
+<tr><td><code>.</code></td><td>The polymorphic free identity; composes with any object without declaration.</td></tr>
+</tbody>
+</table>
+<p>Parameters are typed. A one-parameter macro binds its parameter to the whole domain; a multi-parameter macro binds parameters positionally against a product domain of matching arity, and call sites are checked the same way naming the position that disagrees. Recursive definitions are solved as strongly connected groups and generalized together. Inference generalizes undeclared macros by dependency group, and <code>rebis typecheck</code> marks inferred types with <code>?</code>.</p>
+<p><code>(__ TYPE term)</code> is the executable bicartesian closed pure core. It checks a closed pure term and evaluates it without model calls; <code>(__ TYPE left right certificate)</code> checks an equality proof and returns <code>(__ 1 (.))</code>. Products, tagged sums, functions, application, projections, injections, exhaustive cases, <code>0</code> and <code>1</code>, beta/eta and reflexivity/symmetry/transitivity/congruence certificates are available with ASCII operators such as <code>(.)</code>, <code>(:)</code> or <code>(.: x A body)</code>, <code>(.:: f x)</code>, <code>(.&lt; i tuple)</code>, <code>(.&gt; S Tag value)</code>, <code>(.. sum ([Tag] x body) …)</code> and <code>(.0 A impossible)</code>. Host calls, effects and recursion are errors in the pure core; its shared budget is 200,000 work units and depth 128. Named model answers remain assumed contracts: the checker cannot validate the meaning of generated prose.</p>
+<p>Offline checking differs by tool: <code>rebis check FILE</code> parses only; <code>rebis typecheck FILE</code> prints inferred signatures and costs with best-effort imports; <code>kaos rebis check FILE</code> resolves imports strictly and checks types, failing on missing, unreadable, malformed, cyclic or excessive imports. Hosts that need a strict gate call <code>resolve_modules_checked</code> and inspect its diagnostics before <code>typecheck</code>; <code>resolve_modules</code> is the best-effort inspection API. See <code>CATEGORY.md</code> for the full type system and cost quantale.</p>
+<h3>Practice and pitfalls</h3>
+<p>Try the typed workflow above as <code>triage.rebis</code>, then break one stage. Replace <code>(triage)</code> with <code>(classify "again")</code> so <code>Severity</code> flows into a stage expecting <code>Incident</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · checking a mismatch</span><button type="button" class="copy" data-copy="types-practice">Copy</button></figcaption>
+  <pre><code id="types-practice">rebis typecheck triage.rebis</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed error</span><button type="button" class="copy" data-copy="types-practice-out">Copy</button></figcaption>
+  <pre><code id="types-practice-out">rebis: type mismatch in `-&gt;`: expected `Incident` (what the next stage consumes), found `Severity` (what the producer answers) — hint: the two sides of a composition must name the same object; declare a matching signature, or route through a stage that converts one into the other (docs/CATEGORY.md)</code></pre>
+</figure>
+<p>The error names both sides and exits nonzero before any provider is contacted. Restore the call and <code>typecheck</code> prints the two signatures plus <code>ok (2 declared, 0 inferred; fires at least 3 model calls)</code>. The floor is three: the argument string passed to <code>classify</code>, the prompt inside <code>classify</code>'s arrow, and the prompt inside <code>triage</code>.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong><code>rebis check</code> does not check types or arity.</strong> A file can print <code>ok</code> from <code>check</code> and still fail <code>typecheck</code>; run both.</li>
+<li><strong>Declarations are contracts.</strong> <code>orchestrate</code> refuses a runtime program whose declarations disagree before firing any model. Malformed declarations are reported, never ignored; <code>_</code> cannot be redefined or rebound.</li>
+<li><strong>Inferred types are marked with <code>?</code>.</strong> Inference generalizes undeclared macros by dependency group; declared macros and call sites are checked against the declaration. Macro parameters are syntax; names bound with <code>=</code> carry inferred types where used.</li>
+<li><strong>Budgets are enforced.</strong> The fourth operand caps answer characters at run time: an over-budget answer becomes nothing with <code>OverBudget</code>. The fifth caps the provable firing floor and is checked statically when it can already refute the declaration; <code>*</code> skips either ceiling.</li>
+<li><strong><code>__</code> is the pure core, not ordinary orchestration.</strong> Host calls, effects and recursion are errors there; its shared budget is 200,000 work units and depth 128. Named model answers remain assumptions.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="runtime" aria-labelledby="runtime-title">
+<h2 id="runtime-title">Execution model, cost and failure</h2>
+<p>When a host runs a workflow, requests reach the oracle in program order, some forms are free, declines differ from provider failures, and budgets stop runs. These rules explain typecheck floors, gates and rescues.</p>
+<h3>How a run proceeds</h3>
+<p>A run moves from source through parsing, type checking and evaluation to an output. Checking and type checking make no model requests. Evaluation hands each model request to the host oracle in program order; the same source and the same host responses produce the same event sequence. Square branches are isolated; under the parallel entry point they may evaluate concurrently against record snapshots and merge answers and events back in source order. Arrows, group children and <code>%</code> conditions are always sequential.</p>
+<ul>
+<li>A branch runs only if its gate selects it. In <code>(% C A B)</code>, <code>C</code> is evaluated locally or through the oracle and exactly one of <code>A</code> or <code>B</code> fires; the skipped branch costs nothing.</li>
+<li>In <code>([M] A B)</code>, both branches fire and <code>M</code> receives their accepted, ordered results. Square branches are eager; they are never a conditional.</li>
+<li>Arrow transport carries only the producer's accepted value into the consumer; <code>RESULT n</code> blocks are for mediators and invariant checks.</li>
+<li>An accepted answer enters the record and context archive; imaginary spaces keep only their final crossing in the enclosing record while retaining the full trace.</li>
+</ul>
+
+<h3>Recovery: answered, declined, failed</h3>
+<table>
+<thead><tr><th>Oracle outcome</th><th>Meaning</th><th>Behavior</th></tr></thead>
+<tbody>
+<tr><td><code>Ok(Some(text))</code></td><td>Answered</td><td>The value continues through the program and enters the record.</td></tr>
+<tr><td><code>Ok(None)</code> or text <code>nothing</code></td><td>Declined</td><td>Absent, not an error. The firing is visible in the trace; arrows and mediators drop it. <code>%?</code> can repair it.</td></tr>
+<tr><td><code>Err(message)</code></td><td>Failed</td><td>A real fault, surfaced in diagnostics as <code>OracleFailure</code>; not a refusal. A host adapter should preserve provider, auth, transport and timeout failures as errors.</td></tr>
+</tbody>
+</table>
+<p>Implement <code>try_fire</code> in production hosts to keep declines distinct from failures. Inspect <code>Orchestration::diagnostics</code> before accepting <code>output</code>. Typed runtime diagnostics include <code>Quantity</code>, <code>GeneratedSyntax</code>, <code>UndefinedMacro</code>, <code>ArityMismatch</code>, <code>ExpansionLimit</code>, <code>NestingLimit</code>, <code>InvalidCondition</code>, <code>AmbiguousCondition</code>, <code>OracleFailure</code>, <code>ModelRefused</code>, <code>ModuleNotFound</code>, <code>ModuleLoadFailure</code>, <code>InvalidModule</code>, <code>ImportCycle</code>, <code>ModuleLimit</code>, <code>ModelCallLimit</code>, <code>UnboundValue</code>, <code>InputUnavailable</code>, <code>InvalidOperate</code>, <code>TypeMismatch</code> and <code>OverBudget</code>. They are retained in <code>Orchestration::diagnostics</code> and can stream live as <code>ExecutionEvent::Diagnostic</code> through <code>orchestrate_with_observer</code>. Other live events cover prompt starts and finishes, flow routing, macro expansion, mediator start/resolution, branch selection, supersession, invariants and diagnostics.</p>
+
+<h3>Cost and the call floor</h3>
+<p>One written prompt is one firing. That count is a floor on model work readable from the source, not a bill: token length, provider price, retries after a decline, generated-output length and thinking effort move the final figure, so measure spending at the host. <code>rebis typecheck</code> reports the floor and a weighted figure when effort rungs are present (low 1, medium 2, high 4, max 8); a dynamic <code>(: ,name …)</code> is charged the cheapest rung so the floor never over-counts. <code>([calls] &lt;&gt;)</code> and <code>std-spent</code> count actual oracle starts at run time, including refusals and failures.</p>
+<table>
+<thead><tr><th>Form</th><th>Call floor</th></tr></thead>
+<tbody>
+<tr><td><code>"review this"</code></td><td>1</td></tr>
+<tr><td><code>(-&gt; A B)</code></td><td>cost(A) + cost(B), two-stage handoff</td></tr>
+<tr><td><code>([M] A B)</code></td><td>cost(A) + cost(B) + cost(M), branches then mediator</td></tr>
+<tr><td><code>(% C A B)</code></td><td>cost(C) + min(cost(A), cost(B)); the other branch never fires</td></tr>
+<tr><td><code>(~ name (x) body)</code></td><td>0 by itself; costs what its expansion costs per use</td></tr>
+<tr><td><code>(? topic)</code>, <code>?&lt; … &gt;</code>, <code>?~</code>, <code>?#</code>, <code>!</code></td><td>0</td></tr>
+<tr><td><code>| … |</code> numeric plane</td><td>0</td></tr>
+<tr><td><code>(.)</code>, <code>'"…"</code>, <code>'</code>, <code>`</code></td><td>0</td></tr>
+<tr><td><code>(%? A B)</code></td><td>cost(A); cost(B) only if A answers nothing</td></tr>
+<tr><td><code>(&gt;&lt; …)</code></td><td>1 to generate, plus whatever generated program runs</td></tr>
+<tr><td><code>@ check A</code></td><td>body plus one check per arrow</td></tr>
+<tr><td><code>&lt;/&gt;</code></td><td>runs its operands; nothing after it in the boundary is guaranteed to run</td></tr>
+</tbody>
+</table>
+<p>The checker prices a macro call by expanding its body with arguments substituted, because arguments have no price of their own until placement decides whether they are unmentioned, interpolated as text or executed. Products sum and coproducts take the minimum, which is why lazy gates and closes respect the floor. That minimum is a genuine lower bound and can be zero even when a real run fires prompts: in the release gate of the first task, the chosen branch contains four prompts but the unchosen local branch is free, so <code>typecheck</code> reports nothing fires at the top level. Read the floor as “no less than this,” then use a dry run (<code>kaos rebis run --dry</code>, or <code>:echo on</code> in the REPL) and host metrics to see the path actually taken.</p>
+
+<h3>Limits and safety</h3>
+<p><code>RuntimeLimits</code> bounds macro expansions (default 256), distinct module loads (64), model calls (1024), concurrent branches per square (4), interpreter nesting (default 96 frames, sized for a 2 MiB thread stack) and context visits (8,388,608 units per context operation; selections are capped at 65,536 nodes). Source is capped at 1 MiB and parser syntax nesting at 128 levels. Exhausting a budget yields a typed diagnostic such as <code>ExpansionLimit</code>, <code>ModuleLimit</code>, <code>ModelCallLimit</code> or <code>NestingLimit</code>, never a silent return. Convenience entry points use <code>RuntimeLimits::standard()</code>; hosts configure explicit limits with <code>with_macro_expansions</code>, <code>with_module_imports</code>, <code>with_model_calls</code>, <code>with_max_concurrency</code>, <code>with_nesting</code> and <code>with_context_visits</code>. A host that raises interpreter nesting should give the interpreter a larger thread stack (Kaos runs it on 256 MiB and sets 32768). Kaos exposes environment overrides such as <code>KAOS_REBIS_MAX_EXPANSIONS</code>, <code>KAOS_REBIS_MAX_MODULES</code>, <code>KAOS_REBIS_MAX_CALLS</code> and <code>KAOS_REBIS_MAX_CONCURRENCY</code> for its runs. Production hosts should also bound token use, elapsed time, retries, tool access, trace disclosure and persistence.</p>
+<p>Generated code and model answers are untrusted input. <code>&gt;&lt;</code>, shipped prompts, tools and host inputs can influence what a model sees; keep parsing, budgets, authority, checkpoint integrity and adoption outside generated text. Rebis performs no network I/O and grants no tools by itself.</p>
+<h3>Practice and pitfalls</h3>
+<p>Trigger a runtime diagnostic locally without a model. Save <code>(% '"yes" |1| |0|)</code> as <code>invalid.rebis</code> and run <code>rebis run invalid.rebis</code>. The condition is held text <code>yes</code>, not a verdict token; output is <code>rebis: InvalidCondition { value: Some("yes") }</code> and it exits nonzero. <code>(% '"0 and 1" |1| |0|)</code> reports <code>AmbiguousCondition</code> and runs neither branch. <code>(%? (.) '"repair ran")</code> prints <code>repair ran</code> because <code>(.)</code> with no input answers nothing.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong>A decline is not a failure.</strong> <code>None</code> or the text <code>nothing</code> is absent; arrows and squares drop it and <code>%?</code> can repair it. A provider error becomes <code>OracleFailure</code> and is not rescued as a refusal. Implement <code>try_fire</code> to keep them distinct.</li>
+<li><strong>Inspect diagnostics before trusting output.</strong> A run can have a value and diagnostics at once; check <code>Orchestration::diagnostics</code> explicitly and use <code>orchestrate_with_observer</code> for live <code>ExecutionEvent::Diagnostic</code> events.</li>
+<li><strong>The floor is not a bill.</strong> Retries, longer prompts, generated programs, effort rungs and provider pricing move real spend. <code>: low/medium/high/max</code> adds a weighted figure (1, 2, 4, 8); <code>([calls] &lt;&gt;)</code> and <code>std-spent</code> count actual oracle starts including refusals and failures.</li>
+<li><strong>Budgets fail loudly.</strong> Source size, parser depth, expansions, module loads, model calls, nesting and context visits have explicit limits; exceeding one produces a typed diagnostic. Configure <code>RuntimeLimits</code> in production.</li>
+<li><strong>Branch concurrency is an optimization, not a semantic change.</strong> Parallel square branches merge answers, events and <code>RESULT n</code> labels in source order; arrows, groups and <code>%</code> conditions stay sequential. A bound of 1 reproduces sequential evaluation.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="cli" aria-labelledby="cli-title">
+<h2 id="cli-title">Command line and stdin record</h2>
+<p>The <code>rebis</code> CLI covers parsing, inspection, local execution and the REPL, with no model provider. Below are its commands, exit codes and input modes, including the legacy stdin record calculus and module resolution through <code>REBIS_COLLECTION_PATH</code>.</p>
+<p>The <code>rebis</code> binary provides parsing, inspection, local execution and the REPL. It contains no model provider. Commands return exit status 0 on success and nonzero on errors; errors go to stderr and normal output to stdout.</p>
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>rebis "&lt;program&gt;"</code></td><td>Parse and evaluate the program through the deterministic record calculus against the record read from stdin; print <code>score</code>, <code>terms</code> and <code>evidence</code>.</td></tr>
+<tr><td><code>rebis tree "&lt;program&gt;"</code></td><td>Draw the Rebis tree. Prints <code>Rebis</code> followed by structure; when stdin is piped, each node is scored against the record and shows score and line count.</td></tr>
+<tr><td><code>rebis check &lt;file&gt;</code></td><td>Parse a <code>.rebis</code> file and print <code>ok</code>, or the parse error with a byte offset. This command checks syntax only.</td></tr>
+<tr><td><code>rebis typecheck &lt;file&gt;</code></td><td>Parse, best-effort resolve modules, solve signatures and costs, and print every signature and the call floor. Reports diagnostics and fails on error.</td></tr>
+<tr><td><code>rebis fmt &lt;file&gt;</code></td><td>Print canonical source without modifying the file. Comments are omitted.</td></tr>
+<tr><td><code>rebis run &lt;file&gt;</code></td><td>Execute local forms with an empty record and no provider. Any prompt produces <code>OracleFailure</code> diagnostics; prints the output and exits nonzero if diagnostics remain or no output exists.</td></tr>
+<tr><td><code>rebis mandala &lt;file&gt;</code></td><td>Draw the circuit with each macro's solved promise and price and the program floor.</td></tr>
+<tr><td><code>rebis repl</code></td><td>Open the live image described in the next chapter.</td></tr>
+</tbody>
+</table>
+<p>With no arguments, <code>rebis</code> prints usage to stderr and exits nonzero. <code>rebis --help</code>, <code>rebis -h</code> and <code>rebis help</code> print usage to stdout and exit 0. Split shell arguments to the evaluation form are rejoined into one program, so <code>rebis '(->' '"alpha"' '"beta")'</code> works.</p>
+
+<h3>Stdin record mode</h3>
+<p>When stdin is not a terminal, the plain evaluation form reads all of stdin and treats its non-empty lines as a deterministic record, then evaluates the program in the record calculus. This mode is compatibility output for inspecting terms and evidence, not agent orchestration. It makes no provider calls.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · stdin record</span><button type="button" class="copy" data-copy="cli-stdin">Copy</button></figcaption>
+  <pre><code id="cli-stdin">printf 'parser compiler\nnoise\n' | rebis '(-> "parser" "compiler")'</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed output</span><button type="button" class="copy" data-copy="cli-stdin-out">Copy</button></figcaption>
+  <pre><code id="cli-stdin-out">score    1.000
+terms    compiler
+evidence 1 line(s)</code></pre>
+</figure>
+<p><code>rebis tree</code> uses the same stdin record when it is piped. For example, <code>printf 'late commits\n' | rebis tree '"commits"'</code> prints the tree with score and line-count annotations. The other file commands read only the named file and do not evaluate prompts.</p>
+
+<h3>Files, modules and errors</h3>
+<p><code>rebis check</code> rejects malformed source with a message such as <code>rebis: a mediator square needs at least one branch (byte 0)</code> and exits nonzero. <code>rebis typecheck</code> exits nonzero when solve diagnostics exist and otherwise prints lines such as <code>classify : Incident → Severity · 1 call</code> and a final <code>ok (declared, inferred; spend)</code> line. Standalone <code>check</code>, <code>typecheck</code>, <code>mandala</code> and <code>repl</code> module resolution consult the embedded <code>std/</code> library first and then a host collection at <code>REBIS_COLLECTION_PATH</code>, mapping module <code>a/b</code> to <code>&lt;root&gt;/a/b.rebis</code>; resolution is read-only and best-effort, so missing non-std modules are ignored in standalone typechecking. Use <code>kaos rebis check FILE</code> for strict import resolution before a run.</p>
+<p><code>rebis fmt</code> prints canonical source and does not write the file. <code>rebis run</code> reports <code>OracleFailure</code> for any prompt because it uses a local host that refuses prompts; it is intended for exact numeric or local-only programs. <code>rebis mandala</code> writes the typed circuit to stdout and diagnostics to stderr. Workflow execution with models goes through a host such as <code>kaos rebis run</code> or an application embedding <code>rebis-lang</code>.</p>
+<h3>Practice and pitfalls</h3>
+<p>Compare the two modes. With <code>sum.rebis</code> containing <code>|($ 2 3)|</code>, <code>rebis check sum.rebis</code> and <code>rebis run sum.rebis</code> print <code>ok</code> then <code>5</code> (exit 0). <code>rebis "sum.rebis"</code> instead parses the argument as a program, evaluates the symbol <code>sum.rebis</code> and prints <code>score 1.000</code>, a <code>terms</code> line containing <code>sum.rebis</code>, and <code>evidence 0 line(s)</code>. The plain form expects a program such as <code>rebis '|($ 2 3)|'</code>, which prints <code>score 1.000</code>, an empty <code>terms</code> line and <code>evidence 0 line(s)</code> with no piped record. With a record on stdin, see the figure above: <code>score 1.000</code>, <code>terms compiler</code>, <code>evidence 1 line(s)</code>. This is the legacy record calculus, not orchestration.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong>Quote programs in single quotes.</strong> Programs contain <code>$</code>, <code>(</code> and shell metacharacters; double quotes let the shell expand <code>$</code>. Save long programs as <code>.rebis</code> files.</li>
+<li><strong><code>rebis "&lt;program&gt;"</code> is not orchestration.</strong> <code>rebis '("a" "b")'</code> prints <code>score</code>, <code>terms</code> and <code>evidence</code> from the legacy record calculus and makes no provider calls. For orchestration semantics use <code>check</code>, <code>typecheck</code>, <code>fmt</code>, <code>run</code> (local forms), <code>repl</code>, or a host such as Kaos.</li>
+<li><strong><code>rebis tree</code> changes output when stdin is piped.</strong> In a terminal it shows plain structure; with piped stdin it scores each node and prints <code>score</code> and line-count annotations. Pipe <code>&lt; /dev/null</code> or run interactively for the plain tree.</li>
+<li><strong><code>check</code> is syntax, <code>typecheck</code> is contracts.</strong> <code>rebis check</code> only parses; <code>typecheck</code> resolves imports best-effort, solves signatures and costs, and exits nonzero on solve diagnostics. Use <code>kaos rebis check</code> or <code>resolve_modules_checked</code> for strict imports.</li>
+<li><strong>Module lookup is local and read-only.</strong> Standalone commands check embedded <code>std/</code>, then <code>REBIS_COLLECTION_PATH</code>, mapping <code>a/b</code> to <code>&lt;root&gt;/a/b.rebis</code>. Missing non-std modules are ignored by standalone typechecking.</li>
+<li><strong>No arguments is an error.</strong> <code>rebis</code> prints usage to stderr and exits nonzero; <code>--help</code>, <code>-h</code> and <code>help</code> print it to stdout and exit 0. A missing file reports <code>could not read ...</code>.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="repl" aria-labelledby="repl-title">
+<h2 id="repl-title">Interactive REPL</h2>
+<p>The REPL teaches the language one form at a time. It lets you define and redefine macros, answer prompts yourself, dry-run with echo mode and inspect what the image cached, without a provider.</p>
+<p><code>rebis repl</code> opens a live image you type into. A <code>~</code> form defines or redefines a macro in the image; every later form sees the new definition at its next call. Any other form runs in the image against a fresh empty host record for that form; definitions and compiled modules persist across forms, but accepted answers and evidence do not carry from one form to the next. The image keeps compiled modules, checked programs and global definitions across forms, using the same <code>Image</code> machinery hosts embed. The prompt is <code>rebis&gt; </code>; an incomplete form continues on <code>  ...&gt; </code> until brackets and quotes balance. <code>;</code> comments are recognized and <code>|</code> numeric planes are tracked while checking completeness.</p>
+<p>With no model attached, the person at the terminal stands in for the oracle: each prompt is shown after <code>? </code> and the line typed after <code>&gt; </code> is its answer. An empty line declines. Echo mode answers every prompt with its own effective prompt text instead, for a deterministic dry run with no model call. Diagnostics print after <code>! </code>; the program result prints after <code>= </code>, or <code>= (nothing)</code> when there is no answer.</p>
+<table>
+<thead><tr><th>Command</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>:help</code> or <code>:h</code></td><td>Print the REPL help listing forms and commands.</td></tr>
+<tr><td><code>:defs</code></td><td>List the image's global definition names.</td></tr>
+<tr><td><code>:show &lt;name&gt;</code></td><td>Print a definition's canonical source, or <code>no definition named "name"</code>.</td></tr>
+<tr><td><code>:undef &lt;name&gt;</code></td><td>Remove a definition; prints <code>removed</code> or <code>no such definition</code>.</td></tr>
+<tr><td><code>:load &lt;file&gt;</code></td><td>Define every top-level <code>~</code> in the file (including routed definitions), then run the remaining forms together in order. Imports in the file stay in scope for its executable forms. A missing or invalid file prints <code>error: …</code>.</td></tr>
+<tr><td><code>:echo</code>, <code>:echo on</code>, <code>:echo off</code></td><td>Turn echo mode on or off; prints <code>echo on</code> or <code>echo off</code>. <code>:echo</code> with no argument turns it on.</td></tr>
+<tr><td><code>:stats</code></td><td>Print <code>ImageStats { modules_compiled, modules_reused, programs_checked, checks_reused, definitions }</code> and the image generation number.</td></tr>
+<tr><td><code>:quit</code> or <code>:q</code></td><td>Leave the REPL.</td></tr>
+</tbody>
+</table>
+<p>For example, defining and redefining a macro:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">REPL session</span><button type="button" class="copy" data-copy="repl-session">Copy</button></figcaption>
+  <pre><code id="repl-session">:echo on
+(~ greet (who) ($ "hello " who))
+(greet "Ana")
+(~ greet (who) ($ "good evening " who))
+(greet "Ana")
+:show greet
+:stats
+:undef greet
+:defs
+:quit</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed output · trimmed</span><button type="button" class="copy" data-copy="repl-session-out">Copy</button></figcaption>
+  <pre><code id="repl-session-out">Rebis live image · :help for commands
+rebis&gt; echo on
+rebis&gt; defined greet
+rebis&gt; ? hello Ana
+= hello Ana
+rebis&gt; redefined greet
+rebis&gt; ? good evening Ana
+= good evening Ana
+rebis&gt; (~ greet (who) ($ "good evening " who))
+rebis&gt; ImageStats { modules_compiled: 0, modules_reused: 0, programs_checked: 2, checks_reused: 0, definitions: 2 } generation 2
+rebis&gt; removed
+rebis&gt; rebis&gt;</code></pre>
+</figure>
+<p>In interactive mode with echo off, answering the prompt <code>Hello world</code> with <code>Alice</code> after running <code>($ "Hello " "world")</code> prints <code>= Alice</code>. Echo mode returns the whole effective prompt, including any appended <code>INPUT:</code> block, so a mediator's output repeats its input block; the transcript above is trimmed of blank lines and repeated blocks. In that transcript, the line beginning <code>rebis&gt; (~ greet (who) ($ "good evening " who))</code> is the output of <code>:show greet</code>, not a typed form; the REPL does not echo commands you type. The standalone REPL resolves modules through <code>REBIS_COLLECTION_PATH</code> and the embedded <code>std/</code> library, recompiling a collection module when its modification time changes. It provides no input inlet, so <code>&amp;</code> and <code>&amp;:</code> obtain nothing and emit <code>InputUnavailable</code>.</p>
+<h3>Practice and pitfalls</h3>
+<p>Use <code>:load</code> to bring a whole file into the image. Load the gate and review files from the first task and inspect what was defined and checked:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · driving the REPL</span><button type="button" class="copy" data-copy="repl-load">Copy</button></figcaption>
+  <pre><code id="repl-load">printf ':echo on\n:load gate.rebis\n:defs\n:load review.rebis\n:stats\n:quit\n' | rebis repl</code></pre>
+</figure>
+<p><code>:load gate.rebis</code> defines <code>below</code> and runs the gate, printing <code>= 2</code>; <code>:defs</code> lists <code>below</code>; <code>:show below</code> prints its canonical definition; <code>:stats</code> shows a non-zero <code>programs_checked</code> and <code>definitions</code> count (observed after loading both files: <code>programs_checked: 2, checks_reused: 0, definitions: 1</code>). Reloading a changed definition prints <code>redefined</code>.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong>Every firing reads a line from stdin interactively.</strong> When piping a session, turn on <code>:echo on</code> first; otherwise the first prompt consumes the next command as its answer.</li>
+<li><strong>Definitions persist, records do not.</strong> A macro defined in one form is visible later, but a prompt answered in one form is not recalled by <code>(? ...)</code> in the next. Put related steps in one form or load one file.</li>
+<li><strong>A blank line declines a prompt.</strong> Pressing Enter at <code>&gt; </code> answers nothing; in echo mode the prompt itself is returned. Use <code>:echo off</code> for manual answers.</li>
+<li><strong><code>:show</code> and <code>:undef</code> expect a name.</strong> <code>:show</code> prints canonical source or <code>no definition named "..."</code>; <code>:undef</code> prints <code>removed</code> or <code>no such definition</code>; unknown colon commands print <code>unknown command ...; :help lists them</code>.</li>
+<li><strong>Completeness is syntactic.</strong> Multi-line forms continue at <code>  ...&gt; </code> until brackets, quotes and numeric bars balance; comments and strings are ignored. An unbalanced form never runs, and a missing <code>:load</code> file prints <code>error: ...</code>.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="hosts" aria-labelledby="hosts-title">
+<h2 id="hosts-title">Embedding in Rust</h2>
+<p>In a real application your code is the host: it owns the provider, credentials, records, tools, timeouts and persistence, while Rebis parses, checks and evaluates workflows against the oracle and record interfaces. The complete compiled example below handles successes, rescues, failures and budgets.</p>
+<p>Rebis is not currently published on crates.io (version 0.0.1, active development). The Cargo package is <code>rebis-lang</code> and the Rust import is <code>rebis_lang</code>. In an application beside a Rebis checkout, add the path dependency to the manifest:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Cargo.toml</span><button type="button" class="copy" data-copy="hosts-toml">Copy</button></figcaption>
+  <pre><code id="hosts-toml">[dependencies]
+rebis-lang = { path = "../rebis" }</code></pre>
+</figure>
+<p>This complete host implements a deterministic model, seeds a record, runs successful, rescued, failed and budget-limited programs, and inspects the results. It was compiled and run offline against the Rebis checkout.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Rust · complete host example</span><button type="button" class="copy" data-copy="hosts-rs">Copy</button></figcaption>
+  <pre><code id="hosts-rs">use rebis_lang::{
+    orchestrate, orchestrate_with_limits, parse, NoModules, Oracle, Record, RuntimeLimits,
+};
+
+struct Host;
+
+impl Oracle for Host {
+    fn fire(&amp;self, prompt: &amp;str) -&gt; Option&lt;String&gt; {
+        self.try_fire(prompt).ok().flatten()
+    }
+
+    fn try_fire(&amp;self, prompt: &amp;str) -&gt; Result&lt;Option&lt;String&gt;, String&gt; {
+        match prompt {
+            "Which release introduced the regression?" =&gt; Ok(Some("v1.4".to_owned())),
+            "Repair the missing answer." =&gt; Ok(Some("recovered from logs".to_owned())),
+            "Decline this request." =&gt; Ok(None),
+            "Fail this request." =&gt; Err("provider timeout".to_owned()),
+            "one" =&gt; Ok(Some("1".to_owned())),
+            "two" =&gt; Ok(Some("2".to_owned())),
+            _ =&gt; Err(format!("unexpected prompt: {prompt}")),
+        }
+    }
+}
+
+fn main() {
+    let host = Host;
+
+    // 1. A host-seeded record and a successful call.
+    let program = parse(r#""Which release introduced the regression?""#).unwrap();
+    let mut record = Record::from_texts(&amp;["release 3.2 shipped friday"]);
+    let run = orchestrate(&amp;program, &amp;mut record, &amp;host);
+    assert!(run.diagnostics.is_empty());
+    assert_eq!(run.output.as_deref(), Some("v1.4"));
+    println!("success: {:?}", run.output);
+
+    // 2. A decline is rescued; the repair sees the failure as INPUT.
+    let program =
+        parse(r#"(%? "Decline this request." "Repair the missing answer.")"#).unwrap();
+    let run = orchestrate(&amp;program, &amp;mut Record::from_texts::&lt;&amp;str&gt;(&amp;[]), &amp;host);
+    assert!(run.diagnostics.is_empty());
+    assert_eq!(run.output.as_deref(), Some("recovered from logs"));
+    println!("rescued: {:?}", run.output);
+
+    // 3. A provider error stays a typed diagnostic.
+    let program = parse(r#""Fail this request.""#).unwrap();
+    let run = orchestrate(&amp;program, &amp;mut Record::from_texts::&lt;&amp;str&gt;(&amp;[]), &amp;host);
+    assert!(!run.diagnostics.is_empty());
+    assert_eq!(run.output, None);
+    println!("error: {:?}", run.diagnostics);
+
+    // 4. Explicit budgets stop a run before a call crosses the oracle.
+    let program = parse(r#"("one" "two")"#).unwrap();
+    let limits = RuntimeLimits::standard().with_model_calls(1);
+    let run = orchestrate_with_limits(
+        &amp;program,
+        &amp;mut Record::from_texts::&lt;&amp;str&gt;(&amp;[]),
+        &amp;host,
+        &amp;NoModules,
+        limits,
+        &amp;mut |_| {},
+    );
+    assert_eq!(run.diagnostics.len(), 1);
+    println!("limited: {:?}", run.diagnostics);
+}</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed output</span><button type="button" class="copy" data-copy="hosts-rs-out">Copy</button></figcaption>
+  <pre><code id="hosts-rs-out">success: Some("v1.4")
+rescued: Some("recovered from logs")
+error: [OracleFailure { message: "provider timeout" }]
+limited: [ModelCallLimit { limit: 1 }]</code></pre>
+</figure>
+<p>Parse before any provider call, build the initial <code>Record</code> only from sources the user authorized, and keep the returned output, firing trace, events and diagnostics. <code>orchestrate</code> is the convenience entry point; <code>orchestrate_with_limits</code> takes an explicit <code>RuntimeLimits</code>, a <code>ModuleResolver</code> such as <code>NoModules</code>, and an observer closure. Other entry points are <code>orchestrate_with_observer</code>, <code>orchestrate_with_runtime</code>, <code>orchestrate_with_inlet</code>, <code>orchestrate_parallel</code> and <code>orchestrate_parallel_with_inlet</code>.</p>
+<h3>The Oracle seam</h3>
+<p><code>Oracle::fire</code> is the only required method. Defaulted methods form a ladder so a host implements only what it cares about; each forwards to the next one beneath it.</p>
+<table>
+<thead><tr><th>Method</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>fire(prompt)</code></td><td>Required one-method contract: answer a prompt or return <code>None</code>.</td></tr>
+<tr><td><code>try_fire(prompt)</code></td><td>Distinguish an intentional decline (<code>Ok(None)</code>) from a provider failure (<code>Err(message)</code>).</td></tr>
+<tr><td><code>try_fire_scoped(prompt, scope, call)</code></td><td>Identify a stable firing position inside parallel branches.</td></tr>
+<tr><td><code>try_fire_routed(prompt, model, scope, call)</code></td><td>Receive the effective <code>/ selector</code> or <code>None</code> for the host default; resolve it against the host's own provider registry.</td></tr>
+<tr><td><code>try_fire_attached(prompt, attached, model, scope, call)</code></td><td>Carry attachments supplied by <code>&amp;:</code> / <code>&amp;</code> beside the unchanged prompt; refuse rather than silently drop an unsupported type.</td></tr>
+<tr><td><code>try_fire_thinking(prompt, attached, model, thinking, scope, call)</code></td><td>Receive <code>Thinking</code> from <code>&lt;-&gt;</code> / <code>&gt;-&lt;</code>: kept apart, closed, or host default.</td></tr>
+<tr><td><code>try_fire_effort(prompt, attached, model, thinking, effort, scope, call)</code></td><td>Receive both thinking modality and <code>Effort</code> from <code>: low/medium/high/max</code>; narrower <code>&gt;-&lt;</code> wins over effort.</td></tr>
+<tr><td><code>try_fire_call(request)</code></td><td>Structured call boundary with original prompt and optional byte span for host projection; default forwards the ladder.</td></tr>
+<tr><td><code>try_recall</code>, <code>observe</code>, <code>observe_trace</code></td><td>Learned functions: return a trusted answer to skip the block, observe taught examples and per-module traces.</td></tr>
+<tr><td><code>permits_model(selector)</code></td><td>Allow or refuse a model selector chosen by a run via <code>(/ ,name …)</code>; written selectors are not queried.</td></tr>
+<tr><td><code>mediate(name, branches)</code></td><td>Claim a pure-symbol mediator by name; returns <code>Mediation::Declined</code>, <code>Chose</code>, <code>Refused</code> or <code>Failed</code>. Decline by default and claim only a short documented list.</td></tr>
+<tr><td><code>begin_parallel</code>, <code>finish_parallel</code></td><td>Prepare and reconcile resources for concurrent square children; return <code>Ok(false)</code> to ask for sequential evaluation.</td></tr>
+</tbody>
+</table>
+<p><code>fire</code> receives the prompt and transport labels unchanged; the runtime authors no prompt text of its own beyond the documented <code>INPUT:</code> and <code>RESULT n:</code> labels. Learned functions are keyed by <code>learned_function_id</code> (<code>lf-</code> plus a stable hash of canonical block source), and checkpoints forward learning callbacks without journaling a learner. <code>Checkpointed</code> and <code>Journal</code> provide optional replay/journaling around an oracle.</p>
+<p>To build the example, place <code>Cargo.toml</code> with <code>rebis-lang = { path = "../rebis" }</code> beside a <code>src/main.rs</code> containing the Rust program above and run <code>cargo run --offline</code> (or <code>cargo run</code>). The crate has no third-party dependencies, so the build needs only the local checkout and a Rust toolchain. The output shown above is the exact observed output of that crate against this checkout.</p>
+
+<h3>Records, inputs, modules and live images</h3>
+<p><code>Record::from_texts</code> builds accepted evidence from texts; <code>with_stopwords</code> supplies a custom tokenizer stopword list; <code>append_text</code> appends evidence; <code>recall</code> and <code>supersede</code> expose record operations. <code>record.context_mut()</code> is the separate charged context archive: seed it with <code>ContextOrigin</code>-labelled entries via <code>append</code> or <code>append_charged</code> before orchestration, and read <code>Orchestration::value</code> / <code>Value::as_context</code> to retain tree identity, paths, charge and provenance. Archive entries are separate from accepted evidence.</p>
+<p><code>Inlet</code> supplies <code>(&amp;)</code> through <code>ask(label)</code> and <code>(&amp;: source)</code> through <code>load(source)</code>. <code>load</code> defaults to <code>None</code>, so file access is granted only by writing it; confine names to an intended root. <code>Received</code> carries text and optional <code>Attachment</code> bytes. <code>ModuleResolver</code> supplies <code>(# name)</code> source without executing it; the core validates definition-only bodies, caches loads, detects cycles and enforces the module limit. <code>resolve_modules_checked</code> gives an acceptance gate that reports module diagnostics; <code>resolve_modules</code> is best-effort inspection.</p>
+<p><code>Image</code> is the host-side live image behind the REPL. It keeps compiled modules keyed by resolver fingerprint, checked programs and global definitions shared across runs. <code>image.define(source)</code> installs named <code>~</code> definitions only (optionally routed) and takes effect on the next call in every run, including runs in progress; <code>run</code> / <code>run_with_inlet</code> execute through the image; <code>source_of</code>, <code>definitions</code>, <code>undefine</code>, <code>forget_module</code>, <code>generation</code>, <code>stats</code> and <code>record</code> expose its state. Images are <code>Sync</code> and may be shared across concurrent runs and branches. The crate also exposes <code>memory::SymbolicMemory</code> for host-neutral symbolic context projection and <code>memdex</code> as an opt-in indexed shared memory module; the evaluator itself never calls <code>memdex</code>. Hosts own persistence, timeouts, permissions, retries and policy.</p>
+<h3>Practice and pitfalls</h3>
+<p>The example exercises the four outcomes you must handle: an answered prompt, a declined prompt repaired with <code>%?</code>, a provider error kept as <code>OracleFailure</code>, and a run stopped early by <code>ModelCallLimit</code>. To extend it, add a case that seeds evidence with <code>Record::from_texts</code>, evaluates <code>(? topic)</code> and inspects <code>run.trace</code> for firing order. The same pattern tests routing, attachments, <code>Inlet</code>, modules and learned functions offline.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong>Do not stop at <code>fire</code> in production.</strong> Implement <code>try_fire</code> so provider errors become <code>Err(message)</code> and refusals become <code>Ok(None)</code>; otherwise <code>%?</code> cannot tell whether a step is repairable.</li>
+<li><strong>Check diagnostics and output together.</strong> Failed or rescued runs may have <code>None</code>, partial output, or diagnostics alongside a value. Inspect <code>run.diagnostics</code> before accepting <code>run.output</code>, and stream events with an observer when live feedback matters.</li>
+<li><strong>Records are host-supplied.</strong> <code>Record::from_texts</code> builds accepted evidence; the charged context archive is separate via <code>record.context_mut()</code>. Seed only authorized data and treat model text as untrusted.</li>
+<li><strong>Limits are explicit.</strong> <code>orchestrate</code> uses <code>RuntimeLimits::standard()</code>; <code>orchestrate_with_limits</code> caps model calls, expansions, modules, nesting, concurrency or context visits. <code>with_model_calls(0)</code> makes execution model-silent; module import limit 0 disables imports; concurrency 1 is sequential.</li>
+<li><strong>Capabilities are opt-in.</strong> <code>Inlet::load</code> defaults to <code>None</code>; confine names to an intended root. <code>NoModules</code> grants no host modules beyond embedded <code>std/</code>. <code>ModuleResolver</code> supplies source but never executes it.</li>
+<li><strong>Hosts own the rest.</strong> Timeouts, retries, tool permissions, trace disclosure, persistence and provider response validation stay outside the language core. For parallel evaluation, implement <code>begin_parallel</code> / <code>finish_parallel</code> with branch-scoped provider sessions.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="stdlib" aria-labelledby="stdlib-title">
+<h2 id="stdlib-title">Standard library</h2>
+<p>The embedded standard library gives common patterns stable names: best-of-k selection, judged loops, debate panels, rescue ladders, context retrieval, exact linear algebra. It is part of the crate and resolves identically offline under every host.</p>
+<p>The embedded standard library lives in <code>src/std/</code> as 48 definition-only modules with 408 public <code>std-</code> macros in the current checkout, included in the crate with <code>include_str!</code> and embedded before any host resolver. Each module is documented inline with purpose, parameter contracts, cost notes and examples; tests enforce that every macro documents its cost and each parameter. <code>(# std/flow)</code> resolves identically under every host, offline. <code>(# std)</code> imports every embedded module in stable inventory order. The <code>std/</code> namespace is reserved: unknown <code>std/</code> names never fall through to a host resolver, and embedded modules count against the module cache and budget like any others. Registration is source-order, last wins, so a later definition or import shadows an earlier name.</p>
+<p>Public macros are prefixed <code>std-</code> to avoid collisions when std, collection and user modules share one lexical scope. Structural modules carry no prompt text; exactly three modules are phrasal and exempt — <code>std/canon</code> (judgment protocol), <code>std/shape</code> (answer contracts) and <code>std/grimoire</code> (drafting instruction). Wherever a macro takes a judge, a symbol judge means deterministic promptless mediation and a prompt or program judge means prompted mediation. Structural substitution re-executes arguments wherever their parameters occur, so cost notes are part of every definition.</p>
+<table>
+<thead><tr><th>Tier</th><th>Module</th><th>Main vocabulary and purpose</th></tr></thead>
+<tbody>
+<tr><td>kernel</td><td><code>std/flow</code></td><td><code>std-apply</code> <code>std-compose</code> <code>std-flip</code> <code>std-twice</code> <code>std-fan</code> <code>std-fan-three</code> <code>std-context-apply</code>; application, composition, fan-out.</td></tr>
+<tr><td>kernel</td><td><code>std/category</code></td><td><code>std-dagger</code> <code>std-opposite</code> <code>std-gather-two</code> <code>std-gather-three</code> <code>std-context-join</code>; composition, identity, inversion and the free gather.</td></tr>
+<tr><td>kernel</td><td><code>std/spread</code></td><td><code>std-best-of-two</code> <code>std-best-of-three</code> <code>std-best-of-five</code> <code>std-best-context</code>; verified best-of-k, promptless with a symbol judge.</td></tr>
+<tr><td>kernel</td><td><code>std/map</code></td><td><code>std-map-two</code> <code>std-map-three</code> <code>std-zip</code> <code>std-map-context</code>; static decomposition across inputs or workers.</td></tr>
+<tr><td>kernel</td><td><code>std/gate</code></td><td><code>std-gate</code> <code>std-or-else</code> <code>std-audit</code> <code>std-gate-context</code>; on-topic guard, tie-break fallback, independent re-derivation.</td></tr>
+<tr><td>kernel</td><td><code>std/loops</code></td><td><code>std-loop</code> <code>std-stabilize</code> <code>std-context-loop</code>; judged iteration and convergence.</td></tr>
+<tr><td>kernel</td><td><code>std/control</code></td><td><code>std-if</code> <code>std-when</code> <code>std-unless</code> <code>std-guard</code> <code>std-return</code> <code>std-return-if</code> <code>std-exit-if</code> <code>std-if-context</code>; lazy control on <code>%</code> and <code>&lt;/&gt;</code>.</td></tr>
+<tr><td>kernel</td><td><code>std/rescue</code></td><td><code>std-rescued</code> <code>std-quietly</code> <code>std-failure-of</code> <code>std-retry-once</code> <code>std-first-answer</code> <code>std-first-of</code> <code>std-carried</code> <code>std-rescue-context</code>; rescue ladders and state cells.</td></tr>
+<tr><td>kernel</td><td><code>std/items</code></td><td><code>std-items</code> <code>std-item-count</code> <code>std-each-item</code> <code>std-map-items</code> <code>std-best-item</code> <code>std-items-context</code>; a model's list as a list.</td></tr>
+<tr><td>kernel</td><td><code>std/capture</code></td><td><code>std-curried</code> <code>std-kept</code> <code>std-briefed-worker</code> <code>std-composed-captured</code> <code>std-capture-context</code>; workers built with captured values.</td></tr>
+<tr><td>kernel</td><td><code>std/context</code></td><td><code>std-performed</code> <code>std-obtained</code> <code>std-forgotten</code> <code>std-once</code> <code>std-briefed</code> <code>std-compacted</code> <code>std-narrowed</code> <code>std-context-briefed</code>; the record as a budget and memory compaction.</td></tr>
+<tr><td>strategy</td><td><code>std/evolve</code></td><td><code>std-evolve</code> <code>std-ascend</code> <code>std-evolve-context</code>; judged hill-climbing.</td></tr>
+<tr><td>strategy</td><td><code>std/debate</code></td><td><code>std-debate</code> <code>std-panel-three</code> <code>std-cross-examine</code> <code>std-red-team</code> <code>std-debate-context</code>; adversarial structures.</td></tr>
+<tr><td>strategy</td><td><code>std/dialectic</code></td><td><code>std-diamond</code> <code>std-reversible</code> <code>std-synthesis</code> <code>std-face</code> <code>std-anneal</code> <code>std-context-refined</code>; reconciliation geometry and self-similar growth.</td></tr>
+<tr><td>strategy</td><td><code>std/assurance</code></td><td><code>std-verified</code> <code>std-review</code> <code>std-repair-until</code> <code>std-bounded</code> <code>std-bounded-retry</code> <code>std-review-context</code>; verified review, repair and bounded protocols.</td></tr>
+<tr><td>strategy</td><td><code>std/canon</code></td><td><code>std-binary</code> <code>std-agreed</code> <code>std-reconciled</code> <code>std-invert</code> <code>std-steelman</code> <code>std-preface</code> <code>std-substantive</code> <code>std-context-answer</code>; phrasal judgment protocol.</td></tr>
+<tr><td>strategy</td><td><code>std/shape</code></td><td><code>std-final-only</code> <code>std-one-word</code> <code>std-stepwise</code> <code>std-with-evidence</code> <code>std-context-report</code>; phrasal answer contracts.</td></tr>
+<tr><td>figure</td><td><code>std/geometry</code></td><td><code>std-edge</code> <code>std-circuit</code> <code>std-holonomy</code> <code>std-triangle</code> <code>std-radial</code> <code>std-context-radial</code>; closed circuits, holonomy, order-invariance and wheel.</td></tr>
+<tr><td>figure</td><td><code>std/divine-geometry</code></td><td><code>std-next</code> <code>std-vesica</code> <code>std-triquetra</code> <code>std-inscribe</code> <code>std-section</code> <code>std-golden</code> <code>std-context-section</code>; proportion and self-generating figures.</td></tr>
+<tr><td>search</td><td><code>std/search</code></td><td><code>std-try-else</code> <code>std-route-two</code> <code>std-route-three</code> <code>std-dnc</code> <code>std-tot</code> <code>std-search-context</code>; lazy fallback, specialist routing, divide and conquer, tree-of-thoughts.</td></tr>
+<tr><td>search</td><td><code>std/tournament</code></td><td><code>std-tournament-four</code> <code>std-playoff</code> <code>std-consensus-three</code> (+ re-exports <code>std/spread</code>) <code>std-context-tournament</code>; bracket reduction and consensus merge.</td></tr>
+<tr><td>search</td><td><code>std/reflexion</code></td><td><code>std-reflexion</code> <code>std-exchange</code> <code>std-duel</code> <code>std-reflexion-context</code>; critique-and-retry and symmetric multi-round exchange.</td></tr>
+<tr><td>search</td><td><code>std/committee</code></td><td><code>std-chaired-panel</code> <code>std-quorum</code> <code>std-campaign</code> <code>std-context-panel</code>; criteria-fed panels and plan-execute-review.</td></tr>
+<tr><td>restart</td><td><code>std/spiral</code></td><td><code>std-draw</code> <code>std-solar</code> <code>std-lunar</code> <code>std-spiral</code> <code>std-restart</code> (+ re-exports <code>std/divine-geometry</code>) <code>std-restart-context</code>; Fibonacci restart scheduling and banishment.</td></tr>
+<tr><td>restart</td><td><code>std/sieve</code></td><td><code>std-when-both</code> <code>std-when-either</code> <code>std-guard-both</code> <code>std-guard-either</code> <code>std-sieve-three</code> <code>std-sieve-context</code>; short-circuit conjunction and disjunction over judges.</td></tr>
+<tr><td>restart</td><td><code>std/mirror</code></td><td><code>std-mirror</code> <code>std-both-ways</code> <code>std-obverse</code> <code>std-alternate</code> <code>std-context-reflection</code>; orientation duality as a combinator.</td></tr>
+<tr><td>restart</td><td><code>std/parallel</code></td><td><code>std-paired</code> <code>std-in-stages</code> <code>std-reconvened</code> <code>std-reconvened-three</code> <code>std-reduced</code> <code>std-context-paired</code>; independent workers, phases and all-reduce.</td></tr>
+<tr><td>restart</td><td><code>std/seam</code></td><td><code>std-await</code> <code>std-received</code> <code>std-gated-by</code> <code>std-supervised</code> <code>std-context-from-input</code>; the <code>&amp;</code> input seam and host-in-the-loop gate.</td></tr>
+<tr><td>restart</td><td><code>std/group</code></td><td><code>std-turn</code> <code>std-half-turn</code> <code>std-conjugated</code> <code>std-norm-of</code> <code>std-orbit-three</code> <code>std-commutator</code> (+ 8 more) <code>std-context-orbit</code>; the quarter turn as a group.</td></tr>
+<tr><td>restart</td><td><code>std/harness</code></td><td><code>std-attempt</code> <code>std-briefed-attempt</code> <code>std-checked</code> <code>std-solve</code> <code>std-context-attempt</code>; one bounded checked attempt.</td></tr>
+<tr><td>restart</td><td><code>std/escalate</code></td><td><code>std-arbitrated</code> <code>std-arbitrated-three</code> <code>std-arbitrated-attempt</code> <code>std-briefed-arbitration</code> <code>std-arbitrated-solve</code> <code>std-arbitrate-context</code>; harness shapes with generative mediation.</td></tr>
+<tr><td>restart</td><td><code>std/thought</code></td><td><code>std-terse</code> <code>std-decided</code> <code>std-sorted</code> <code>std-reasoned</code> <code>std-accountable</code> <code>std-considered</code> <code>std-hard</code> <code>std-deliberated</code> <code>std-panel</code> <code>std-considered-context</code>; thinking and effort wrappers.</td></tr>
+<tr><td>restart</td><td><code>std/measure</code></td><td><code>std-add</code> <code>std-fold-times</code> <code>std-times</code> <code>std-power</code> <code>std-under</code> <code>std-over</code> <code>std-equal</code> <code>std-at-least</code> <code>std-root</code> <code>std-spent</code> <code>std-known</code> <code>std-size</code> <code>std-weight</code> <code>std-enough</code> <code>std-cheaper-than</code> <code>std-shifted</code> <code>std-centred</code> <code>std-divide</code> <code>std-abs</code> <code>std-gap</code> <code>std-coarse</code> <code>std-context-count</code> <code>std-context-tokens</code> <code>std-context-charge</code>; free arithmetic, comparison and run measurement.</td></tr>
+<tr><td>restart</td><td><code>std/list</code></td><td><code>std-first</code> <code>std-rest</code> <code>std-length</code> <code>std-empty</code> <code>std-reversed</code> <code>std-joined</code> <code>std-tagged</code> <code>std-total</code> <code>std-mean-of</code> <code>std-largest</code> <code>std-smallest</code> <code>std-context-charges</code> <code>std-context-spans</code>; list operations and context vectors.</td></tr>
+<tr><td>restart</td><td><code>std/linear</code></td><td><code>std-entry</code> <code>std-row-of</code> <code>std-column-of</code> <code>std-dot</code> <code>std-product-of</code> <code>std-identity</code> <code>std-transposed</code> <code>std-adjoint</code> <code>std-determinant</code> <code>std-trace</code> <code>std-rank</code> <code>std-inverse</code> <code>std-solved</code> <code>std-augmented</code> <code>std-consistent</code> <code>std-least-squares</code> <code>std-norm</code> <code>std-projection</code> <code>std-cross</code> <code>std-rotation</code> (+ more) <code>std-context-weighted</code>; exact linear algebra over the extent.</td></tr>
+<tr><td>restart</td><td><code>std/sample</code></td><td><code>std-mean</code> <code>std-midpoint</code> <code>std-spread</code> <code>std-deviation</code> <code>std-typical-gap</code> <code>std-portion</code> <code>std-scaled</code> <code>std-percent</code> <code>std-within</code> <code>std-nearer</code> <code>std-enough-agreed</code> <code>std-context-mean-charge</code>; statistics over quantities.</td></tr>
+<tr><td>restart</td><td><code>std/memory</code></td><td><code>std-recall</code> <code>std-informed</code> <code>std-grounded</code> <code>std-recalled</code> <code>std-continuity</code> <code>std-arc</code> <code>std-context-informed</code>; flashbacks and memory shape.</td></tr>
+<tr><td>restart</td><td><code>std/amend</code></td><td><code>std-corrected</code> <code>std-corrected-if</code> <code>std-holding</code> <code>std-holding-mechanically</code> <code>std-amended</code> <code>std-corrected-from-context</code>; <code>*</code> and <code>@</code> correction and rules.</td></tr>
+<tr><td>restart</td><td><code>std/meta</code></td><td><code>std-drafted</code> <code>std-drafted-or</code> <code>std-tried-out</code> <code>std-vetted</code> <code>std-rewritten</code> <code>std-drafted-context</code>; <code>&gt;&lt;</code> program generation.</td></tr>
+<tr><td>restart</td><td><code>std/source</code></td><td><code>std-reflected</code> <code>std-self-framed</code> <code>std-self-recall</code> <code>std-until</code> <code>std-self-loop</code> <code>std-first-pass</code> <code>std-source-context</code>; <code>&lt;&gt;</code> self-reference.</td></tr>
+<tr><td>restart</td><td><code>std/grimoire</code></td><td><code>std-wish</code> <code>std-lore</code> <code>std-keep-spell</code> <code>std-draft</code> <code>std-revise</code> <code>std-approve</code> <code>std-settle</code> <code>std-cast</code> <code>std-scribe</code> <code>std-spell</code> <code>std-session</code> <code>std-draft-context</code>; phrasal drafting and approval.</td></tr>
+<tr><td>restart</td><td><code>std/imaginary</code></td><td><code>std-imagined</code> <code>std-weighed</code> <code>std-surveyed</code> <code>std-rehearsed</code> <code>std-ablated</code> <code>std-noted</code> <code>std-retried</code> <code>std-explored</code> <code>std-considered-privately</code> <code>std-settled-privately</code> <code>std-reconsidered</code>; exploration without remembering the exploration.</td></tr>
+<tr><td>archive</td><td><code>std/archive</code></td><td><code>std-archive</code> <code>std-select</code> <code>std-context-children</code> <code>std-context-parent</code> <code>std-context-origin</code> <code>std-context-span</code> <code>std-context-charged</code> <code>std-context-take</code> <code>std-context-union</code> <code>std-context-intersection</code>; charged context snapshots and set operations.</td></tr>
+<tr><td>archive</td><td><code>std/retrieve</code></td><td><code>std-retrieve</code> <code>std-retrieve-window</code> <code>std-retrieve-either</code> <code>std-retrieve-both</code> <code>std-retrieve-any</code>; bounded lexical retrieval, contextual windows and lazy fallback.</td></tr>
+<tr><td>archive</td><td><code>std/provenance</code></td><td><code>std-user-requirements</code> <code>std-run-findings</code> <code>std-prior-advice</code> <code>std-attempt-history</code> <code>std-failure-context</code> <code>std-conversation-context</code>; role-specific views with provenance, not authority.</td></tr>
+<tr><td>archive</td><td><code>std/investigate</code></td><td><code>std-investigate</code> <code>std-compare-context</code> <code>std-investigate-failures</code>; investigations over retained context with separate tree arguments.</td></tr>
+<tr><td>restart</td><td><code>std/veil</code></td><td><code>std-seal</code> <code>std-open</code> <code>std-seal-codes</code> <code>std-open-codes</code> <code>std-seal-shift</code> <code>std-seal-verified</code> <code>std-seal-same</code> <code>std-veil-length</code>; text-plane sealing, codepoint transport and zero-trust verdicts over the numeric crossings <code>[ords]</code>, <code>[text]</code>, <code>[veil]</code>, <code>[unveil]</code> and <code>[shift]</code>.</td></tr>
+<tr><td>correspondence</td><td><code>std/correspondence</code></td><td><code>std-share</code> <code>std-memo</code> <code>std-settled</code> <code>std-invariant</code>; sameness across word, value, record, dream and orientation layers.</td></tr>
+</tbody>
+</table>
+<p>Dedicated context modules are <code>std/archive</code> (capture and set operations), <code>std/retrieve</code> (limited and/or queries, windows, lazy fallback), <code>std/provenance</code> (separate user requirements, outputs, advice, attempts and failures) and <code>std/investigate</code> (workers receive separate bound trees). Scope arguments are already-bound context trees; helpers assert <code>(within scope)</code>, and errors propagate rather than silently resetting a selection to the whole archive. Exact measurements reuse <code>[context-count]</code>, <code>[context-tokens]</code>, <code>[context-charge]</code>, <code>[context-charges]</code> and <code>[context-spans]</code>.</p>
+<p>Known limits of the standard library: it cannot dynamically destructure a model answer into branches (use <code>#</code>/<code>?#</code> and <code>std/items</code> where a list is wanted), answers route as <code>INPUT:</code> and never become prompt text, there is no cancellation or race, deterministic judges are topical gates rather than correctness oracles (tests and compilers remain host territory), arity families replace numerals, port names are not values, composed text budgets are text, and <code>$</code> carries text while <code>-&gt;</code> carries computed values. The API index is <code>STD_API.md</code> and the context application map is <code>STD_CONTEXT.md</code>.</p>
+<h3>Practice and pitfalls</h3>
+<p>A standard-library program can still be local and exact. Save this as <code>std-local.rebis</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">std-local.rebis</span><button type="button" class="copy" data-copy="stdlib-practice">Copy</button></figcaption>
+  <pre><code id="stdlib-practice">(
+  (# std/measure)
+  (std-add 2 3))</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell</span><button type="button" class="copy" data-copy="stdlib-practice-run">Copy</button></figcaption>
+  <pre><code id="stdlib-practice-run">rebis check std-local.rebis
+rebis typecheck std-local.rebis
+rebis run std-local.rebis</code></pre>
+</figure>
+<p>Observed output: <code>check</code> prints <code>ok</code>; <code>typecheck</code> prints the imported signatures and ends with <code>ok (25 declared, 0 inferred; nothing fires at the top level)</code>; <code>run</code> prints <code>5</code>. To explore a real prompt-based macro, run <code>rebis typecheck examples/best-of.rebis</code>: it shows <code>std-best-of-three : Spread⟨?c, ?d⟩ → ?d · free</code>, <code>std-final-only : ?g → ?g · 1 call</code>, and the combined floor before any model is called. Read a module's own <code>; Cost:</code> and parameter comments in <code>src/std/</code> before using it in a costly pipeline; <code>STD_API.md</code> indexes every macro.</p>
+<p>Common pitfalls:</p>
+<ul>
+<li><strong>Imports only define; they do not run.</strong> <code>(# std/flow)</code> alone fires nothing. Structural macros substitute arguments, so a parameter used twice repeats its cost; check the module's cost note and run <code>rebis typecheck</code>.</li>
+<li><strong>Prefer specific modules over <code>(# std)</code>.</strong> <code>(# std)</code> imports all 48 modules in stable order, pulling in a large vocabulary and consuming module budget. Unknown <code>std/</code> names are missing, not host-resolver fallthrough.</li>
+<li><strong>Symbol judges are free; prompt judges cost.</strong> A hyphenated symbol requests promptless deterministic mediation; a prompt or program is a model call. Deterministic judges are topical gates, not correctness oracles.</li>
+<li><strong>Context helpers require bound trees.</strong> In <code>std/archive</code>, <code>std/retrieve</code>, <code>std/provenance</code> and <code>std/investigate</code>, scope arguments must be bound context values; helpers assert <code>(within scope)</code> and propagate errors. Measurements such as <code>std-context-charge</code> are free.</li>
+<li><strong>Only three modules are phrasal.</strong> <code>std/canon</code>, <code>std/shape</code> and <code>std/grimoire</code> may contain prompt text by design; other structural modules are prompt-free. Names use <code>std-</code> to avoid collisions, and later definitions shadow earlier ones.</li>
+</ul>
+
+</section>
+
+<section class="chapter" id="repo" aria-labelledby="repo-title">
+<h2 id="repo-title">Repository, docs and development</h2>
+<p>This guide is a tour; the repository is the authority. These paths hold the sources, examples, embedded reference and tests.</p>
+<table>
+<thead><tr><th>Path</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>src/</code></td><td>Parser, evaluator, type checker, record calculus, context archive, CLI and REPL.</td></tr>
+<tr><td><code>src/std/</code></td><td>Embedded definition-only standard library modules.</td></tr>
+<tr><td><code>src/reference_docs/</code></td><td>Pinned reference snapshot embedded in the crate, with manifest and papers.</td></tr>
+<tr><td><code>tests/</code></td><td>Deterministic conformance, syntax, runtime, guide, standard-library and CLI suites.</td></tr>
+<tr><td><code>examples/</code></td><td>Runnable Rebis programs and Rust host examples, including <code>echo.rs</code>, <code>triage.rs</code> and <code>symbolic_context.rs</code>.</td></tr>
+<tr><td><code>docs/</code></td><td>PDF sources and rendered guide/specification; rebuild with <code>python3 docs/build.py</code> using Pandoc and Tectonic.</td></tr>
+<tr><td><code>contrib/</code></td><td>Editor syntax files and host integration helper <code>vendor_rebis.py</code>.</td></tr>
+<tr><td><code>scripts/</code></td><td>Documentation and PDF consistency checks used by CI.</td></tr>
+<tr><td><code>.github/</code></td><td>CI workflow.</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>Document</th><th>What it covers</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/GUIDE.md" rel="noopener" target="_blank">GUIDE.md ↗</a></td><td>Tutorial from grammar and first prompt through arrows, squares, gates, macros, memory, context and language equations.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/REFERENCE.md" rel="noopener" target="_blank">REFERENCE.md ↗</a></td><td>Every symbol, value path, combination pattern, limits, mandala/tree alphabet and gotchas.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/SPEC.md" rel="noopener" target="_blank">SPEC.md ↗</a></td><td>Normative grammar, semantics, diagnostics, limits, scope discipline and pure core contracts.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/CATEGORY.md" rel="noopener" target="_blank">CATEGORY.md ↗</a></td><td>Categorical types, signatures, inference, cost quantale, budget operands and the executable <code>__</code> core.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/ALGEBRA.md" rel="noopener" target="_blank">ALGEBRA.md ↗</a></td><td>Algebraic structure and safe rewrite laws for <code>$</code>, <code>-&gt;</code>, <code>&lt;-</code>, <code>^</code>, <code>[]</code> and the new controls.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/HOSTS.md" rel="noopener" target="_blank">HOSTS.md ↗</a></td><td>Host contract: oracle ladder, routing, limits, live images, learned functions, modules, context archive, inputs, attachments, type checking and hosted mediators.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/STD.md" rel="noopener" target="_blank">STD.md ↗</a></td><td>Standard library design rules, inventory, resolution architecture, collision semantics and known limits.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/STD_API.md" rel="noopener" target="_blank">STD_API.md ↗</a></td><td>Module-by-module API index for the embedded standard library, including context APIs.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/STD_CONTEXT.md" rel="noopener" target="_blank">STD_CONTEXT.md ↗</a></td><td>Context capture and refinement, the four dedicated context modules and exact measurements.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/AGENT_GUIDE.md" rel="noopener" target="_blank">AGENT_GUIDE.md ↗</a></td><td>Practical authoring patterns, context selection, reliable shapes, expanding and self-rewriting programs.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/docs/SYMBOLIC_MEMORY.md" rel="noopener" target="_blank">SYMBOLIC_MEMORY.md ↗</a></td><td>Host-side symbolic memory: sources, definitions, dependency closure, pins, corrections, compaction, budgets and projection.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/README.md" rel="noopener" target="_blank">Reference README ↗</a></td><td>Documentation map and embedded reference overview.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/docs/rebis.pdf" rel="noopener" target="_blank">rebis.pdf ↗</a> · <a href="https://github.com/fmzbl-studio/rebis/blob/main/docs/guide.pdf" rel="noopener" target="_blank">guide.pdf ↗</a></td><td>Rendered specification and guide.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/paper/category-paper.md" rel="noopener" target="_blank">category-paper.md ↗</a> · <a href="https://github.com/fmzbl-studio/rebis/blob/main/src/reference_docs/paper/systems-paper.md" rel="noopener" target="_blank">systems-paper.md ↗</a></td><td>Technical papers on the type system and systems design.</td></tr>
+<tr><td><a href="https://github.com/fmzbl-studio/rebis/tree/main/examples" rel="noopener" target="_blank">examples/ ↗</a> · <a href="https://github.com/fmzbl-studio/rebis/tree/main/tests" rel="noopener" target="_blank">tests/ ↗</a> · <a href="https://github.com/fmzbl-studio/rebis/blob/main/tests/README.md" rel="noopener" target="_blank">tests/README.md ↗</a></td><td>Runnable programs, host examples and the deterministic test matrix.</td></tr>
+</tbody>
+</table>
+
+<h3>Development and testing</h3>
+<p>Run the same checks as CI before submitting a change:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · development gate</span><button type="button" class="copy" data-copy="repo-checks">Copy</button></figcaption>
+  <pre><code id="repo-checks">cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-features --locked
+RUSTDOCFLAGS='-D warnings' cargo doc --no-deps --all-features
+python3 scripts/doc_check.py</code></pre>
+</figure>
+<p>Language changes must include a normative update to <code>src/reference_docs/docs/SPEC.md</code>; canonical parse/format fixtures including nested boundary cases; malformed-input and resource-limit tests; graph schema compatibility and editor impact notes; runtime tests for call order, provider failure and affected limits; a security analysis for any new data or capability crossing the provider boundary; and a <code>CHANGELOG.md</code> entry. Changes that need an explicit language-version proposal include adding loops, recursion, mutation, variables, imports or implicit calls; changing branch ordering or the input seen by a <code>[]</code> branch; treating <code>&lt;-</code> as an inverse operation; flattening singleton scopes from AST, graph, plan or trace; allowing provider responses to execute tools directly; or embedding a vendor SDK, secret loader, application schema or hidden prompt into the core crate.</p>
+<p>Provider adapters belong outside the language core. They may translate the Rebis provider contract to local inference or a remote service, but must keep model selection, credentials, timeouts, retry policy, logging and response validation explicit. Tests use deterministic doubles and must not contact a live service by default. Documentation examples must label illustrative provider transcripts as such; invented latency, quality, cost or benchmark results must not be published. The reference sources in <code>src/reference_docs</code> are a pinned snapshot checked by CI; update them and their manifest together when changing the reference. The provided <code>contrib/vendor_rebis.py</code> accepts <code>--check</code> and can sync a host bundle.</p>
+<h3>Where to look when you need an answer</h3>
+<ul>
+<li><strong>Syntax or a form you have not seen:</strong> start with <code>src/reference_docs/docs/REFERENCE.md</code>, then <code>SPEC.md</code> for normative semantics and diagnostics. <code>docs/rebis.pdf</code> is the rendered specification.</li>
+<li><strong>A practical pattern or pitfall:</strong> <code>GUIDE.md</code> walks through the language, <code>AGENT_GUIDE.md</code> covers authoring patterns, and <code>tests/README.md</code> maps the deterministic test files to their contracts.</li>
+<li><strong>A standard-library macro:</strong> read the inline comments in <code>src/std/&lt;module&gt;.rebis</code> and the generated index in <code>STD_API.md</code>; <code>STD_CONTEXT.md</code> covers the context modules.</li>
+<li><strong>Host behavior:</strong> <code>HOSTS.md</code> documents the oracle ladder, routing, limits, live images, learned functions, modules, context, inputs and mediated judgement; <code>SYMBOLIC_MEMORY.md</code> covers host-side symbolic memory.</li>
+<li><strong>If prose and tests disagree:</strong> the parser and tests are release truth; fix the prose in the same change.</li>
+</ul>
+<h3>Practice and pitfalls</h3>
+<p>Run the documentation consistency check from the checkout; it validates links, anchors and documented CLI commands without modifying files. Observed output ends with:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · docs check</span><button type="button" class="copy" data-copy="repo-doc-check">Copy</button></figcaption>
+  <pre><code id="repo-doc-check">python3 scripts/doc_check.py</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Observed output</span><button type="button" class="copy" data-copy="repo-doc-check-out">Copy</button></figcaption>
+  <pre><code id="repo-doc-check-out">links: 35 relative links checked, 0 broken
+anchors: 2 anchors checked, 0 bad
+commands: 7 documented commands checked, 0 unknown
+OK: 3 pages clean</code></pre>
+</figure>
+<p>Common pitfalls when developing or building the docs:</p>
+<ul>
+<li><strong>Do not skip the reference snapshot rules.</strong> A language change needs a normative <code>SPEC.md</code> update, canonical parse/format fixtures, malformed and limit tests, schema/editor notes, runtime call-order and failure tests, a security analysis if a capability crosses the provider boundary, and a <code>CHANGELOG.md</code> entry. Update reference documents and their manifest together.</li>
+<li><strong>Formula and PDF rebuilding use external tools.</strong> <code>python3 docs/build.py</code> uses Pandoc and Tectonic to rebuild <code>docs/guide.pdf</code> and <code>docs/rebis.pdf</code>; without them, the Rust checks and <code>scripts/doc_check.py</code> still run.</li>
+<li><strong>Do not add dependencies or provider SDKs to the core crate.</strong> The library stays dependency-free and performs no network I/O. Provider adapters and tool runners belong in the host; tests must never contact a live service by default.</li>
+<li><strong>Examples are tested surfaces.</strong> Keep printed programs and host examples runnable, label illustrative transcripts, and do not invent provider results or benchmarks.</li>
+<li><strong>Security reports should be private.</strong> Do not paste secrets, private prompts or traces in public issues; follow the Security section and include the affected revision, platform, minimal reproduction and impact with sensitive data removed.</li>
+</ul>
+<p>Rebis is licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener" target="_blank">AGPL-3.0-or-later</a>. See <a href="https://github.com/fmzbl-studio/rebis/blob/main/CONTRIBUTING.md" rel="noopener" target="_blank">CONTRIBUTING.md ↗</a>, <a href="https://github.com/fmzbl-studio/rebis/blob/main/SECURITY.md" rel="noopener" target="_blank">SECURITY.md ↗</a> and the <a href="https://github.com/fmzbl-studio/rebis/blob/main/CHANGELOG.md" rel="noopener" target="_blank">changelog ↗</a>.</p>
+
+<h3>Security</h3>
+<p>Rebis performs no network I/O, stores no credentials and grants no tools by itself. A host supplies model providers, evidence records, tools, storage and runtime limits and must enforce its own permissions, secrets, timeouts and persistence. Review host implementations and program source before running untrusted workflows, and keep private prompts, records, traces and credentials out of public issues and pull requests. Report vulnerabilities through GitHub's private vulnerability reporting option on the repository's Security tab when available, or contact the maintainer through the GitHub profile listed on the repository to arrange a private report. Include the affected revision, platform, reproduction steps, impact and a minimal example with sensitive data removed. Rebis is under active development; security fixes target the current <code>main</code> branch and older revisions have no separate maintenance commitment.</p>
+<p>If you want an inspectable AI workflow designed around your operation, provider and review process, <a href="firm.html">FMZBL Studio works with clients</a> to build and ship it.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Studio</span><button type="button" class="copy" data-copy="studio-contact">Copy</button></figcaption>
+  <pre><code id="studio-contact">hello@fmzbl.com</code></pre>
+</figure>
+<h3>You have finished the tour</h3>
+<p>To adapt the release workflow to your own process: save a <code>.rebis</code> file, run <code>rebis check</code> and <code>rebis typecheck</code>, inspect it with <code>rebis tree</code> and <code>rebis fmt</code>, dry-run it with <code>rebis repl</code> in echo mode or <code>kaos rebis run --dry</code>, verify local paths with <code>rebis run</code>, then connect a model through Kaos or a Rust host using <code>Oracle</code>, <code>Record</code>, <code>Inlet</code> and <code>ModuleResolver</code>. Add a signature when a stage boundary matters, a rescue when absence is expected, a numeric gate for exact decisions, and a standard-library module when a known pattern fits. Keep the final program small enough to read in Git before paying for inference.</p>
+</section>
+
+      </div>
+    </div>
+    <div class="more"><a href="firm.html">Work with the studio →</a><a href="kaos.html">Kaos documentation →</a><a href="#page-top">Back to top ↑</a></div>
+  </main>
+  <footer class="base">
+    <div><a href="index.html">FMZBL Studio</a><span>Montevideo, Uruguay</span></div>
+    <a href="https://github.com/fmzbl-studio">GitHub ↗</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,2 @@
+(~ below (value limit) |([less] value limit)|)
+(% (below 3 5) |($ 5 (^ 3))| |0|)

@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaos documentation — FMZBL Studio</title>
+  <meta name="description" content="Kaos documentation: run coding agents in real repositories, review their evidence and tool access, and turn repeatable work into checked Rebis workflows.">
+  <meta property="og:title" content="Kaos documentation — FMZBL Studio">
+  <meta property="og:description" content="Kaos documentation: run coding agents in real repositories, review their evidence and tool access, and turn repeatable work into checked Rebis workflows.">
+  <meta property="og:image" content="https://fmzbl.com/assets/studio.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://fmzbl.com/kaos.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/touch.png">
+  <link rel="preload" href="assets/fonts/inter-tight-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="site.js?v=4"></script>
+</head>
+<body class="kaos-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topline" id="page-top">
+    <a href="index.html" class="home"><img src="assets/mark.svg" alt="" width="36" height="36">FMZBL STUDIO</a>
+    <nav aria-label="Primary">
+      <a href="about.html">Studio</a>
+      <a href="firm.html">Services</a>
+      <a aria-current="page" href="open-source.html">Open source</a>
+    </nav>
+    <div class="top-actions"><button class="lang" type="button" aria-label="Switch to Spanish" title="Switch to Spanish">ES</button><button class="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></button><a class="reach" href="mailto:hello@fmzbl.com">Contact <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main id="main" class="manual guide">
+    <header class="intro kaos">
+      <div class="product-name"><a href="kaos.html" class="sigil kaos-link" aria-label="Open Kaos documentation"><svg class="product-mark kaos-mark" viewBox="0 0 128 128" width="96" height="96" role="img" aria-label="Kaos"><g fill="none" stroke="currentColor" stroke-width="11"><rect class="k1" x="15" y="15" width="44" height="44"/><rect class="k2" x="42" y="42" width="44" height="44"/><rect class="k3" x="69" y="69" width="44" height="44"/></g></svg></a><p>Agent orchestration</p><h1 id="page-title">Kaos</h1></div>
+      <div><p>Run coding agents inside real repositories, see how they reach an answer and turn repeatable work into reviewed Rebis workflows. Works in the terminal, a native desktop editor and from the command line.</p><div class="actions">
+<a class="btn btn-ink" href="kaos-start.html">Try Kaos →</a>
+<a class="tlink" href="#build">Installation ↓</a>
+<a class="tlink" href="https://github.com/fmzbl-studio/kaos" rel="noopener" target="_blank">GitHub ↗</a>
+</div><div class="quick-install"><code id="hero-install-kaos">curl -fsSL https://fmzbl.com/install/kaos.sh | sh</code><button type="button" class="copy" data-copy="hero-install-kaos">Copy</button></div><p class="install-hint">Paste this into a terminal and press Enter.</p></div>
+    </header>
+    <div class="reading">
+      <nav aria-label="Kaos documentation" class="contents">
+        <span>Kaos documentation</span>
+        <a href="#overview">Why Kaos</a>
+        <a href="#build">Install Kaos</a>
+        <a href="#workspace">First task: fix a bug</a>
+        <a href="#terminal">Terminal walkthrough</a>
+        <a href="#app">Visual walkthrough: the desktop app</a>
+        <a href="#interfaces">Interfaces and commands</a>
+        <a href="#swarm">Swarm the multiverse</a>
+        <a href="#agents">Agents, roles and approvals</a>
+        <a href="#rebis">Rebis in Kaos</a>
+        <a href="#incident">A team on a real incident</a>
+        <a href="#teams">Teams and long-running work</a>
+        <a href="#projects">Project Pleromas</a>
+        <a href="#processes">Detached processes</a>
+        <a href="#configuration">Configuration and providers</a>
+        <a href="#memory">Memory and evidence</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#browser">Browser and web</a>
+        <a href="#telegram">Telegram</a>
+        <a href="#sigils">Sigils and mandalas</a>
+        <a href="#commands">Commands reference</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#more">Go deeper</a>
+      </nav>
+      <div class="chapters">
+
+<section class="chapter" id="overview" aria-labelledby="overview-title">
+<h2 id="overview-title">Why Kaos</h2>
+<p>Kaos runs AI agents as a team with clear roles and shared rules. Agents read real code, split work and return decisions to people.</p>
+<p>Every action leaves a trace. Permissions are explicit, and repeated work becomes a program you can review before it runs. Kaos is a Rust workspace with a terminal app, desktop app and command line that share settings, conversations, Rebis workspaces and process records.</p>
+<dl class="facts">
+<dt>A real team</dt><dd>Agents get distinct roles, limited tools, shared findings and clear handoffs.</dd>
+<dt>Permissions stay clear</dt><dd>The CLI starts with no project tools; interactive agents ask before acting, and approvals can be remembered for a sigil or left to full auto.</dd>
+<dt>Work you can follow</dt><dd>Every tool step is recorded. Replay a run without calling the model again and trace any result to its source.</dd>
+<dt>Reusable work</dt><dd>Proven work becomes a Rebis program. Evidence keys retrieve omitted details, and background work keeps running.</dd>
+</dl>
+<h3>Names in the interface</h3>
+
+<table>
+<thead><tr><th>Name</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td>Workspace or project</td><td>A directory Kaos works in, with its files, conversation, runs and optional project rules.</td></tr>
+<tr><td>Agent</td><td>A model loop with tools, instructions, step and time limits, and a recorded trace.</td></tr>
+<tr><td>Abraxas</td><td>The conversational coordinator on Home and in the Multiverse. It answers, works in the repository, inspects agents and proposes changes.</td></tr>
+<tr><td>Rebis</td><td>The workflow language bundled with Kaos. A workflow is a readable program of prompts, branches, mediators, gates, local computation and imports.</td></tr>
+<tr><td>Multiverse or Pleroma</td><td>One registry of universes, Gods, shared laws and memory. Pleroma is the storage and command name; Multiverse is the view and prose name.</td></tr>
+<tr><td>Aeon or Universe</td><td>A place with its own laws, memory and Gods.</td></tr>
+<tr><td>Archon or God</td><td>A workspace and its household of agents.</td></tr>
+<tr><td>Angel or Being</td><td>A worker or manager agent inside a God. A Power is a manager Angel that coordinates others in its Archon.</td></tr>
+<tr><td>Fate or Law</td><td>Standing guidance that applies to work in an universe or within one God.</td></tr>
+<tr><td>Gnosis</td><td>Recorded facts and summaries associated with an universe.</td></tr>
+<tr><td>Mystery or Ritual</td><td>A saved Rebis program that plans and applies typed changes to the Multiverse. One planned change is a Rite or Seal.</td></tr>
+<tr><td>Demiurge</td><td>The background host that keeps queues, schedules, inboxes and growth rules moving with no window open.</td></tr>
+</tbody>
+</table>
+<p>Not installed yet? Start with <a href="#build">Install Kaos</a>. Otherwise run the offline check there and continue to <a href="#workspace">the first task</a>.</p>
+</section>
+
+<section class="chapter" id="build" aria-labelledby="build-title">
+<h2 id="build-title">Install Kaos</h2>
+<div class="install-primary">
+  <span class="install-badge">Recommended · one command installs Kaos + Rebis</span>
+  <div class="install-command"><code id="one-install">curl -fsSL https://fmzbl.com/install/kaos.sh | sh</code><button type="button" class="copy" data-copy="one-install">Copy</button></div>
+  <p class="install-hint">Paste this into a terminal and press Enter.</p>
+  <p>Installs Rust if needed, Kaos and Rebis, and adds a Kaos desktop icon and application entry on Linux and macOS. Run <code>kaos visual</code> or open Kaos from the desktop. On Windows, run <code>irm https://fmzbl.com/install/kaos.ps1 | iex</code> in PowerShell.</p>
+</div>
+<details class="install-alt">
+  <summary>Other installation options</summary>
+  <p>Install Git and stable Rust, then build from a checkout. Rebis is bundled, so no sibling repository is needed.</p>
+  <figure class="exhibit">
+    <figcaption class="ex-bar"><span class="tag">Shell · install from source</span><button type="button" class="copy" data-copy="install">Copy</button></figcaption>
+    <pre><code id="install">git clone https://github.com/fmzbl-studio/kaos.git
+cd kaos
+cargo install --path . --locked --features visual
+kaos --version</code></pre>
+  </figure>
+  <p>On Ubuntu or Debian, native desktop builds need <code>pkg-config</code> and the system libraries <code>libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libgl1-mesa-dri</code>. The repository's <a href="https://github.com/fmzbl-studio/kaos/blob/main/.github/workflows/ci.yml">CI workflow</a> keeps the current list.</p>
+  <p>Prefer the terminal alone? Omit <code>--features visual</code>. The desktop editor and Multiverse live behind that feature. To build without installing, run <code>cargo build --locked --bin kaos</code> and use <code>./target/debug/kaos</code> in the examples below.</p>
+  <p>The native app can also be installed as its own binary with <code>cargo install --path kaos-visual --locked</code>, then opened with <code>kaos-visual program.rebis</code>. The bundled Rebis runtime needs no separate checkout.</p>
+</details>
+<h3>Features</h3>
+<table>
+<thead><tr><th>Feature</th><th>What it adds</th></tr></thead>
+<tbody>
+<tr><td><code>tui</code>, <code>api</code> (default)</td><td>Terminal interface and HTTP provider support.</td></tr>
+<tr><td><code>visual</code></td><td><code>kaos visual</code>, the native desktop app and Multiverse view.</td></tr>
+<tr><td><code>browser</code></td><td>Agent web tools, Kaos's own Chromium management and the Visual web tab when Visual is also enabled.</td></tr>
+<tr><td><code>telegram</code></td><td>Telegram configuration, bot commands and background service.</td></tr>
+<tr><td><code>--no-default-features</code></td><td>Plain line REPL with no terminal UI or HTTP providers.</td></tr>
+</tbody>
+</table>
+<p>Enable several optional features at once, for example <code>cargo install --path . --locked --features visual,browser,telegram</code>. Check what a binary contains with <code>kaos --version</code>, which prints the enabled features. Detached process management is supported on Linux and macOS, not Windows. The isolated browser is provisioned into <code>~/.kaos/browser</code> on demand by an explicit install command.</p>
+<h3>Check the install offline</h3>
+<p>This needs no key and makes no model calls:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · verify Kaos and Rebis</span><button type="button" class="copy" data-copy="verify-offline">Copy</button></figcaption>
+  <pre><code id="verify-offline">kaos --version
+kaos rebis tree '(["synthesize"] "Inspect code" "Trace failure")'</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Tree output</span><button type="button" class="copy" data-copy="verify-tree">Copy</button></figcaption>
+  <pre><code id="verify-tree">Rebis
+□ mediator square
+├─ ○ "synthesize"
+├─ ○ "Inspect code"
+└─ ○ "Trace failure"</code></pre>
+</figure>
+<p><code>kaos --version</code> prints the version and enabled features; the tree command exits cleanly with the structure above. If you built without installing, use <code>./target/debug/kaos</code> instead of <code>kaos</code>. Offline, <code>kaos plugin list</code> shows <code>log-alerts</code>, <code>number-lines</code> and <code>task-list</code> enabled.</p>
+</section>
+
+<section class="chapter" id="workspace" aria-labelledby="workspace-title">
+<h2 id="workspace-title">First task: investigate and fix a bug</h2>
+<p>This walkthrough covers a project workspace, a model, a read-only investigation, a reviewed change and a recorded run. Then choose the terminal, the desktop app, or both on the same session.</p>
+<h3>1. Create a small project</h3>
+<p>Make a folder with one failing test:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · make a project</span><button type="button" class="copy" data-copy="demo-project">Copy</button></figcaption>
+  <pre><code id="demo-project">mkdir kaos-first-task &amp;&amp; cd kaos-first-task
+cat &gt; calculator.py &lt;&lt;'EOF'
+def average(values):
+    return sum(values) / (len(values) - 1)
+EOF
+cat &gt; test_calculator.py &lt;&lt;'EOF'
+from calculator import average
+assert average([2, 4, 6]) == 4, average([2, 4, 6])
+EOF
+python3 test_calculator.py</code></pre>
+</figure>
+<p>The test fails because the average divides by one too few values. Keep this folder as the working directory.</p>
+<h3>2. Choose a model</h3>
+<p>For a local model, run Ollama and choose an <code>ollama:model</code> entry in the desktop app or with <code>/model ollama:qwen3:4b</code>. <code>/models</code> lists the live catalogue and local Ollama names. For a hosted provider, store a key first; keys live in a separate owner-only credential store, not the ordinary config file:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · hosted credentials</span><button type="button" class="copy" data-copy="first-auth">Copy</button></figcaption>
+  <pre><code id="first-auth">kaos auth anthropic &lt;ANTHROPIC_API_KEY&gt;
+kaos auth openai &lt;OPENAI_API_KEY&gt;
+kaos auth openrouter &lt;OPENROUTER_API_KEY&gt;
+kaos auth</code></pre>
+</figure>
+<p>Inside either app, <code>/auth provider key</code> stores the same credential; with no arguments, <code>/auth</code> or <code>kaos auth</code> shows status. <code>kaos model openai:gpt-4o</code> binds a model from the shell; <code>/model</code> does the same interactively and saves it to config. <code>sim</code> is the offline simulator and needs no provider.</p>
+<p><strong>Checkpoint.</strong> The test fails because <code>average([2, 4, 6])</code> returns <code>6</code> instead of <code>4</code>, and <code>kaos config get KAOS_MODEL</code> shows the bound model (or <code>sim</code>).</p>
+<p>Continue with the <a href="#terminal">terminal walkthrough</a> or the <a href="#app">visual walkthrough</a>.</p>
+</section>
+
+<section class="chapter" id="terminal" aria-labelledby="terminal-title">
+<h2 id="terminal-title">Terminal walkthrough</h2>
+<p>Run this track from the <code>kaos-first-task</code> project folder.</p>
+<h3>1. Start Kaos in the project</h3>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · open the terminal app</span><button type="button" class="copy" data-copy="terminal-start">Copy</button></figcaption>
+  <pre><code id="terminal-start">cd kaos-first-task
+kaos</code></pre>
+</figure>
+<p>On first run, type <code>/model</code> to pick a model or run <code>kaos model sim</code> in another terminal for the offline simulator.</p>
+<h3>2. Investigate without changing anything</h3>
+<p>Switch to chat with <code>/chat</code> and ask:</p>
+<blockquote>Why does test_calculator.py fail? Read the files and explain the cause before changing anything.</blockquote>
+<p>Review the files the agent reads and its explanation. Tool steps are recorded with narration separate from the actual commands, reads and results. The explanation should point to the denominator in <code>calculator.py</code> and leave files unchanged.</p>
+<h3>3. Make the change and check it</h3>
+<p>Switch to the coding surface with <code>/code</code> and send the request in one line:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Terminal · request the fix</span><button type="button" class="copy" data-copy="terminal-fix">Copy</button></figcaption>
+  <pre><code id="terminal-fix">/code . Fix calculator.py so average works for non-empty lists. Run python3 test_calculator.py and show me the output.</code></pre>
+</figure>
+<p>Approve the file edit and command, then check the diff and test output. The fix changes the divisor from <code>len(values) - 1</code> to <code>len(values)</code>; <code>python3 test_calculator.py</code> then exits quietly with status 0.</p>
+<h3>4. Review the run and replay it</h3>
+<p>Type <code>/runs</code> to open the run browser. Select the recorded run; each step is listed with the operation and its source location. Press <code>p</code> to pause or resume a run, or <code>r</code> to replay recorded steps without sending a model request.</p>
+<p><strong>Checkpoint.</strong> You should see a passing test, a recorded run with separate narration and tool steps, and a replay that spends no model call. The visual app shares the same session and run history.</p>
+<p>The CLI is stricter by default: <code>kaos rebis run</code> gets no project tools unless you pass <code>--allow-tools</code>, and <code>--dry</code> makes no model calls.</p>
+</section>
+
+<section class="chapter" id="app" aria-labelledby="app-title">
+<h2 id="app-title">Visual walkthrough: the desktop app</h2>
+<p><code>kaos visual</code> opens the same workspace as a desktop app. Run it from <code>kaos-first-task</code>. Screenshots follow the page theme; move the cursor markers to see where to click.</p>
+
+<div class="app-step">
+  <div class="app-copy"><span class="app-num">01</span><h3>Home: start with the work in front of you</h3><p>Home brings the conversation with Abraxas, your inbox and the Multiverse status into one place. The prompt box is where every request starts.</p></div>
+  <div class="app-zoom">
+    <figure class="shot wide">
+      <img class="theme-img-dark" src="assets/app/home.png" width="1270" height="930" loading="lazy" alt="Kaos Home workspace showing Abraxas conversation, inbox and Multiverse status">
+      <img class="theme-img-light" src="assets/app/home-light.png" width="1270" height="930" loading="lazy" alt="Kaos Home workspace showing Abraxas conversation, inbox and Multiverse status">
+      <span class="cursor" style="--x:21%;--y:66%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span>
+      <span class="callout" style="--x:25%;--y:62%">Type the request, then press Enter</span>
+      <figcaption>Home — conversation, inbox and active work in one view.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="app-step">
+  <div class="app-copy"><span class="app-num">02</span><h3>Ask: investigate before changing</h3><p>Type the bug question into the prompt box. The conversation shows Abraxas's explanation; the right column shows incoming universe updates, pending questions and the Multiverse summary.</p></div>
+  <div class="app-zoom">
+    <figure class="shot wide">
+      <img class="theme-img-dark" src="assets/app/home-chat.png" width="1038" height="610" loading="lazy" alt="Close view of the Abraxas conversation and prompt suggestions">
+      <img class="theme-img-light" src="assets/app/home-chat-light.png" width="1038" height="610" loading="lazy" alt="Close view of the Abraxas conversation and prompt suggestions">
+      <span class="cursor" style="--x:5%;--y:82%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span>
+      <span class="callout" style="--x:10%;--y:74%">Type the request, then press Enter</span>
+      <figcaption>Focused view: ask, inspect the evidence and decide the next step.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="app-step">
+  <div class="app-copy"><span class="app-num">03</span><h3>Source: shape a repeatable workflow</h3><p>When a procedure should be repeatable, move to Source. The Rebis editor keeps the program beside validation, tree, formatting and run controls. Click <strong>Run</strong> to start the recorded run, or <strong>tree</strong> to inspect the program's structure.</p></div>
+  <div class="app-zoom">
+    <figure class="shot wide">
+      <img class="theme-img-dark" src="assets/app/source-focus.png" width="1042" height="420" loading="lazy" alt="Close view of the Rebis editor with validation, formatting, tree and run controls">
+      <img class="theme-img-light" src="assets/app/source-focus-light.png" width="1042" height="420" loading="lazy" alt="Close view of the Rebis editor with validation, formatting, tree and run controls">
+      <span class="cursor" style="--x:7%;--y:15%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span>
+      <span class="callout" style="--x:12%;--y:24%">Run the workflow or inspect the tree</span>
+      <figcaption>Source — write, validate and run a Rebis workflow without leaving the editor.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="app-step">
+  <div class="app-copy"><span class="app-num">04</span><h3>Tree: see how work branches</h3><p>Switch the Source projection to <strong>tree</strong> to see the mediator square, prompts and branches as a readable tree. This is the same structure a worker will execute.</p></div>
+  <div class="app-zoom">
+    <figure class="shot wide">
+      <img class="theme-img-dark" src="assets/app/source-tree.png" width="1042" height="385" loading="lazy" alt="Close view of the Rebis source tree projection">
+      <img class="theme-img-light" src="assets/app/source-tree-light.png" width="1042" height="385" loading="lazy" alt="Close view of the Rebis source tree projection">
+      <span class="cursor" style="--x:30%;--y:68%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span>
+      <span class="callout" style="--x:34%;--y:78%">Tree view of the same program</span>
+      <figcaption>Tree view — branches and prompts without running a model.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="app-step">
+  <div class="app-copy"><span class="app-num">05</span><h3>Multiverse: watch the team work</h3><p>Multiverse shows agents, queues and permissions. Pick an Archon or worker in the map to open its card, see its current task, pause work or review the changes an agent proposes.</p></div>
+  <div class="app-zoom">
+    <figure class="shot wide">
+      <img class="theme-img-dark" src="assets/app/multiverse-detail.png" width="1035" height="420" loading="lazy" alt="Close view of Multiverse access controls, working agents and status counts">
+      <img class="theme-img-light" src="assets/app/multiverse-detail-light.png" width="1035" height="420" loading="lazy" alt="Close view of Multiverse access controls, working agents and status counts">
+      <span class="cursor" style="--x:35%;--y:69%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span>
+      <span class="callout" style="--x:40%;--y:56%">Open an Archon or worker card</span>
+      <figcaption>Focused view: access controls, live work and actions in one strip.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="app-step">
+  <div class="app-copy"><span class="app-num">06</span><h3>Runs: replay every step</h3><p>The Runs view lists recorded work. Select a run to inspect each operation and its source location. Back, Next, Replay and Latest move the cursor through the record without calling the model again or changing the run.</p></div>
+  <div class="app-zoom">
+    <figure class="shot wide">
+      <img class="theme-img-dark" src="assets/app/runs-focus.png" width="1042" height="430" loading="lazy" alt="Close view of the Kaos Runs view with recorded work and replay controls">
+      <img class="theme-img-light" src="assets/app/runs-focus-light.png" width="1042" height="430" loading="lazy" alt="Close view of the Kaos Runs view with recorded work and replay controls">
+      <span class="cursor" style="--x:5%;--y:79%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span>
+      <span class="callout" style="--x:9%;--y:66%">Select a run to inspect its steps</span>
+      <figcaption>Runs — review the evidence, then replay without spending a model call.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="app-step">
+  <div class="app-copy"><span class="app-num">07</span><h3>Settings: bind the model and approvals</h3><p>Settings holds the model selector, credentials, theme, approvals and tool permissions. Changes are shared with the terminal and CLI, so a model chosen here applies to the next request everywhere.</p></div>
+  <div class="app-zoom">
+    <figure class="shot wide">
+      <img class="theme-img-dark" src="assets/app/settings-focus.png" width="1042" height="500" loading="lazy" alt="Close view of Kaos Settings with model, theme and approval controls">
+      <img class="theme-img-light" src="assets/app/settings-focus-light.png" width="1042" height="500" loading="lazy" alt="Close view of Kaos Settings with model, theme and approval controls">
+      <span class="cursor" style="--x:15%;--y:86%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span>
+      <span class="callout" style="--x:15%;--y:62%">Store provider keys here</span>
+      <figcaption>Settings — one place for the model, credentials and working rules.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<p>At Home, a person reviews the result and approves the next step. <strong>Checkpoint.</strong> In Runs, confirm the terminal's run is listed with its tool steps; switch to Settings and back without losing the session. The visual app and terminal share the same project, config and run history.</p>
+</section>
+
+<section class="chapter" id="interfaces" aria-labelledby="interfaces-title">
+<h2 id="interfaces-title">Interfaces and commands</h2>
+<p>Kaos has three front ends over one shared configuration, conversation store, Rebis workspace model and process registry: the terminal app, the native desktop app and the command line.</p>
+<h3>Terminal app</h3>
+<p>Run <code>kaos</code> with no arguments inside a project directory. With the default <code>tui</code> feature and an interactive terminal, it opens the fullscreen app. Pipes, CI environments and builds without <code>tui</code> fall back to the plain line REPL, which accepts the same slash-prefixed commands.</p>
+<p>The Rebis workspace is the main screen. <code>/chat</code> switches to chat without discarding editor state; <code>/rebis [file]</code> returns to the editor. <code>Ctrl-K</code> opens the command palette (the older <code>Ctrl-/</code> chord is still recognised). The palette filters as you type, Up and Down move through it, Tab completes and Enter runs the command. Inside the source editor, <code>/</code> is ordinary source text except at the head of a routing form; chat keeps bare <code>/</code> as its command prefix.</p>
+<p>Useful terminal commands include <code>/code [dir] intent</code>, <code>/chat</code>, <code>/rebis [file]</code>, <code>/visual</code>, <code>/runs</code>, <code>/tree</code>, <code>/mandala</code>, <code>/model</code>, <code>/models</code>, <code>/auth</code>, <code>/think</code>, <code>/chaos</code>, <code>/auto</code>, <code>/depth</code>, <code>/attempts</code>, <code>/config</code>, <code>/sessions</code>, <code>/sigils</code>, <code>/sigil</code>, <code>/pleroma</code>, <code>/abraxas</code>, <code>/processes</code>, <code>/background</code>, <code>/browser</code>, <code>/attach</code>, <code>/new</code>, <code>/clear</code>, <code>/theme</code> and <code>/help</code>. <code>Ctrl-C</code> stops active work first; with nothing in flight it arms a quit confirmation. Press <code>p</code> on a run in the run browser to pause or resume it.</p>
+<h3>Desktop visual app</h3>
+<p>Start it with <code>kaos visual</code>, or with <code>kaos-visual</code> if the separate binary is installed. It opens a saved Rebis program when given a file, for example <code>kaos visual program.rebis</code>. The visual app shares sessions, settings, run history, processes and projects with the terminal and CLI. Its main surfaces are Home, Source, Runs, Multiverse, Processes, Settings and Activity.</p>
+<p>Tabs and panels can be resized, split, docked, floated inside the window, or dragged into their own OS window. Dragging a tab to a panel edge splits that space; dropping in the centre joins tabs. A layout menu can group tabs in rows, columns or a golden spiral. Closing a document tab asks for confirmation, and moving a tab keeps its draft, scroll position and runtime owner.</p>
+<h3>Command line</h3>
+<p>Every command is available as <code>kaos &lt;command&gt;</code>. <code>kaos --help</code> and <code>kaos help</code> print the command list, and subcommands have their own help, such as <code>kaos rebis run --help</code>, <code>kaos rebis check --help</code> and <code>kaos pleroma --help</code>. One-shot forms mirror the terminal commands: <code>kaos chat '...'</code>, <code>kaos code ...</code>, <code>kaos auth ...</code>, <code>kaos model ...</code>, <code>kaos models</code>, <code>kaos config ...</code>, <code>kaos sessions ...</code>, <code>kaos sigils ...</code> and <code>kaos processes ...</code>. A leading bare word that is not a command is treated as a task to cast, so <code>kaos fix the parser</code> works as an intent; use <code>kaos help</code> to check the possible commands.</p>
+<p><code>kaos app</code> drives a running visual window from a shell. <code>kaos app state</code>, <code>kaos app ask "..."</code>, <code>kaos app queue list</code> and <code>kaos app call '{"op":"..."}'</code> talk to the window's inbox under the process registry. Set <code>KAOS_APP_WINDOW</code> to a process ID when several windows are open; otherwise the most recently active live window is chosen. <code>kaos app api index</code> lists available controls. <code>kaos rebuild</code> builds Kaos from its source, installs the result and moves running hosts, the Telegram bot and Abraxas to the new binary.</p>
+<p><strong>Checkpoint.</strong> From the same project, run <code>kaos config path</code>, <code>kaos sessions list</code> and, with a visual window open, <code>kaos app api index</code>. They read or drive the same shared state.</p>
+</section>
+
+<section class="chapter" id="swarm" aria-labelledby="swarm-title">
+<h2 id="swarm-title">Swarm the multiverse</h2>
+<p>The Multiverse and Abraxas let you run several agents at once, give each a clear job and watch the team from one place, with permissions, evidence and costs in view.</p>
+<h3>Option 1 · Ask Abraxas to direct the Multiverse</h3>
+<p>Abraxas coordinates the team without hand-written Rebis or manually created agents. Talk to it from Home, the Multiverse tab, the terminal with <code>/abraxas</code> or <code>kaos abraxas</code>, or Telegram. Tell it what the team should accomplish, what each agent can change and when to return to you. It can reuse existing beings or propose roles, queues and laws as rites for review. For a release review, try:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Prompt for Abraxas</span><button type="button" class="copy" data-copy="swarm-prompt">Copy</button></figcaption>
+  <pre><code id="swarm-prompt">Direct the Multiverse to check whether this project is ready for release.
+Reuse available agents. Assign three reviews in parallel.
+One agent runs the tests, one checks the installation guide,
+and one reviews the changes for regressions.
+Keep the project files unchanged. Do not publish anything.
+Bring me one report with evidence, blockers and a release recommendation.</code></pre>
+</figure>
+<p>Review proposed roles and permissions before choosing Apply. Follow the work on the map or ask Abraxas which checks are still open. When done, ask for the consolidated report and inspect any agent in the Chain view. To define a reusable team yourself, use Option 2.</p>
+<h3>Option 2 · Define a reusable team in Rebis</h3>
+<p>Write a team once in Rebis and cast it across projects. Kaos turns the expression into Archons, managers, agents, permissions and scheduled checks in one Multiverse. In the project directory (or <code>kaos-first-task</code>), save the three-line <code>team.rebis</code> shown in <a href="#teams">Teams and long-running work</a> there, then plan, cast and run it:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · plan, cast and run a swarm</span><button type="button" class="copy" data-copy="swarm-cmd">Copy</button></figcaption>
+  <pre><code id="swarm-cmd">kaos pleroma init
+kaos pleroma plan ./team.rebis
+kaos pleroma cast ./team.rebis --yes
+kaos pleroma run</code></pre>
+</figure>
+<p><code>plan</code> previews the rites and changes nothing; <code>cast ... --yes</code> accepts and applies them; <code>run</code> keeps the background host evaluating schedules and queues with no window open. Stop the host later with <code>kaos pleroma stop</code>.</p>
+<figure class="app-shot"><img class="theme-img-dark" src="assets/app/multiverse.png" width="1042" height="930" loading="lazy" alt="Populated Kaos Multiverse with four Archons, working agents, Fates and facts"><img class="theme-img-light" src="assets/app/multiverse-light.png" width="1042" height="930" loading="lazy" alt="Populated Kaos Multiverse with four Archons, working agents, Fates and facts"><figcaption>A populated Multiverse: four Archons running together beneath one Aeon, with their agents, rules and live state.</figcaption></figure>
+<p>Add more teams, schedules and rules as work grows. Inspect the map or tree, open a worker, or ask Abraxas what is running and why.</p>
+<p><strong>Checkpoint.</strong> After casting, <code>kaos pleroma status</code> and <code>kaos pleroma archons</code> show the Parser Archon and its household. Nothing changes files until a role or host runs a task.</p>
+</section>
+
+<section class="chapter" id="agents" aria-labelledby="agents-title">
+<h2 id="agents-title">Agents, roles and approvals</h2>
+<p>Pneuma is the shared agent runtime behind chat, coding tasks, Abraxas and Multiverse workers. Each host supplies tools, instructions and limits; the runtime handles tool calls, working history, narration, cancellation, turn limits and review policy. Claude and Codex CLI sessions delegate execution to their command-line agents; hosted providers use the key-based configuration below.</p>
+<h3>What an agent can use</h3>
+<p>Native tools include <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>bash</code>, <code>search</code> and, when browser support is built and enabled, <code>fetch</code>, <code>crawl</code>, <code>site_search</code> and the live <code>browse_*</code> tools. Agents also have conversation recall, kept notes, evidence handles and, where allowed, sigil library tools and timers. In a local tools-enabled session with plugins, Abraxas gets <code>plugin_catalog</code> and <code>plugin</code> tools for hooks published with <code>(tool ...)</code>; see <a href="#plugins">Plugins</a>. Tools take a short reason argument for narration; every action and harness decision is recorded.</p>
+<h3>Roles</h3>
+<table>
+<thead><tr><th>Surface or role</th><th>Behavior</th></tr></thead>
+<tbody>
+<tr><td>Chat and coding agent</td><td>One mind works on the request. <code>/chat</code> is suited to reading and explaining; <code>/code</code> works on files and commands with the requested approval. Chat gives unevidenced answers a second look.</td></tr>
+<tr><td>Abraxas</td><td>Coordinates across the Multiverse. It works itself by default, delegates when asked, when a being is more accurate or when the request concerns the Pleroma's beings. A direct instruction is followed as stated. Substantive answers get one bounded review against the request and actual tool evidence.</td></tr>
+<tr><td>God, agent 0</td><td>The user's God in a workspace. It is the single point of contact, owns workspace programs, runs, tabs and global settings, and reports upward to Abraxas.</td></tr>
+<tr><td>Manager</td><td>An Angel with orchestration authority. It uses the same request protocol as God to create agents, control descendants, connect peers in its branch and navigate shared context.</td></tr>
+<tr><td>Worker</td><td>The default role for a new agent. Workers retain task tools and peer messaging but cannot create agents.</td></tr>
+<tr><td>Power</td><td>A manager Angel inside an Archon. A Power is not another hierarchy level.</td></tr>
+<tr><td>Model roles</td><td><code>chaos:expert</code>, <code>chaos:fast</code> and <code>chaos:cheap</code> name kinds of mind bound by <code>KAOS_CHAOS_EXPERT</code>, <code>KAOS_CHAOS_FAST</code> and <code>KAOS_CHAOS_CHEAP</code>. <code>KAOS_MODEL</code> may also point at a role, so the whole of Kaos can follow the same bindings.</td></tr>
+</tbody>
+</table>
+<p>A manager spawns a direct report with a request such as the following. The host assigns the parent; request fields cannot choose or impersonate another parent. The optional model defaults to the creating manager's model.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">JSON · agent.spawn request</span><button type="button" class="copy" data-copy="spawn-request">Copy</button></figcaption>
+  <pre><code id="spawn-request">{"request":{"op":"agent.spawn","name":"Implementation God","role":"manager","task":"Coordinate implementation and verification of the assigned feature"}}</code></pre>
+</figure>
+<p>Completed child turns wake the immediate parent, which reads their evidence and reports upward. Agent 0's completed answer rises into Abraxas's durable inbox. Managers can message ancestors and descendants in either direction without a peer link; workspace-wide programs, runs, tabs and global settings stay under agent 0. A manager cannot stop itself, its parent or another branch. Pausing a manager pauses its branch; stopping it cancels descendant processes, queues and pending launches. Pause and stop holds survive reopening.</p>
+<h3>Permissions and authority</h3>
+<p>Permissions follow a simple rule: tools are explicit, and the interface owns the approval step.</p>
+<ul>
+<li><code>kaos rebis run</code> is completion-only by default. <code>--allow-tools</code> enables direct tool agents; adding <code>--chaos</code> selects a full Kaos pipeline per prompt. <code>--dry</code> performs no model work and needs no permission.</li>
+<li>Interactive runs ask before agents receive file and command tools. In the terminal, press <code>y</code> to approve one run, <code>a</code> to remember approval for every later Rebis run in the current sigil, or <code>n</code>/<code>Esc</code> to deny it. Parallel jobs keep their own authority decisions, asked one at a time.</li>
+<li><code>KAOS_ALLOW_TOOLS=1</code> is the older boolean equivalent of <code>--allow-tools</code>. Fine-grained authority is expressed by <code>KAOS_AUTHORITY</code> with <code>answer</code>, <code>edits</code> or <code>commands</code>.</li>
+<li><code>KAOS_ALLOW_SUDO</code> lets shell actions ask for elevation; <code>--sudo</code> applies it to a run. <code>KAOS_FULL_MACHINE_ACCESS</code> is a global live trust switch that allows absolute paths anywhere, removes provider sandboxes and permits passwordless elevation. These are guardrails to use deliberately, not a sandbox.</li>
+<li><code>KAOS_PROTECT</code> is a comma-separated list of path fragments whose file writes and edits are refused. Reads remain possible and a shell command can bypass it, so pair it with command authority when designing a boundary.</li>
+<li><code>KAOS_LOAD_ROOTS</code> adds colon-separated directories that a Rebis <code>(&amp;: path)</code> may read; <code>KAOS_LOAD_ANYWHERE=1</code> removes the path limit entirely.</li>
+</ul>
+<h3>The Auto stance and approvals</h3>
+<p><code>KAOS_AUTO</code>, <code>--auto</code> or <code>/auto</code> grants authority up front and retries a failed step from its checkpoint instead of pausing for a person. It never answers an input port and never retries a refused gate. <code>KAOS_AUTO_ATTEMPTS</code> defaults to 6 and backs off 1s, 2s, 3s, 5s, 8s and 13s; set it to 0 to disable healing without changing the stance. Auto is offered before work starts on the Runs tab, in the run modal, beside the chat input and in the terminal.</p>
+<p>Multiverse changes are planned as rites and shown for review before they happen. <strong>Apply</strong> accepts them, and <strong>Auto-accept rites</strong> applies eligible non-destructive plans automatically, including a proposal already waiting when the setting is turned on. Stopped work, destructive plans and revisions explicitly requested for review remain held. <code>kaos pleroma cast ... --yes</code> and <code>kaos abraxas ... --yes</code> are explicit shell acceptance; without <code>--yes</code>, proposed changes stay unapplied. <code>kaos abraxas --plan</code> uses a tool-free planner for preview only. Resuming a branch uses already queued instructions; a charge-only plan is returned for correction when the request was an explicit resume.</p>
+<p>With Auto off, subordinate manager turns and other pending work await launch review. Hold blocks new automatic work and control requests. Explicit Stop, pause, Hold and permission requests are not grants to resume work. In Telegram, proposed rites wait for <code>/apply</code>, <code>/discard</code> or <code>/mystery</code> unless Auto-accept is on.</p>
+<h3>The Inbox and human decisions</h3>
+<p>Abraxas has an Inbox for decisions, missing information, access and approvals that genuinely require a person. Ordinary chat answers, errors, progress and completion reports stay in chat. Items have Urgent, High, Normal or Low priority; Home previews the three highest-priority pending requests, and the full Inbox supports search and Needs you, Unread, All or Done filters. Each item states why input is required. Replies retain the original context and queue while Abraxas is busy; Stop holds that queue. <strong>Mark done</strong> files an item without approving execution.</p>
+<p>The visual app API posts an explicit request with <code>attention.post</code>; kinds are <code>question</code>, <code>help</code> and <code>review</code>, and <code>message</code> is rejected. <code>input_required_reason</code> is required. Stable keys prevent duplicates and preserve replies, priority and Done state. Pending host approvals appear as review items; accepting or dismissing the proposal completes them.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · post an Inbox request to a running window</span><button type="button" class="copy" data-copy="attention-post">Copy</button></figcaption>
+  <pre><code id="attention-post">kaos app call '{"op":"attention.post","kind":"question","title":"Choose a target","message":"Which target should receive the release?","priority":"high","input_required_reason":"The release target is your decision and has not been specified.","key":"target-choice"}'</code></pre>
+</figure>
+<p><code>attention.list</code> returns qualified items and replies. <strong>God reports</strong> separately tracks waiting, queued, running, reviewed, failed and dismissed reports, with the reporting God and scope. A report card accepts direction, can be queued for Abraxas, and shows its response and any proposed rites. These states survive restarts.</p>
+<h3>Evidence, narration and compaction</h3>
+<p>Every turn keeps a trace of actions actually run, separate from the narration the model wrote. Narration is one line per action or decision on every surface: a written paragraph when available, otherwise the action and its reason, otherwise the action alone. This separation matters: a line said with nothing run cannot read as work done. Full traces stay in the session archive, and a run can be replayed without model calls.</p>
+<p>Long sessions compact locally without an extra model call. Working history is sized from the selected model's context window; <code>KAOS_AGENT_CONTEXT_BYTES</code> overrides the byte limit, while <code>KAOS_CHAT_WINDOW_BYTES</code> and <code>KAOS_CHAT_ANCHOR_BYTES</code> set conversation ceilings. Older call and result groups compact with short evidence receipts; both ends of large observations survive, user corrections stay whole and current instructions stay intact. Omitted details remain in the archive for <code>recall</code> or a Rebis flashback. <code>KAOS_AGENT_NO_FOLD=1</code> keeps older reads expanded until window eviction; <code>KAOS_AGENT_TURN_TOKENS</code> bounds billed usage, <code>KAOS_AGENT_TURN_BUDGET_S</code> bounds time, <code>KAOS_MAX_STEPS</code> grows step budgets in Fibonacci rungs and <code>KAOS_MAX_AGENT_STEPS</code> sets a hard ceiling. <code>KAOS_REBIS_KNOWLEDGE=1</code> attaches the full Rebis reference to chat prompts.</p>
+<p><strong>Checkpoint.</strong> In a chat turn that reads a file, open <code>/runs</code> or Runs and confirm the read is a recorded tool step separate from the prose. Approve with <code>a</code> to remember it for the current sigil, then confirm the next run in that sigil does not ask.</p>
+</section>
+
+<section class="chapter" id="rebis" aria-labelledby="rebis-title">
+<h2 id="rebis-title">Rebis in Kaos</h2>
+<p>Rebis is Kaos's workflow language. Written prompts are the only model calls; branches and mediators combine answers, and gates, numeric expressions and local computation are free. Kaos supplies models, workspace access, tools, storage and run records, and hosts Rebis through the selected model. The language and standard library reference ships in <code>vendor/rebis-lang</code>.</p>
+<h3>Core forms</h3>
+<table>
+<thead><tr><th>Form</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>"prompt"</code></td><td>One model prompt. Visible prompts define the call cost.</td></tr>
+<tr><td><code>(# module)</code></td><td>Import a Rebis module, such as <code>(# std/loops)</code> or a saved sigil.</td></tr>
+<tr><td><code>~</code></td><td>Define a structural macro template. <code>'</code> quotes its output and <code>,</code> inserts caller syntax.</td></tr>
+<tr><td><code>-&gt;</code> and <code>&lt;-</code></td><td>Answer flow between stages. Arrows return the value of their consumer.</td></tr>
+<tr><td><code>["mediator" A B]</code></td><td>A square with branches. Independent branches answer separately, then the bracketed mediator prompt receives their results. A square may contain executable mediator code as well as a prompt.</td></tr>
+<tr><td><code>(% C A B)</code></td><td>A lazy binary gate. The condition must produce an exact <code>1</code> or <code>0</code>; only the selected branch is expanded and run.</td></tr>
+<tr><td><code>|...|</code></td><td>The exact numeric plane. Arithmetic, comparisons and numeric logic run locally with no model call.</td></tr>
+<tr><td><code>($ ...)</code></td><td>Interpolate a string from operand text; nothing inside fires.</td></tr>
+<tr><td><code>? topic</code></td><td>Answer a topic from the run's own record of accepted evidence, without calling a model.</td></tr>
+<tr><td><code>/ model E</code></td><td>Route one expression subtree to a provider and model, using the same credentials as <code>/model</code>.</td></tr>
+<tr><td><code>(&amp; port)</code></td><td>Read a value from the host through a named input port, pausing the run when no value is available.</td></tr>
+<tr><td><code>^</code></td><td>Dualise syntax orientation by swapping <code>-&gt;</code> and <code>&lt;-</code>; applying it twice returns the original.</td></tr>
+<tr><td><code>{} { }</code></td><td>Imaginary space: its work is real while it runs and leaves no evidence behind.</td></tr>
+<tr><td><code>(@ check ...)</code></td><td>An invariant over every arrow inside the scope.</td></tr>
+<tr><td><code>(* topic ...)</code></td><td>Supersede earlier material on a topic with the work that corrects it.</td></tr>
+<tr><td><code>&gt;&lt;</code></td><td>Meta: a model call whose answer is a program, then executed. Check flags unguarded use.</td></tr>
+</tbody>
+</table>
+<h3>Editing and inspecting</h3>
+<p>Open the integrated editor with <code>kaos rebis edit FILE</code> or <code>/rebis FILE</code>. It supports paired <code>()</code> and <code>[]</code>, quote highlighting, <code>%</code> matching, undo, search and Vim visual modes when enabled. Files may contain multiple top-level forms parsed as one implicit program scope. <code>/format</code> rewrites source in canonical indented form; <code>/tree</code> shows the structural AST; <code>/mandala</code> or <code>/visual</code> draws the program on the visual canvas. The mandala round-trips source to drawing and back. Visual nodes can be moved, nested, resized and reordered; <strong>format drawing</strong> re-lays them without changing structure or generated source. The canvas can export a PDF.</p>
+<p>Check a program offline before running it. <code>kaos rebis check</code> runs three static passes without executing: it resolves imports, infers types and checks declarations and pure terms; checks context budgets when <code>KAOS_REBIS_CHECK_MAX_WORDS</code> or <code>KAOS_REBIS_CHECK_MAX_BRANCHES</code> is set; and warns on unguarded <code>&gt;&lt;</code> generation. It also validates a nearby <code>config.rebis</code> and reports its options and variables. Errors exit nonzero. Standalone <code>rebis check</code> only parses; Kaos uses strict checking.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · format, check, tree and dry run</span><button type="button" class="copy" data-copy="rebis-offline">Copy</button></figcaption>
+  <pre><code id="rebis-offline">kaos rebis format '(["Combine"] "one" "two")'
+kaos rebis check program.rebis
+kaos rebis tree program.rebis
+kaos rebis mandala program.rebis
+kaos rebis run --dry '|($ 2 3)|'</code></pre>
+</figure>
+<p>A dry run reports the parsed structure and any local evaluation without model calls. With <code>|($ 2 3)|</code>, it returns <code>5</code>. Dry runs check imports, macros, arrows and limits, but <code>%</code> gates still need a real or scripted decision to exercise a branch, and input ports are unavailable.</p>
+<h3>Running programs</h3>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · run with tools and watch the graph</span><button type="button" class="copy" data-copy="rebis-run">Copy</button></figcaption>
+  <pre><code id="rebis-run">kaos rebis run program.rebis
+kaos rebis run --allow-tools program.rebis
+kaos rebis run --chaos --allow-tools program.rebis
+kaos rebis run --think=low program.rebis
+kaos rebis runs
+kaos rebis watch
+kaos rebis watch --once
+kaos rebis watch --call s0:b1:0</code></pre>
+</figure>
+<p><code>kaos rebis run</code> is completion-only by default: each prompt receives one model answer. <code>--allow-tools</code> gives each prompt its own tool agent that can inspect the launch directory and make edits and commands after the run-level authority gate. <code>--auto</code>, <code>--think[=level]</code>, <code>--no-think</code>, <code>--checkpoint=path</code>, <code>--program-root=dir</code>, <code>--chat</code>, <code>--sudo</code>, <code>--attempts=N</code>, <code>--depth=mode</code>, <code>--config=path</code> and <code>--no-config</code> refine a run; <code>kaos rebis run --help</code> is the authoritative short reference. Put flags before the first non-flag word; that word starts the program path.</p>
+<p>The integrated editor uses direct mode by default. <code>/chaos on</code> makes each prompt a full Kaos pipeline agent; <code>/chaos off</code> returns to direct mode. The CLI uses <code>--allow-tools</code> and <code>--chaos</code>. <code>KAOS_CHAOS</code> defaults to true for run composition, while chat turns are composed into a Rebis program regardless. Every composed program appears as a named section with its full source, never truncated and never the model's answer.</p>
+<p>A run with tools keeps going when paused or interrupted. In the run browser, <code>p</code> suspends or resumes a run; a vanished child can be reconstructed from its checkpointed prompt journal, replaying completed answers locally and retrying the first unfinished prompt. <code>kaos rebis resume ID</code> resumes a recorded run from the shell. Model prompts, timeouts, clean allowance boundaries and failed base prompts become pauses rather than failed exits. <code>Ctrl-C</code> remains explicit cancellation and stops the child process group.</p>
+<h3>Run graphs</h3>
+<p>Every <code>kaos rebis run</code> writes a live run graph as it goes: branches, model calls with their branch scope, tool steps, output lines, joins and errors. The path is <code>$KAOS_RUN_GRAPH</code> when set, otherwise <code>~/.kaos/runs/graphs/&lt;pid&gt;.graph</code>, announced on the stream as a <code>graph PATH</code> line. The terminal and visual app read the same file with the same model.</p>
+<p><code>kaos rebis watch</code> opens the newest graph; pass a PID, a path, <code>latest</code>, <code>--once</code> for a plain-text snapshot, or <code>--call</code> with a call ID for its full prompt, printed output and answer. In the interactive view, arrows or j/k move focus, <code>Tab</code> cycles panes, <code>Enter</code> expands or opens a call, <code>o</code> shows a call's live output, <code>f</code> and <code>End</code> resume following, <code>/</code> filters, <code>e</code> and <code>r</code> jump to failed or firing calls, <code>p</code> pauses or resumes the run, and <code>s</code> stops it after confirmation. The visual app opens the same graph in its own tab from a run's <strong>Graph</strong> button or <strong>Watch run…</strong>.</p>
+<h3>Program configuration: config.rebis</h3>
+<p>A file named <code>config.rebis</code> beside a program states how every run of it is started, from any host, detached run, resume or auto-restart. It is data, never executed. The nearest file in the program's directory or above is used; <code>--config=PATH</code>, <code>--no-config</code>, <code>KAOS_PROGRAM_CONFIG=PATH</code> and <code>KAOS_PROGRAM_CONFIG=off</code> override discovery.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">config.rebis</span><button type="button" class="copy" data-copy="config-rebis">Copy</button></figcaption>
+  <pre><code id="config-rebis">; Run options use kaos rebis run flag names.
+(allow-tools)
+(auto false)
+(think max)
+(checkpoint "log/run.checkpoint")
+
+; Any UPPERCASE name sets a Kaos config key or environment variable.
+(KAOS_REBIS_MAX_CONCURRENCY 64)
+(KAOS_MODEL "ollama:qwen3:4b")
+(MY_PROGRAM_SETTING on)
+(KAOS_REBIS_MAX_CALLS "")</code></pre>
+</figure>
+<p>Switches are on bare or with <code>true</code>, <code>on</code>, <code>yes</code>, <code>1</code>, and off with <code>false</code>, <code>off</code>, <code>no</code>, <code>0</code>. Paths resolve relative to the file; an empty string unsets a variable to its default. A malformed file stops the run with file and line. A run using one prints <code>config PATH</code>. Precedence, highest first: command-line flags, <code>config.rebis</code>, process environment, <code>settings.env</code> beside the program, <code>kaos/config</code>, built-in default. Treat <code>(allow-tools)</code> like a script permission: it grants tools to every run beneath that directory.</p>
+<h3>Input ports, binary forks and chat evaluation</h3>
+<p>A program reaching <code>(&amp; port ...)</code> with no value pauses in an <strong>awaiting input</strong> state. In the terminal <code>/runs</code> browser, select the run and press Enter to enter a value, or use <code>/processes input ID PORT VALUE</code> for a detached run. In the visual app, the waiting run shows an input box for the port. <code>kaos rebis run --chat</code> holds a conversation with a run's input ports. Dry runs do not wait on ports.</p>
+<p>Binary mode chooses a path through a fork tree one door at a time. Load <code>(# kaos/binary)</code> and write <code>(door "left caption" LEFT "right caption" RIGHT)</code>. Deciding costs no model call; the unchosen branch never expands. A fork opens a fullscreen picker in the terminal or a <strong>which way</strong> section in the visual app. It needs an interactive host: dry, detached or piped runs report the missing input, and binary mode does not combine with <code>/background</code>.</p>
+<p>An agent turn can also evaluate Rebis directly with the <code>rebis_eval</code> tool:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · evaluate Rebis inside a chat turn</span><button type="button" class="copy" data-copy="rebis-eval">Copy</button></figcaption>
+  <pre><code id="rebis-eval">kaos chat 'Use rebis_eval with |(+ 19 23)| and report the value and call count.'</code></pre>
+</figure>
+<p>Local terms return without model calls. Chat programs get no Kaos tools or external modules, share at most three text calls per turn to the selected model, and return a value or diagnostic in the same turn. Set <code>KAOS_REBIS_MAX_CALLS=0</code> for local computation only.</p>
+<h3>Parallel branches and runtime limits</h3>
+<p>Model-only branches in a square can run concurrently. <code>KAOS_REBIS_MAX_CONCURRENCY</code> defaults to 4 and bounds parallel branch evaluation; <code>1</code> or <code>0</code> means sequential, which is useful on a single local inference server. Tool-using branches run sequentially unless one of two explicit modes is enabled:</p>
+<ul>
+<li><code>KAOS_REBIS_GIT_WORKTREES=1</code> gives each filesystem-writing child a detached Git worktree snapshot of the current tree, then reconciles edits in source order before the mediator. The branch and index are untouched and combined changes remain unstaged. If Git, <code>git worktree</code> or a repository is unavailable, Kaos reports why and falls back to sequential evaluation.</li>
+<li><code>KAOS_REBIS_SHARED_PARALLEL=1</code> runs tool-using children concurrently in the same working tree with no copy or merge, for programs that give each branch its own output directory and lock shared files. Worktrees take precedence when both are on.</li>
+</ul>
+<p>Other independent budgets are <code>KAOS_REBIS_MAX_EXPANSIONS</code> (default 256; zero disables expansion), <code>KAOS_REBIS_MAX_MODULES</code> (64; zero disables imports), <code>KAOS_REBIS_MAX_CALLS</code> (1024; zero disables calls), <code>KAOS_REBIS_MAX_CONTEXT_VISITS</code> (8,388,608; zero disables context operations), <code>KAOS_REBIS_TIMEOUT_S</code> (600 seconds per model-backed turn), and <code>KAOS_REBIS_MAX_RECOVERIES</code> (12 consecutive no-work restarts under <code>KAOS_REBIS_RESTART</code>). Hosted TUI runs treat the model-call limit as a renewable slice and pause at a continuation-safe boundary when it is reached. Structural budgets are shared across nested calls and parallel branches.</p>
+<p><code>?&lt; ... &gt;</code> and the related context operators perform structural selection over indexed history, output and the program record. Matching is local and lexical, adds no evidence or model calls, and costs no authority beyond what the run already has. Hosts can pass a framed <code>KAOS_CONTEXT_DATA</code> archive to <code>kaos rebis run</code>; malformed framing stops before evaluation. The bundled standard library provides 48 modules for context, archive, provenance, measurement and investigation, resolvable with <code>(# std)</code> or a precise import such as <code>(# std/investigate)</code>.</p>
+<p><strong>Checkpoint.</strong> <code>check</code> exits 0, <code>tree</code> prints the structure, and the dry run returns <code>5</code> with no model call or key.</p>
+</section>
+
+<section class="chapter" id="incident" aria-labelledby="incident-title">
+<h2 id="incident-title">A team on a real incident</h2>
+<p>A production issue is hard to reproduce. Describe the investigation as a small program: three independent inquiries feed one mediator that reconciles them into a verified report. Save as <code>incident.rebis</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag"><a href="examples/incident.rebis" download>incident.rebis ↓</a></span><button type="button" class="copy" data-copy="incident-rebis">Copy</button></figcaption>
+  <pre><code id="incident-rebis">(["Combine the investigations into one verified incident report"]
+  "Inspect the release history"
+  "Trace the tokenizer regression"
+  "Determine which customers are affected")</code></pre>
+</figure>
+<p>Kaos validates the plan before spending a model call:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · check and inspect</span><button type="button" class="copy" data-copy="incident-check">Copy</button></figcaption>
+  <pre><code id="incident-check">kaos rebis check incident.rebis
+kaos rebis tree incident.rebis</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Tree output</span><button type="button" class="copy" data-copy="incident-tree">Copy</button></figcaption>
+  <pre><code id="incident-tree">Rebis
+□ mediator square
+├─ ○ "Combine the investigations into one verified incident report"
+├─ ○ "Inspect the release history"
+├─ ○ "Trace the tokenizer regression"
+└─ ○ "Determine which customers are affected"</code></pre>
+</figure>
+<p>With a provider configured, <code>kaos rebis run --allow-tools incident.rebis</code> runs each branch through Kaos and gives the mediator both findings. File reads and commands stay visible in the run record, tool access is explicit, and results can be inspected or replayed. Minimum: four model calls (one per branch, one mediator).</p>
+<p>After the run, <code>kaos rebis runs</code> lists the recorded work and <code>kaos rebis watch</code> opens its graph, including branch tool steps and the mediator's answer. <strong>Checkpoint.</strong> Nothing in the report is applied to your system automatically.</p>
+</section>
+
+<section class="chapter" id="teams" aria-labelledby="teams-title">
+<h2 id="teams-title">Teams and long-running work</h2>
+<p>Kaos organizes long-running agents and shared rules as a hierarchy. A <strong>Multiverse</strong> (<strong>Pleroma</strong>) is one independent registry of Aeons and Archons. An <strong>Aeon</strong> (universe) has its own Fate, memory and Archons. An <strong>Archon</strong> (God) is a workspace and its Angels. An <strong>Angel</strong> (Being) performs assigned work; a <strong>Power</strong> is a manager Angel in an Archon. <strong>Abraxas</strong> coordinates across the hierarchy and is not an Angel inside an Archon. The hierarchy describes ownership and scope, not separate chats or nested workspace processes.</p>
+<p>For a one-off task, prompt Abraxas to direct the Multiverse as shown in <a href="#swarm">Swarm the multiverse</a>; the sections below define teams in Rebis.</p>
+<p>Shared concepts: <strong>Fate</strong> or <strong>Law</strong> is standing guidance; <strong>Gnosis</strong> is recorded facts and summaries; <strong>Sophia</strong> supplies hints to Angels; <strong>Syzygy</strong> connects Aeons and shares selected laws, memory or proclamations; <strong>Kenoma</strong> is an isolated Aeon that should not affect the original; <strong>Emanation</strong> holds rules by which an Aeon brings forth Archons; a <strong>Vigil</strong> makes a being permanent. A <strong>Mystery</strong> or <strong>Ritual</strong> is a saved Rebis program planning typed changes, each a <strong>Rite</strong> or <strong>Seal</strong>.</p>
+<h3>Abraxas</h3>
+<p>Abraxas shares one conversation across CLI, terminal and visual app. It has file, shell, web and memory tools, keeps a compact index of discovery paths and process records, and reads detailed workspace and ritual documentation on demand. It can inspect logs, turns, receipts and process liveness rather than guessing. Proposed management changes return as validated rites for review and Apply; Auto-accept applies eligible non-destructive plans and holds destructive plans or revisions requested for review. A Resume rite raises blocked beings and managers in manager-first order; a charge-only plan is corrected before acceptance.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · Abraxas from the command line</span><button type="button" class="copy" data-copy="abraxas-cli">Copy</button></figcaption>
+  <pre><code id="abraxas-cli">kaos abraxas --plan "Review the open Pleroma and report blocked work."
+kaos abraxas "Inspect the open Pleroma and summarize its active work."
+kaos abraxas --yes "Add a Power to monitor the release checks."
+kaos abraxas --new "Start a new conversation about the release."
+kaos abraxas stop</code></pre>
+</figure>
+<p><code>kaos abraxas --plan</code> is tool-free preview; <code>--yes</code> accepts proposed rites; <code>--new</code> starts a fresh conversation; <code>--in UNIVERSE</code> selects an Aeon. <code>kaos regulator</code> and <code>kaos multiverse</code> and <code>kaos universe</code> remain accepted aliases. In the terminal the commands are <code>/abraxas</code> and <code>/pleroma</code>. Abraxas progress reports model calls, tool starts and completed actions at the configured interval; unchanged activity does not repeat, and elapsed time stays in the status area. User messages take priority, and reports wait while another turn or proposal is active.</p>
+<h3>Queues, pauses and holds</h3>
+<p>Each God workspace has a launch queue and per-agent message queues. Alerts, messages and control requests move through a recorded protocol with receipts. The Multiverse Chain view filters by Working, Queued, Stalled, Stopped, Paused, Waiting for input, Idle, Done or Other; Stalled includes failed, interrupted and explicitly blocked agents, and saved runtime snapshots drive status rather than silence from a model. The agent list and inspector show each role, parent and held state.</p>
+<p>Pausing a manager pauses its branch and blocks descendant requests and launches; resuming keeps independent child pauses. Stopping a manager cancels descendants, queues, pending launches and control channels; later reports stay held until explicit resume or retry. Auto dispatches through the launch queue; with Auto off, turns await launch review. Workspace Hold blocks new automatic work and control requests. Host-side ceiling watchers evict turns exceeding the timeout ladder, requeue the charge and record a timeout counted by <code>kaos pleroma health</code>. Demiurge self-heal restarts a wedged dispatch round after <code>KAOS_HOST_WEDGE_S</code> with no movement.</p>
+<h3>Schedules</h3>
+<p>Abraxas can run something later or repeatedly. Its <code>timer</code> tool saves a one-time or repeating background run with the same model, universe, workspace and conversation, and the same controls are available from the shell:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · Abraxas schedules</span><button type="button" class="copy" data-copy="abraxas-schedule">Copy</button></figcaption>
+  <pre><code id="abraxas-schedule">kaos abraxas schedule --after 5m "Check whether the build finished"
+kaos abraxas schedule --every 10m --for 2h --timeout 3m "Inspect the build and report changes"
+kaos abraxas schedules
+kaos abraxas pause-schedules
+kaos abraxas resume-schedules
+kaos abraxas cancel-schedule ID</code></pre>
+</figure>
+<p><code>--runs N</code> limits occurrences. Repetitions are at least ten seconds apart, never overlap, and coalesce missed runs after sleep. <code>--timeout</code> limits the whole scheduled run only when given; otherwise individual model and tool timeouts and Stop still apply. A failed run stops that schedule rather than retrying uncertain actions. The scheduler continues with the window closed while the computer is awake; after reboot, opening Abraxas or resuming schedules restarts it. Scheduled answers appear in chat; a proposed rite keeps its acceptance step and pauses the schedule until reviewed. Jobs live under the session store's <code>abraxas-schedules</code> directory, with completed jobs archived separately. Chat's <strong>Schedules</strong> fold has pause, resume, cancel and review controls; Stop interrupts active work and pauses automatic runs, while a new message or Resume re-enables automation.</p>
+<h3>Watchers, vigils and growth</h3>
+<p>A ritual can install permanent watchers and scheduled checks. <code>(set-watch BEING "INTERVAL" "TASK")</code> runs a being's prompt on an interval; a guard answers nothing when everything is inside its limits, and reports when numbers threaten a rule. <code>software-org</code> turns a project description and test command into a team with roles, review gates and watchers for checks such as CI, releases and dependencies. A vigil makes a being permanent, including consecutive charges on an interval, and can be created through the canvas Consecrate tool or a ritual.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag"><a href="examples/team.rebis" download>team.rebis ↓</a></span><button type="button" class="copy" data-copy="team-rebis">Copy</button></figcaption>
+  <pre><code id="team-rebis">(software-org "Parser"
+  "Keep the parser compatible with existing files."
+  "cargo test")</code></pre>
+</figure>
+<p>Rituals fire no model: every prompt must be a rite, planning is free and deterministic, and a ritual that fails anywhere applies nothing. Rites converge on names, so summoning an existing name with the same task or decreeing the same law changes nothing and casting twice still yields one world. <code>kaos pleroma plan</code> previews the exact rites a window would plan.</p>
+<p>A universe can grow Gods with a genesis program evaluated on a slow tick by any host holding the universe open. Senses such as <code>godless</code>, <code>crowded</code>, <code>lawless</code>, <code>quiet</code> and <code>recurs:&lt;verb&gt;:&lt;object&gt;</code> read only real state and fire no model. <code>kaos pleroma genesis seed</code> installs recommended rules, <code>kaos pleroma tick</code> runs them once, and <code>kaos pleroma run</code> keeps evaluating with no window open. A gate that stays open while its answer is busy founds nothing twice; at most one God is founded per tick, and none while the universe inbox holds work. <code>KAOS_GENESIS_THINK_EVERY_S</code> bounds a thinking genesis; <code>((# pleroma/emanation) (when-archonless "Steward" "..."))</code> is the basic form.</p>
+<h3>The background host and Multiverse control</h3>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · Demiurge and health</span><button type="button" class="copy" data-copy="demiurge">Copy</button></figcaption>
+  <pre><code id="demiurge">kaos pleroma status
+kaos pleroma archons
+kaos pleroma health
+kaos pleroma demiurge raise
+kaos pleroma demiurge revive --all
+kaos pleroma demiurge rest
+kaos pleroma run
+kaos pleroma run --once
+kaos pleroma hosts
+kaos pleroma stop</code></pre>
+</figure>
+<p>The Demiurge is a detached host process. Each pass walks every universe of every multiverse, or the selected one with <code>--in</code>/<code>--mv</code>, drains inboxes, applies universe-owned rites and lets genesis think on its slow tick. It registers in the process registry, so <code>kaos processes log ID</code> shows every rite it applied. Only one host may cover a scope, enforced by an advisory lock and running-process check; two over different scopes coexist. A closed God accepts supported rites through the host, which writes status, conversation and tool traces under the workspace lock; a God open in a window is driven by that window.</p>
+<p>The Multiverse view has permanent Abraxas and Chain panels plus Map, Detail, Laws, Memory, Rituals and Genesis instruments. Map shows multiverses, universes, Gods, managers and workers with search, status filters, expandable branches and a narrow-screen outline; <strong>Wiring</strong> reveals extra connections and jacks, and named views save folds, scope and navigation. The Inspector exposes output and controls; <strong>Add child</strong> stages a universe, God, worker, manager or law beneath a selected parent. The Universe canvas shows universes, Gods, beings, permanent halos, laws, bonds and recent facts in four dimensions; its tools map clicks to rites such as Found God, Summon, Bond, Decree, Consecrate and Banish. Banish stops a planet after confirmation; erasing an agent is a different, irreversible command.</p>
+<p>Everything in the chain can be changed or removed from panels, rituals or a shell, and every removal asks first. Dissolving a universe or multiverse keeps its Gods by default, returning them to <code>origin</code> or leaving them unplaced; <code>--gods</code> also removes every God and workspace and is refused if any God is held open. A primordial multiverse is emptied rather than removed, leaving a bare <code>origin</code>. Multiple multiverses share nothing; only Abraxas speaks to both.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · multiverses, control and removal</span><button type="button" class="copy" data-copy="pleroma-control">Copy</button></figcaption>
+  <pre><code id="pleroma-control">kaos pleroma multiverses
+kaos pleroma multiverse new "Far Shore"
+kaos pleroma multiverse primordial
+kaos pleroma --mv far-shore laws
+kaos pleroma rm NAME --force
+kaos pleroma rm NAME --force --gods
+kaos pleroma forget --force
+kaos pleroma repeal NAME
+kaos pleroma god rm GOD --force
+kaos pleroma agent rm GOD BEING --force</code></pre>
+</figure>
+<p>From the shell, <code>kaos app call</code> can read state and control a running visual window:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · inspect and control the visual app</span><button type="button" class="copy" data-copy="app-control">Copy</button></figcaption>
+  <pre><code id="app-control">kaos app call '{"op":"multiverse.state"}'
+kaos app call '{"op":"multiverse.agents","status":"failed","limit":8}'
+kaos app multiverse primordial/origin/a1b2/1
+kaos app call '{"op":"multiverse.control","action":"auto_accept","on":true}'
+kaos app call '{"op":"multiverse.control","action":"keep_working","on":true}'</code></pre>
+</figure>
+<p><code>kaos app multiverse</code> uses the returned <code>spot</code>. Filters accept <code>god</code> and status <code>all</code>, <code>working</code>, <code>failed</code>, <code>held</code>, <code>queued</code> or <code>waiting</code>. Pages default to 12 and accept up to 32, with <code>offset</code> taken from <code>next_offset</code>; retry if <code>ready</code> is false. The map summary and agent rows expose the same usage fields: fresh and cached input, output, total, cache-hit rate, cache-written tokens, calls and charge. <code>KAOS_APP_WINDOW</code> targets a specific window process id.</p>
+<p><strong>Checkpoint.</strong> <code>kaos pleroma status</code> and <code>kaos pleroma health</code> summarize the open universe, and <code>kaos pleroma hosts</code> shows the running Demiurge. With the visual app open, <code>kaos app call '{"op":"multiverse.state"}'</code> returns the same live view.</p>
+</section>
+
+<section class="chapter" id="projects" aria-labelledby="projects-title">
+<h2 id="projects-title">Project Pleromas</h2>
+<p>A project can keep its rules, roles, modules, rituals and trials beside the code in a <code>.pleroma/</code> directory. Runtime state lives in <code>.pleroma/state/</code> and is git-ignored. Initialise from the project directory:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · project Pleroma lifecycle</span><button type="button" class="copy" data-copy="project-pleroma">Copy</button></figcaption>
+  <pre><code id="project-pleroma">kaos pleroma init
+kaos pleroma root
+kaos pleroma check
+kaos pleroma test
+kaos pleroma plan main
+kaos pleroma up
+kaos pleroma cast main --yes
+kaos pleroma mystery new release-check
+kaos pleroma mystery show release-check
+kaos pleroma plan release-check
+kaos pleroma cast release-check --yes
+kaos pleroma deps</code></pre>
+</figure>
+<p><code>init</code> writes a manifest, a module, a declared world and a trial under <code>.pleroma/</code>:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">.pleroma layout</span><button type="button" class="copy" data-copy="pleroma-tree">Copy</button></figcaption>
+  <pre><code id="pleroma-tree">.pleroma/
+  manifest.rebis
+  modules/
+  rituals/
+  tests/
+  state/       # local runtime state, ignored by git</code></pre>
+</figure>
+<p>The manifest is Rebis too. It declares project metadata, dependencies and an optional default model. Modules in a dependency's <code>modules/</code> directory are importable by module path. A Git dependency must include a pinned revision; <code>kaos pleroma deps</code> fetches them.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">.pleroma/manifest.rebis</span><button type="button" class="copy" data-copy="pleroma-manifest">Copy</button></figcaption>
+  <pre><code id="pleroma-manifest">((# pleroma/manifest)
+ (project "bookshop" "Run the bookshop services.")
+ (depends "platform" "../platform")
+ (default-model "ollama:qwen3"))</code></pre>
+</figure>
+<p><code>check</code> type-checks modules, mysteries and trials and previews each mystery's plan; <code>test</code> runs planner tests; <code>up</code> plans and applies the declared world; <code>plan</code> changes nothing; <code>cast MYSTERY --yes</code> applies a saved mystery, file path or <code>-</code> from stdin. A thinking mystery using forms such as <code>(ask ...)</code>, <code>(judge ...)</code>, <code>(consensus ...)</code>, <code>(writ ...)</code> or <code>(staffed ...)</code> runs with <code>kaos pleroma enact</code> and <code>--yes</code> casts it. <code>kaos pleroma mysteries</code> lists framework and project mysteries; <code>mystery show</code> reads one.</p>
+<p>The selected Pleroma resolves in order: <code>--root DIR</code>, <code>KAOS_PLEROMA</code>, the nearest parent directory containing <code>.pleroma/</code>, then the machine's own Pleroma. <code>--root home</code> selects the machine-wide registry. <code>--mv</code>, <code>--in</code> and <code>--god</code> remain in use. The repository ships a two-project example under <code>examples/pleroma/</code>: <code>platform</code> defines reusable service vocabulary, and <code>bookshop</code> depends on it with a separate world. From <code>examples/pleroma/bookshop</code>, <code>kaos pleroma check</code> and <code>kaos pleroma test</code> pass offline, and <code>kaos pleroma plan main</code> previews the declared world without changing anything.</p>
+<p>To try the team sample, save <code>team.rebis</code> beside an initialised project and preview it with <code>kaos pleroma plan ./team.rebis</code>. It plans a Parser Archon with Builder, Tester, Reviewer and Architect roles, review and merge gates, Sophia hints and watcher Angels. Nothing runs until a host casts or <code>kaos pleroma up</code> applies the plan.</p>
+<p>Portable state commands: <code>kaos pleroma show TARGET</code> prints the Rebis of a being, God or universe; <code>kaos pleroma decree NAME TEXT</code> and <code>repeal NAME</code> change Fate; <code>kaos pleroma remember S V O TEXT</code>, <code>recall QUERY</code> and <code>gnosis</code> handle memory; <code>kaos pleroma fates</code>, <code>sophia</code>, <code>lineage</code>, <code>view</code> and <code>guide</code> inspect the framework. <code>kaos pleroma export DEST</code> writes a git-friendly project with a <code>multiverse.rebis</code> program and each Aeon's memory; <code>kaos pleroma import PROJECT</code> casts it here. Because rites converge on names, importing twice yields one world. <code>kaos pleroma ensoul ARCHON [ANGEL] MODEL</code> chooses a being's mind, equivalent to the visual Model field or <code>(attune being model)</code> in a ritual.</p>
+<p><strong>Checkpoint.</strong> In an initialised project, <code>kaos pleroma check</code> and <code>kaos pleroma test</code> pass offline and <code>kaos pleroma plan main</code> previews the declared world without changing anything. Runtime state remains under <code>.pleroma/</code> and is ignored by Git.</p>
+</section>
+
+<section class="chapter" id="processes" aria-labelledby="processes-title">
+<h2 id="processes-title">Detached processes</h2>
+<p>Detached Rebis runs continue after the Kaos frontend closes. Kaos writes output to a log and records it in a registry shared by the terminal app, visual app and <code>kaos processes</code>. A background run is adopted when a frontend reopens.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · start and inspect a detached run</span><button type="button" class="copy" data-copy="processes-cli">Copy</button></figcaption>
+  <pre><code id="processes-cli">kaos processes run '(? "the long task")'
+kaos processes
+kaos processes log ID 40
+kaos processes pause ID
+kaos processes resume ID
+kaos processes input ID PORT VALUE
+kaos processes stop ID
+kaos processes forget ID
+kaos processes reap</code></pre>
+</figure>
+<p>From the terminal, <code>/background on</code> makes later runs start detached; <code>/background off</code> disables it and bare <code>/background</code> toggles. In the visual app, select <strong>background</strong> beside the run button on the Runs tab. <code>kaos processes run</code> prints the run id. <code>pause</code>, <code>resume</code> and <code>stop</code> accept <code>all</code> from the shell and terminal. <code>kaos ps</code> and <code>kaos jobs</code> are aliases. A <code>config.rebis</code> beside the program applies to detached runs, including resume.</p>
+<table>
+<thead><tr><th>Action</th><th>Terminal app</th><th>Visual app</th><th>Shell</th></tr></thead>
+<tbody>
+<tr><td>List</td><td><code>/processes</code></td><td>Processes tab</td><td><code>kaos processes</code></td></tr>
+<tr><td>Read output</td><td><code>/processes log ID</code></td><td>Select a process row</td><td><code>kaos processes log ID [LINES]</code></td></tr>
+<tr><td>Pause or continue</td><td><code>/processes pause ID</code> / <code>resume ID</code></td><td>Runs view</td><td><code>kaos processes pause ID</code> / <code>resume ID</code></td></tr>
+<tr><td>Answer waiting input</td><td><code>/processes input ID PORT VALUE</code></td><td>Runs view</td><td><code>kaos processes input ID PORT VALUE</code></td></tr>
+<tr><td>Stop</td><td><code>/processes stop ID</code></td><td>Runs view or Processes tab</td><td><code>kaos processes stop ID</code></td></tr>
+<tr><td>Remove ended record</td><td><code>/processes forget ID</code></td><td>Forget button</td><td><code>kaos processes forget ID</code></td></tr>
+<tr><td>Remove all ended records</td><td><code>/processes reap</code></td><td>Reap control</td><td><code>kaos processes reap</code></td></tr>
+</tbody>
+</table>
+<p>By default each run has one plain-text record and one log under <code>~/.kaos/processes/</code>; <code>KAOS_PROCESSES_DIR</code> changes that directory. The OS process table decides whether a recorded process is alive, so old records can remain after reboot or crash; clear them with <code>forget ID</code> or <code>reap</code>. Stopping signals the process group so active model and command subprocesses stop too, escalating to kill if needed. Detached management works on Linux and macOS, not Windows. The Demiurge from <code>kaos pleroma run</code> and detached Abraxas schedule workers share the registry.</p>
+<p><strong>Checkpoint.</strong> <code>kaos processes run '(? "the long task")'</code> prints a run id; use it with <code>kaos processes log ID 40</code> to read output, then <code>kaos processes stop ID</code> and <code>kaos processes forget ID</code> to clean up. The same record appears in <code>/processes</code> and the visual Processes tab.</p>
+</section>
+
+<section class="chapter" id="configuration" aria-labelledby="configuration-title">
+<h2 id="configuration-title">Configuration and providers</h2>
+<p>Kaos has one persistent non-secret config file and a separate private credential store. The config is created on first run at <code>$XDG_CONFIG_HOME/kaos/config</code> or <code>~/.config/kaos/config</code> when unset. It is self-documenting; adding settings does not rewrite an existing file. <code>kaos config restore</code> or <strong>Restore defaults</strong> replaces it with current defaults.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · inspect and change settings</span><button type="button" class="copy" data-copy="config-cli">Copy</button></figcaption>
+  <pre><code id="config-cli">kaos config path
+kaos config list
+kaos config get KAOS_MODEL
+kaos config set KAOS_THINK low
+kaos config restore</code></pre>
+</figure>
+<p>The terminal <code>/config</code> opens the file in the editor (<code>:w</code> saves, <code>:q</code> returns); <code>/config restore</code> resets non-secret defaults. The visual Settings tab shows every key with type, default, behavior, example and path, plus search, per-field Reset and Save; theme changes apply immediately. Settings are grouped into appearance, providers, context and memory, agent behavior, web search, conclave, voice, runtime and diagnostics. <code>theme</code> and <code>vim_mode</code> are lowercase editor preferences in the file; uppercase keys are exported as environment variables to children.</p>
+<h3>Precedence and storage</h3>
+<p>For uppercase settings, the effective order is: an explicit environment variable present at startup, the matching value in <code>kaos/config</code>, then the documented default. For one <code>kaos rebis run</code>, the full order, highest first, is command-line flags, the program's <code>config.rebis</code>, the process environment, <code>settings.env</code> beside the program, <code>kaos/config</code>, and the default.</p>
+<p><code>settings.env</code> contains <code>KEY = value</code> lines and supplies variables only, yielding to anything already in the environment; use it for defaults a person may override by exporting. <code>config.rebis</code> sets run options as well as variables and wins over the environment and global config; use it for how a program must run. It is not executed, but it is trusted like a script because <code>(allow-tools)</code> grants tools to runs beneath that directory.</p>
+<h3>Credentials and secrets</h3>
+<p>Provider credentials are never written to <code>kaos/config</code>. Use <strong>Settings → API keys</strong> in the visual app, <code>kaos auth</code>, or <code>/auth</code> in the terminal. Keys are stored separately in <code>$XDG_CONFIG_HOME/kaos/credentials</code> (or <code>~/.config/kaos/credentials</code>) with owner-only permissions on Unix. Saved keys mask in forms, clear after saving and apply to new requests immediately. <code>kaos auth forget PROVIDER</code> or <code>/auth forget PROVIDER</code> clears a stored key. Shell exports work too and are not copied into the config.</p>
+<table>
+<thead><tr><th>Credential variable</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>OPENROUTER_API_KEY</code></td><td>OpenRouter models, including models from many vendors.</td></tr>
+<tr><td><code>OPENAI_API_KEY</code></td><td>OpenAI or OpenAI-compatible provider.</td></tr>
+<tr><td><code>ANTHROPIC_API_KEY</code></td><td>Anthropic API models.</td></tr>
+<tr><td><code>SERPER_API_KEY</code>, <code>TAVILY_API_KEY</code></td><td>Web search providers.</td></tr>
+</tbody>
+</table>
+<p>Store keys with <code>kaos auth openrouter KEY</code>, <code>kaos auth openai KEY</code> or <code>kaos auth anthropic KEY</code>. With no arguments, <code>kaos auth</code> prints which providers are set, unset or exported from the environment. The retired plan-login names <code>claude</code>, <code>claude-cli</code>, <code>cli</code>, <code>codex</code> and <code>codex-cli</code> print where an API key belongs instead. Do not put keys, bot tokens or private session data into the ordinary config, shared reports or public issues.</p>
+<h3>Providers and model selectors</h3>
+<p><code>KAOS_MODEL</code> defaults to <code>sim</code>, the offline simulator that decides from local rules. It accepts the same forms as <code>/model</code>:</p>
+<table>
+<thead><tr><th>Selector</th><th>Provider</th></tr></thead>
+<tbody>
+<tr><td><code>sim</code></td><td>Offline simulation; no model or key.</td></tr>
+<tr><td><code>ollama:model</code></td><td>Local Ollama server. <code>OLLAMA_HOST</code> defaults to <code>http://127.0.0.1:11434</code>.</td></tr>
+<tr><td><code>openai:model</code></td><td>OpenAI or an OpenAI-compatible host. <code>OPENAI_BASE_URL</code> defaults to <code>https://api.openai.com</code>.</td></tr>
+<tr><td><code>anthropic:model</code>, <code>claude:sonnet</code>, <code>claude:opus</code>, <code>claude:haiku</code>, <code>claude:fable</code></td><td>Anthropic API models.</td></tr>
+<tr><td><code>openrouter:vendor/model</code></td><td>OpenRouter. <code>OPENROUTER_BASE_URL</code> defaults to <code>https://openrouter.ai/api</code>.</td></tr>
+<tr><td><code>chaos:expert</code>, <code>chaos:fast</code>, <code>chaos:cheap</code></td><td>Named model roles bound by <code>KAOS_CHAOS_EXPERT</code>, <code>KAOS_CHAOS_FAST</code> and <code>KAOS_CHAOS_CHEAP</code>. Unbound roles resolve to <code>KAOS_MODEL</code>.</td></tr>
+</tbody>
+</table>
+<p>Bind interactively with <code>/model</code> or <code>/model PROVIDER[:MODEL]</code>; <code>/models</code> lists the live catalogue and binding syntax, and <code>/models openrouter</code> refreshes the OpenRouter list. The visual dropdown filters and includes installed Ollama names; <strong>refresh Ollama</strong> or <code>/models</code> updates after pulling a model. Custom provider/model values can be typed. <code>KAOS_THINK</code> and <code>KAOS_AGENT_THINK</code> select reasoning levels <code>off</code>, <code>on</code>, <code>low</code>, <code>medium</code>, <code>high</code> or <code>max</code>; <code>on</code> uses the model default, and lower levels leave more room for the answer because reasoning and reply share one token budget. <code>/think</code> persists the setting; terminal and visual run controls accept per-run overrides.</p>
+<h3>Ollama</h3>
+<p>Install Ollama, start the server and pull at least one model, then choose it as <code>ollama:model</code>. Kaos lists local names by running <code>ollama ls</code> against <code>OLLAMA_HOST</code>. Useful local settings:</p>
+<table>
+<thead><tr><th>Key</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>OLLAMA_HOST</code></td><td><code>http://127.0.0.1:11434</code></td><td>Server address; bare <code>host:port</code> also works.</td></tr>
+<tr><td><code>KAOS_NUM_CTX</code></td><td>fitted per prompt</td><td>Pin Ollama's context window. Empty fits to the prompt, reserving 8192 tokens for the reply and up to 65536; setting it pins a window the hardware can hold.</td></tr>
+<tr><td><code>KAOS_NUM_PREDICT</code></td><td>empty (no cap)</td><td>Optional generation cap to stop a looping model; normally leave empty so generation is bounded by the window, not an arbitrary cap.</td></tr>
+<tr><td><code>KAOS_OLLAMA_KEEP_ALIVE</code></td><td>empty (Ollama default)</td><td>How long to keep a model loaded, such as <code>30m</code> or <code>-1</code>. Keeping it loaded preserves prefix reuse across tool-loop steps.</td></tr>
+<tr><td><code>KAOS_SEQUENTIAL</code></td><td><code>0</code></td><td>Serialize calls to each Ollama server across all Kaos processes, for a single local inference server. Hosted providers are never queued.</td></tr>
+<tr><td><code>KAOS_REBIS_MAX_CONCURRENCY</code></td><td><code>4</code></td><td>Set to <code>1</code> to serialize parallel Rebis branches on one server.</td></tr>
+</tbody>
+</table>
+<p><code>KAOS_SEQUENTIAL</code> is also a live visual switch: the Multiverse has a global <em>one model call at a time</em> check and per-multiverse checks, with global on winning and local applying only when global is off. Waiting in line does not count against a call's timeout.</p>
+<h3>Notable settings</h3>
+<table>
+<thead><tr><th>Group</th><th>Keys and defaults</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Stance</td><td><code>KAOS_CHAOS=true</code>, <code>KAOS_CHAOS_DEPTH=escalate</code>, <code>KAOS_CHAOS_ATTEMPTS=2</code>, <code>KAOS_AUTO=false</code>, <code>KAOS_AUTO_ATTEMPTS=6</code></td><td>Compose Rebis programs and run chaos depth; depth choices include <code>escalate</code> (one attempt, triage, panel only on doubt), <code>panel</code>, <code>full</code>, <code>adaptive</code> and <code>generative</code>. Full auto grants authority and heals from checkpoints.</td></tr>
+<tr><td>Models and limits</td><td><code>KAOS_MODEL=sim</code>, <code>KAOS_THINK=off</code>, <code>KAOS_TIMEOUT_S=120</code>, <code>KAOS_CHAT_TIMEOUT_S=600</code>, <code>KAOS_MAX_RETRIES=4</code>, <code>KAOS_MAX_TOKENS=32768</code></td><td>Global model binding, reasoning, one-shot and tool-turn timeouts, Fibonacci retry cap, hosted generation cap.</td></tr>
+<tr><td>Agent context</td><td><code>KAOS_AGENT_CONTEXT_BYTES</code> (fitted, at most 65536), <code>KAOS_CHAT_WINDOW_BYTES=16384</code>, <code>KAOS_CHAT_ANCHOR_BYTES=32768</code>, <code>KAOS_AGENT_TURN_TOKENS=1000000</code> allowance, <code>KAOS_AGENT_TURN_BUDGET_S</code> derived</td><td>Working and conversation windows, cache-capable anchor, billed token guard and time stop. <code>KAOS_MAX_STEPS</code> grows in Fibonacci rungs; <code>KAOS_MAX_AGENT_STEPS</code> is an optional hard cap.</td></tr>
+<tr><td>Tools</td><td><code>KAOS_ALLOW_TOOLS=0</code>, <code>KAOS_AUTHORITY</code>, <code>KAOS_ALLOW_SUDO=0</code>, <code>KAOS_FULL_MACHINE_ACCESS=0</code>, <code>KAOS_PROTECT</code>, <code>KAOS_BASH_TIMEOUT_S=600</code>, <code>KAOS_GATE_TIMEOUT_S=300</code></td><td>File and command authority, elevation, path limit and mutation guard, per-command and gate timeouts.</td></tr>
+<tr><td>Search</td><td><code>KAOS_SEARCH_RESULTS=8</code>, <code>KAOS_SEARCH_SNIPPETS=true</code>, <code>KAOS_SEARCH_SNIPPET_CHARS=200</code></td><td>Shape of search results and snippets given to agents.</td></tr>
+<tr><td>Web and browser</td><td><code>KAOS_BROWSER_VISIBLE=false</code>, <code>KAOS_BROWSER_BINARY</code></td><td>Visible or headless rendering; a pre-provisioned automation browser binary.</td></tr>
+<tr><td>Processes</td><td><code>KAOS_PROCESSES_DIR=~/.kaos/processes</code></td><td>Detached run registry and logs.</td></tr>
+<tr><td>Rebis runtime</td><td><code>KAOS_REBIS_MAX_EXPANSIONS=256</code>, <code>KAOS_REBIS_MAX_MODULES=64</code>, <code>KAOS_REBIS_MAX_CALLS=1024</code>, <code>KAOS_REBIS_MAX_CONCURRENCY=4</code>, <code>KAOS_REBIS_TIMEOUT_S=600</code>, <code>KAOS_REBIS_MAX_RECOVERIES=12</code></td><td>Structural, module, model-call, parallel and recovery bounds, plus worktree and shared-parallel switches.</td></tr>
+<tr><td>Multiverse</td><td><code>KAOS_HOST_MAX_TURNS=12</code>, <code>KAOS_HOST_WEDGE_S=600</code>, <code>KAOS_HOST_SLOW_TURN_S=120</code>, <code>KAOS_GENESIS_THINK_EVERY_S=3600</code>, <code>KAOS_EVOLVE_EVERY_S=21600</code>, <code>KAOS_THEURGY_MODEL</code></td><td>Dispatch concurrency, self-heal, slow-turn rollover, thinking genesis and program-evolution intervals. Ceiling ladder: <code>KAOS_HOST_CEILING_WATCHER_S=300</code>, <code>KAOS_HOST_CEILING_ROUTINE_S=600</code>, <code>KAOS_HOST_CEILING_REVIEW_S=1800</code>, <code>KAOS_HOST_CEILING_BUILD_S=2700</code>.</td></tr>
+<tr><td>Voice</td><td><code>KAOS_MIC_ALLOWED</code>, <code>KAOS_WAKE=0</code>, <code>KAOS_STT_MODEL=auto</code>, <code>KAOS_TTS_MODEL=free</code>, <code>KAOS_VOICE_MUTE=0</code></td><td>Microphone permission, wake phrase, transcription model (<code>free</code>, <code>openrouter:</code>, <code>openai:</code>, <code>auto</code>) and spoken answers (<code>free</code> espeak-ng, OpenAI TTS, or <code>off</code>). Mute stops listening.</td></tr>
+<tr><td>Progress and visual</td><td><code>KAOS_PROGRESS_EVERY_S=25</code>, <code>KAOS_PRETTY=1</code>, <code>KAOS_VISUAL_MEMORY=auto</code>, <code>KAOS_VISUAL_MEMORY_BYTES=8192</code>, <code>KAOS_DEBUG=0</code></td><td>Progress message interval, pretty chat pages, reusable visual observations, diagnostics.</td></tr>
+</tbody>
+</table>
+<p>This is a working summary rather than every key. <code>kaos config list</code>, the Settings tab and the repository's <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/CONFIGURATION.md">configuration reference</a> list the complete set, including launch roots, concurrency, diagnostics, frontend overrides and private child-run transport. Environment-only values include <code>KAOS_STREAM</code> (set <code>0</code> to read hosted replies whole), <code>KAOS_STREAM_IDLE_S</code> (180), <code>KAOS_STARTUP_TRACE</code>, <code>KAOS_SESSION_DIR</code>, <code>KAOS_HISTORY_DIR</code>, <code>KAOS_DOMINION</code>, <code>KAOS_HOME</code>, <code>KAOS_APP_WINDOW</code>, <code>KAOS_DIAGNOSTICS_DIR</code>, <code>KAOS_PROGRAM_CONFIG</code>, <code>KAOS_RUN_GRAPH</code>, <code>KAOS_VISUAL_BACKEND</code> (<code>auto</code>, <code>x11</code>, <code>wayland</code>), <code>KAOS_TELEGRAM_API_URL</code> and <code>KAOS_MEMORY_FIRST</code>. Private child-run transport variables are set by Kaos for its own processes and should not be copied into the persistent config.</p>
+<h3>Failures and retries</h3>
+<p>Transient provider failures retry with Fibonacci backoff up to <code>KAOS_MAX_RETRIES</code> (default 4); per-attempt timeouts grow 1x, 2x, 3x, 5x then hold. Invalid requests, refusals, authentication failures and cancellation are not retried. HTTP 401, 402 and 403 are parked at once as "needs you"; a 402 naming an affordable ceiling retries once at that ceiling. Hosted streaming separates slow from dead: a healthy reply may use its full budget while data arrives, while silence for <code>KAOS_STREAM_IDLE_S</code> fails the attempt. Only OpenRouter and OpenAI-compatible hosts stream; <code>KAOS_STREAM=0</code> restores whole replies.</p>
+<p><strong>Checkpoint.</strong> <code>kaos config path</code> prints the config file, <code>kaos auth</code> shows provider status without revealing keys, and <code>kaos config get KAOS_MODEL</code> prints the bound model.</p>
+</section>
+
+<section class="chapter" id="memory" aria-labelledby="memory-title">
+<h2 id="memory-title">Memory and evidence</h2>
+<p>Kaos keeps conversation history, kept notes, evidence handles and workspace observations separate. Saved conversations live under <code>~/.kaos/sessions</code>; <code>KAOS_SESSION_DIR</code> redirects that store and <code>KAOS_HISTORY_DIR</code> redirects visual chat input history. <code>kaos sessions list</code>, <code>show [N|ID]</code> and <code>delete N|ID</code> manage saved conversations; <code>/sessions</code> does the same in the terminal.</p>
+<h3>The memory index (memdex)</h3>
+<p>Every chat, Abraxas turn and God agent sees a compact index of earlier turns and chronicle facts. Each line has a stable content-addressed key such as <code>m:3f9a1c2b</code>, a turn number, an absolute date and a short excerpt; repeated text becomes one entry with a <code>×n</code> count. The model calls <code>recall</code> with a key, turn number, words or <code>span:0-63</code> to expand a range; explicit ranges have priority in the retrieval budget. A key resolves in the conversation's store, any store the host named, then every store the process has opened. God agents receive the universe store path through <code>KAOS_MEMDEX_STORES</code>.</p>
+<p>For long conversations, once 64 messages fall outside the recent window, Kaos groups them into a local tree with up to eight children per node and preserves original message numbers. The tree is computed without model calls and uses selective excerpts, so check the source message before relying on a decision. The complete archive remains searchable. A store's files are plain append-only <code>blob</code> and <code>table</code>, locked on append and written so an entry never points past the blob; keys are hashes, not secrets, and grant nothing beyond <code>recall</code>.</p>
+<h3>Memory first</h3>
+<p>Before <code>bash</code> or <code>read_file</code>, the runtime seals the action. A command is sealed only when provably read-only: an allowlisted command such as <code>cat</code>, <code>grep</code>, <code>rg</code>, <code>sed -n</code>, <code>find</code> without <code>-exec</code>/<code>-delete</code>, <code>ls</code>, <code>wc</code>, read-only <code>git</code> subcommands or <code>--help</code>, joined by pipes, <code>&amp;&amp;</code>, <code>||</code> or <code>;</code>, optionally after <code>cd DIR &amp;&amp;</code> or inside <code>bash -lc</code>. Redirects other than <code>/dev/null</code>, substitutions, variables, subshells, background jobs and environment prefixes are not sealed.</p>
+<p>The seal hashes size and nanosecond mtime of readable paths, named files, recursive trees up to 40,000 entries (skipping <code>.git</code>, <code>target</code> and <code>node_modules</code>), program binaries and <code>.git</code> state. If an identical action ran under the same seal in any turn, chat, Abraxas run or agent in the same directory, output is served from memory as <code>(from memory m:...)</code> without running. Otherwise it runs and is remembered on completion (exit 0 or 1) if within 64 KiB. A command ending in <code># fresh</code> always runs and refreshes memory. <code>KAOS_MEMORY_FIRST=0</code> disables the gate.</p>
+<p>Observations live at <code>&lt;sessions&gt;/memdex/observations/&lt;root-hash&gt;/</code>. They are a filesystem cache, not a record; a store past 128 MiB starts over. Source cursors read only appended bytes, and index lines are append-only with absolute dates so provider prompt caches stay useful. Deleting a conversation or forgetting chronicle memory deletes its store, so forgotten material cannot remain one key away. The chronicle is indexed from the digest window and as new facts arrive, not retroactively.</p>
+<h3>Flashes, structural context and visual memory</h3>
+<p>Inside Rebis, <code>? topic</code> answers from the run record without a model call; <code>?~</code> returns compatible archive excerpts; <code>?&lt; selector &gt;</code> performs structural selection over entries with lexical matching, Fibonacci subtree capacities and operations such as <code>(origin output)</code>, <code>(origin chat-user)</code>, <code>(children)</code>, <code>(parent)</code>, <code>(span min max)</code> and <code>(charge min max)</code>. Matching is local and grants no extra authority over archived text. Empty selections are valid; exhausted traversal budgets are diagnostics. <code>KAOS_REBIS_MAX_CONTEXT_VISITS</code> bounds work per outer selection or numeric context observation.</p>
+<p>Visual attachments can be reused through visual memory. With <code>KAOS_VISUAL_MEMORY=auto</code>, original images are retained and sent as pixels on first encounter; on reuse, one bounded vision or OCR observation creates an ASCII dictionary for later prompts, with originals restored on internal recall. <code>KAOS_VISUAL_MEMORY_BYTES</code> bounds the dictionary size and <code>KAOS_VISUAL_MEMORY_DIR</code> holds private local originals and observations. Set <code>off</code> or <code>original</code> to send attachments directly every time. Clearing the directory removes visual memory.</p>
+<h3>Universe memory</h3>
+<p>Each universe has a chronicle and gnosis. <code>kaos pleroma remember SUBJECT VERB OBJECT TEXT</code> writes one fact, <code>kaos pleroma recall QUERY</code> searches memory and <code>kaos pleroma gnosis</code> shows the folded picture. Authority is explicit: a God can read its universe memory, and adding to it is a rite or control request, not an ordinary side effect of answering. <code>kaos pleroma forget --force</code> erases an universe's memory, and forgetting a conversation deletes its store. The configuration reference documents the full memory settings, including archive paths and context budgets.</p>
+<p><strong>Checkpoint.</strong> <code>kaos sessions list</code> lists saved conversations; <code>kaos pleroma remember</code> then <code>kaos pleroma recall</code> returns a fact you stored. A repeated read-only command in an unchanged directory may show <code>(from memory m:...)</code>; append <code># fresh</code> to rerun it.</p>
+</section>
+
+<section class="chapter" id="plugins" aria-labelledby="plugins-title">
+<h2 id="plugins-title">Plugins</h2>
+<p>A plugin is a small program added to Kaos. You give it inputs, it runs a hook, and you get a result. The same hook can power a form, a terminal command and an Abraxas tool. Local checks need no model or account.</p>
+<p><a href="#plugin-first">Build your first plugin</a> · <a href="#plugin-dev">Programming tools</a> · <a href="#plugin-api">Scheme reference</a> · <a href="https://github.com/fmzbl-studio/kaos-plugins">Plugin catalog</a> · <a href="https://github.com/fmzbl-studio/kaos-plugins/blob/main/PLUGIN_WORKSHOP.md">Full workshop</a></p>
+<p>Open Activity → Plugins or search for Plugins in the command palette. Select number-lines, enable the per-line option and paste two lines. Run the hook to see them numbered. The path below the Plugins heading tells you which installation you are editing.</p>
+<p>Explore examples lets you inspect optional plugins offline. Choosing one opens its source and permissions for review. Install adds it to the current project. If you plan to follow the tutorial, leave Commit Check uninstalled for now.</p>
+<h3>Where the plugins live</h3>
+<table>
+<thead><tr><th>Source</th><th>Plugins</th><th>How to get them</th></tr></thead>
+<tbody>
+<tr><td>Bundled</td><td><code>log-alerts</code>, <code>task-list</code>, <code>number-lines</code></td><td>Embedded in Kaos and enabled in a fresh universe. <code>kaos plugin restore-defaults</code> restores removed or disabled bundled plugins.</td></tr>
+<tr><td>Catalog, opt-in</td><td><code>commit-check</code>, <code>change-impact</code>, <code>test-shards</code>, <code>case-reducer</code>, <code>credit-budget</code>, <code>route-lab</code>, <code>cell-studio</code>, <code>incident-desk</code>, <code>invoice-review</code>, <code>work-requests</code>, <code>shift-report</code></td><td>Preview offline under <strong>Plugins → Explore examples</strong> in the visual app, or clone the catalog and install a <code>manifest.scm</code>.</td></tr>
+</tbody>
+</table>
+<p>The catalog has one folder per plugin. Edit the .scm source and keep it in version control. Install copies it into the current registry as manifest.rebis (still Scheme); update publishes later edits. Saved settings and actions live in state.json.</p>
+<p>The CLI uses KAOS_PLEROMA when set, otherwise it looks up the directory tree for .pleroma/manifest.rebis and falls back to the home registry. These are the usual project and home paths. A custom session directory changes the second one.</p>
+<pre><code>&lt;project&gt;/.pleroma/state/god/.universe/plugins/
+~/.kaos/sessions/god/.universe/plugins/</code></pre>
+<h3>Try the bundled plugins</h3>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · bundled plugins, offline</span><button type="button" class="copy" data-copy="plugins-demo">Copy</button></figcaption>
+  <pre><code id="plugins-demo">kaos plugin list
+printf 'ready\nERROR disk full\n' | kaos plugin pipe log-alerts run
+printf '%s\n' '- [ ] Review logs' '- [x] Done' | kaos plugin pipe task-list run
+printf 'alpha\nbeta\n' | kaos plugin pipe number-lines run
+kaos plugin emit on-build kaos passed</code></pre>
+</figure>
+<p>Observed offline: <code>list</code> shows <code>log-alerts</code>, <code>number-lines</code> and <code>task-list</code> enabled with their hooks; the log filter prints <code>Investigate: disk full</code>; the task list prints <code>Review logs</code>; the line filter prints <code>1 alpha</code> and <code>2 beta</code>; <code>emit</code> sends the event to every enabled subscriber and the log plugin prints <code>kaos build passed</code>. <code>run NAME HOOK [ARG ...]</code> calls one installed hook directly, while <code>pipe NAME HOOK</code> feeds each standard-input line to a one-argument hook, skips <code>#f</code> results, reuses one instance until EOF and stops on the first error with its input line number.</p>
+<h3 id="plugin-first">Build a Git title checker</h3>
+<p>Your team needs a ticket prefix on commits; personal projects only need a length limit. Build one checker that each project configures. Try a different prefix or limit below.</p>
+<div class="exhibit title-lab" id="title-lab" hidden>
+  <label>Required prefix<input id="title-prefix" value="APP-" maxlength="64"></label>
+  <label>Character limit<input id="title-limit" value="20" inputmode="numeric" maxlength="6"></label>
+  <label class="wide">Commit title<input id="title-input" value="APP-42 Fix login" maxlength="500"></label>
+  <div class="wide"><output for="title-prefix title-limit title-input" aria-live="polite"></output><span id="title-count"></span></div>
+  <p class="wide">Local browser preview. The result uses the same English messages as the plugin. No Git files are touched.</p>
+</div>
+<p>1. Create the file in a working directory. For a private trial, open a new shell and set KAOS_PLEROMA to a temporary directory first. The scaffold command refuses to overwrite an existing file.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · create the file</span><button type="button" class="copy" data-copy="plugins-new">Copy</button></figcaption>
+  <pre><code id="plugins-new">kaos plugin new commit-check</code></pre>
+</figure>
+<p>2. Replace the entire contents of commit-check.scm with this code and save it. The settings provide defaults. The page gives you a form. The tool declaration lets Abraxas discover the same check.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">commit-check.scm</span><button type="button" class="copy" data-copy="plugin-commit">Copy</button></figcaption>
+  <pre><code id="plugin-commit">(plugin "commit-check"
+  (setting prefix "")
+  (setting limit "72")
+  (page "Check a commit title" check)
+  (tool check "Check one Git title against the project rules. Returns OK or a reason.")
+  (hook check (title)
+    (define (contains? ch i)
+      (and (&lt; i (string-length title))
+           (or (string=? (substring title i (+ i 1)) ch)
+               (contains? ch (+ i 1)))))
+    (let ((prefix (kaos/setting "prefix"))
+          (limit (string-&gt;number (kaos/setting "limit")))
+          (size (string-length title)))
+      (cond
+        ((not (and (integer? limit) (&gt; limit 0))) "Set a positive integer limit")
+        ((&gt;= (string-length prefix) limit) "Shorten the prefix or raise the limit")
+        ((= size 0) "Write a title")
+        ((or (contains? "\n" 0) (contains? "\r" 0) (contains? "\t" 0))
+         "Use one line without tabs")
+        ((or (string=? (substring title 0 1) " ")
+             (string=? (substring title (- size 1) size) " "))
+         "Remove spaces at the edges")
+        ((&gt; size limit)
+         (string-append "Over limit by " (number-&gt;string (- size limit))))
+        ((or (&lt; size (string-length prefix))
+             (not (string=? (substring title 0 (string-length prefix)) prefix)))
+         (string-append "Start with " prefix))
+        ((string=? title prefix) "Add a summary after the prefix")
+        (else "OK")))))</code></pre>
+</figure>
+<p>The local function scans for line breaks and tabs. The let reads both settings and counts characters. The cond returns the first failed rule, or OK. The prefix is literal and case-sensitive; it does not validate a ticket number.</p>
+<p>3. Validate and try two inputs before installing. The empty title returns Write a title. Fix login returns OK because the default prefix is empty.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · test the file</span><button type="button" class="copy" data-copy="plugin-validate">Copy</button></figcaption>
+  <pre><code id="plugin-validate">kaos plugin check commit-check.scm
+kaos plugin try commit-check.scm check ''
+kaos plugin try commit-check.scm check 'Fix login'</code></pre>
+</figure>
+<p>4. Install once, then set prefix and limit. In Plugins, open Commit Check, edit Configuration and save; or use the commands below.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · install once</span><button type="button" class="copy" data-copy="plugin-install-check">Copy</button></figcaption>
+  <pre><code id="plugin-install-check">kaos plugin install commit-check.scm</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · use your settings</span><button type="button" class="copy" data-copy="plugin-personal">Copy</button></figcaption>
+  <pre><code id="plugin-personal">kaos plugin set commit-check prefix 'APP-'
+kaos plugin set commit-check limit '20'
+kaos plugin run commit-check check 'APP-42 Fix login'</code></pre>
+</figure>
+<p>5. Check a real commit history. From a Git repository using the same registry, run the pipeline below. Each line of output matches one commit in order. A correction is a normal result, so a Git hook must check for OK explicitly.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · read the last ten titles</span><button type="button" class="copy" data-copy="plugin-history">Copy</button></figcaption>
+  <pre><code id="plugin-history">git log -10 --format=%s | kaos plugin pipe commit-check check</code></pre>
+</figure>
+<p>Change settings at any time; Reset restores defaults. After editing the Scheme source, check it again and use update to keep saved settings. To enforce the rule during a commit, review the optional adapter first.</p>
+<p><a href="https://github.com/fmzbl-studio/kaos-plugins/blob/main/PLUGIN_WORKSHOP.md#connect-git">Connect the checker to Git ↗</a></p>
+<h3 id="plugin-dev">Three tools for a development team</h3>
+<p>Install from Explore examples or clone the catalog and run the trials below from its root. A trial uses the file directly; the reducer needs an installation to keep progress.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · get the catalog</span><button type="button" class="copy" data-copy="plugin-clone">Copy</button></figcaption>
+  <pre><code id="plugin-clone">git clone https://github.com/fmzbl-studio/kaos-plugins.git
+cd kaos-plugins</code></pre>
+</figure>
+<dl class="facts">
+<dt><a href="https://github.com/fmzbl-studio/kaos-plugins/tree/main/change-impact">Change Impact</a></dt><dd>Which packages need retesting? Supply consumer and dependency pairs. The result shows a shortest path from the changed package to each dependent. The Cargo helper reads a real Rust workspace.</dd>
+<dt><a href="https://github.com/fmzbl-studio/kaos-plugins/tree/main/test-shards">Test Shards</a></dt><dd>Give it test durations in milliseconds and a worker count. The example distributes four tests across two workers with estimated totals of 600 and 500 ms.</dd>
+<dt><a href="https://github.com/fmzbl-studio/kaos-plugins/tree/main/case-reducer">Case Reducer</a></dt><dd>Start with a failing fixture. Test each smaller candidate and report whether the same failure remains. An optional driver can repeat a trusted command for you.</dd>
+</dl>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · trace dependencies and balance tests</span><button type="button" class="copy" data-copy="plugin-dev-trials">Copy</button></figcaption>
+  <pre><code id="plugin-dev-trials">kaos plugin try change-impact/manifest.scm trace core "$(cat change-impact/input.txt)"
+kaos plugin try test-shards/manifest.scm plan 2 "$(cat test-shards/input.txt)"</code></pre>
+</figure>
+<h3>Try a catalog example end to end</h3>
+<p>From a plugin catalog checkout, check, try, install and run Route Lab. A dispatcher enters three stops on a grid; in listed order the round trip takes 52 blocks, and Route Lab searches alternatives for a 34-block trip. The same hook powers a Plugins form and an Abraxas tool.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · from the plugin catalog checkout</span><button type="button" class="copy" data-copy="plugin-route">Copy</button></figcaption>
+  <pre><code id="plugin-route">kaos plugin try route-lab/manifest.scm solve A1 J1A9J9
+kaos plugin install route-lab/manifest.scm
+kaos plugin run route-lab solve A1 J1A9J9</code></pre>
+  <pre><code>34 blocks | A1 &gt; J1 &gt; J9 &gt; A9 &gt; A1</code></pre>
+</figure>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · settings, defaults and removal</span><button type="button" class="copy" data-copy="plugin-cell">Copy</button></figcaption>
+  <pre><code id="plugin-cell">kaos plugin install cell-studio/manifest.scm
+kaos plugin run cell-studio grow 90 8
+kaos plugin set cell-studio live '█'
+kaos plugin set cell-studio empty ' '
+kaos plugin run cell-studio grow 30 24
+kaos plugin settings cell-studio
+kaos plugin reset cell-studio
+kaos plugin disable route-lab
+kaos plugin enable route-lab
+kaos plugin remove route-lab</code></pre>
+</figure>
+<p>Cell Studio grows a first-generation dot into an image. Rule <code>90</code> with <code>8</code> generations starts with rows like <code>.......#.......</code> and <code>......#.#......</code>; the settings switch the cell glyphs, and <code>reset</code> returns them to <code>#</code> and <code>.</code>. Bundled plugins work from a fresh archive; in the visual app, <strong>Explore examples</strong> shows any opt-in plugin's source and capabilities before installing.</p>
+<p>You can also run the catalog's own fixtures: <code>KAOS=/path/to/kaos ./test.sh</code> creates a disposable Pleroma, checks all manifests and compares outputs with each <code>expected.txt</code>. The <a href="https://github.com/fmzbl-studio/kaos-plugins/blob/main/PLUGINS.md">catalog author guide</a> and <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/PLUGINS.md">Kaos plugin reference</a> document the full API.</p>
+<h3>Inspect and manage installations</h3>
+<table>
+<thead><tr><th>Task</th><th>Shell</th><th>Visual app or app API</th></tr></thead>
+<tbody>
+<tr><td>List status and hooks</td><td><code>kaos plugin list</code> prints <code>name</code>, <code>enabled</code>/<code>disabled</code> and hooks; a broken manifest shows its error.</td><td><strong>Activity → Plugins</strong> lists installed plugins with Bundled, Enabled/Disabled, Broken and pending-action badges.</td></tr>
+<tr><td>Inspect source and capabilities</td><td>Read <code>manifest.rebis</code> under the installation directory.</td><td><strong>View source</strong> and the capability/declaration summary on the plugin page; app <code>plugin.source</code>.</td></tr>
+<tr><td>Settings</td><td><code>kaos plugin settings NAME</code>, <code>set NAME KEY VALUE</code>, <code>reset NAME</code>.</td><td><strong>Configuration</strong> edits declared settings; <strong>Save settings</strong>, <strong>Discard edits</strong>, <strong>Use defaults</strong>; app <code>plugin.settings</code> and <code>plugin.configure</code>.</td></tr>
+<tr><td>Enable or disable</td><td><code>kaos plugin disable NAME</code> / <code>enable NAME</code>.</td><td>Disable/Enable button; app <code>plugin.disable</code>/<code>plugin.enable</code>.</td></tr>
+<tr><td>Update local source</td><td><code>kaos plugin update FILE</code> replaces the same name and retains state, pending actions and enablement.</td><td><strong>Update from file…</strong> for local plugins; app <code>plugin.update</code>.</td></tr>
+<tr><td>Remove</td><td><code>kaos plugin remove NAME</code>; removal archives local state under a hidden timestamped JSON filename in the plugins directory. Bundled removal hides the embedded copy.</td><td><strong>Remove</strong> then <strong>Confirm removal</strong>. The app management API deliberately omits removal.</td></tr>
+<tr><td>Restore bundled plugins</td><td><code>kaos plugin restore-defaults</code> restores removed bundled plugins and re-enables disabled ones.</td><td><strong>Restore defaults</strong>.</td></tr>
+<tr><td>Run due schedules</td><td><code>kaos plugin tick</code>.</td><td><strong>Run due schedules</strong>.</td></tr>
+</tbody>
+</table>
+<p>Disabling a plugin skips it before its manifest is parsed, isolating a broken manifest or dispatch policy; its hooks refuse to run while disabled. Install refuses to overwrite an existing name; update keeps data. Bundled plugins are embedded and cannot be replaced in place: copy the manifest, change its declared name, run <code>kaos plugin check</code> and install the new name. Settings, state and action history live per installation in plaintext <code>state.json</code>; keep secrets out of settings and payloads.</p>
+<p>In the visual app, open <strong>Activity → Plugins</strong> or search for Plugins in the command palette. Choose a file with <strong>Choose file…</strong> or enter a path and press <strong>Check</strong> to review source, capabilities, defaults, forms, tools and schedules, then <strong>Install</strong> (or <strong>Update installed plugin</strong> for an existing local name). Select an installed plugin, choose a page form or hook, enter one text value per parameter and run it; a one-argument hook also offers <strong>Run once per line and skip #f results</strong>. The Result box can be copied; requested actions appear below for review.</p>
+<h3 id="plugin-api">Manifest, hooks and declarations</h3>
+<p>A manifest is one <code>(plugin "name" ...)</code> form of at most 256 KiB. Names use ASCII letters, digits, underscores and hyphens, starting with a letter or digit. Clauses may appear in any order, but duplicate declarations fail validation and hook references in <code>page</code>, <code>tool</code> and <code>every</code> must resolve inside the same form. Each manifest declares at least one unique hook with distinct parameter names and one or more body expressions; the last is in tail position and is the hook's return value. Integer, string, boolean, symbol, list and immutable vector values cross the boundary; strings print literally, other values as Scheme data. Host input is always data, even when it resembles Scheme source.</p>
+<table>
+<thead><tr><th>Declaration</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>(api 1)</code></td><td>Declares plugin API version 1; version 1 is the default when omitted.</td></tr>
+<tr><td><code>(hook name (arg ...) expr ...)</code></td><td>A fixed-arity entry point. Normal arguments arrive as strings. <code>gate-dispatch</code> takes <code>(charge)</code> and <code>gate-charge</code> takes <code>(charge remaining)</code>.</td></tr>
+<tr><td><code>(setting key "default")</code></td><td>Editable text up to 4096 bytes. Use a symbol or string for the key; the key follows plugin-name rules.</td></tr>
+<tr><td><code>(page "Title" hook)</code></td><td>A named form in the Plugins page; parameter names label the fields. A page may reference any hook, including one with arguments.</td></tr>
+<tr><td><code>(tool hook "Description")</code></td><td>Publishes the hook in Abraxas's plugin tool catalog. Describe side effects clearly.</td></tr>
+<tr><td><code>(every seconds hook)</code></td><td>Schedules a zero-argument hook at a positive integer interval in seconds. The host checks schedules during its passes; the first check is due immediately, a successful call stores its timestamp, missed intervals coalesce into one call, and failures remain due. While no host is running, use the Plugins page or <code>kaos plugin tick</code>.</td></tr>
+<tr><td><code>(capability name)</code></td><td>Requests one host capability: <code>record-read</code>, <code>record-write</code>, <code>state</code>, <code>propose</code>, <code>app</code> or <code>rebis</code>. Declare each separately; unknown or duplicate capabilities fail.</td></tr>
+</tbody>
+</table>
+<p>The Scheme language is a portable subset of R7RS-small with recursion, closures, proper tail calls and higher-order functions: integers, strings, booleans, symbols, lists and immutable vectors, plus <code>if</code>, <code>cond</code>, <code>begin</code>, <code>and</code>, <code>or</code>, <code>let</code>, <code>lambda</code>, local definitions and quotation. Unary <code>map</code>, <code>filter</code> and <code>vector-&gt;list</code> are included; the <a href="https://github.com/fmzbl-studio/kaos/blob/main/kaos-scheme/src/base.scm">base library</a> and <a href="https://github.com/fmzbl-studio/kaos/blob/main/kaos-scheme/src/procedures.txt">primitive list</a> are the portability contract. Avoid implementation-specific modules, full R7RS libraries and VM extensions. Only <code>#f</code> is false; use <code>'()</code> for an empty list, <code>'allow</code> for a symbol and <code>"allow"</code> for text. Keep helper definitions local and return representable data rather than a procedure. For a large queue, store a cursor and process a bounded batch per tick.</p>
+<p>The model is Turing-complete with finite resources per invocation. Each hook compiles at check/install time; host values are converted before execution and never become part of the compiled procedure. Each plugin instance has a private in-memory record: <code>(kaos/lines)</code>, <code>(kaos/line id)</code>, <code>(kaos/recall topic limit budget)</code> and <code>(kaos/append text)</code>; CLI invocations start empty, while the Rust host can supply a record and inspect append and denial audit entries.</p>
+<h3>Host procedures, state and limits</h3>
+<table>
+<thead><tr><th>Capability</th><th>Call and result</th></tr></thead>
+<tbody>
+<tr><td>None</td><td><code>(kaos/setting "team")</code> reads the effective declared setting; <code>(kaos/json text)</code> encodes text as a JSON string including quotes; <code>(kaos/say value)</code> returns written Scheme text.</td></tr>
+<tr><td><code>record-read</code></td><td><code>(kaos/lines)</code> returns the number of record lines, <code>(kaos/line id)</code> reads one; <code>(kaos/recall topic limit budget)</code> recalls indexed material.</td></tr>
+<tr><td><code>record-write</code></td><td><code>(kaos/append text)</code> appends and returns the first added zero-based line id.</td></tr>
+<tr><td><code>state</code></td><td><code>(kaos/get key fallback)</code> reads text or returns the fallback; <code>(kaos/put key text)</code> stages a write and returns the text.</td></tr>
+<tr><td><code>rebis</code></td><td><code>(kaos/rebis "(= x (&amp;) |(+ x 2)|)" "40")</code> returns the text <code>42</code>. Each call gets a fresh record and the input through <code>(&amp;)</code>; no models, imports or external resources are available, and source, input and output are each limited to 64 KiB. Keep the source constant when accepting client data.</td></tr>
+<tr><td><code>propose</code></td><td><code>(kaos/propose "reports" text)</code> queues a pending external request for a named connector and returns its id. Payloads are text up to 64 KiB; the connector name follows plugin-name rules and <code>kaos-app</code> is reserved for <code>kaos/app</code>.</td></tr>
+<tr><td><code>app</code></td><td><code>(kaos/app json-text)</code> queues a pending application operation and returns its id. The JSON object must contain <code>op</code> from the app's public catalog; <code>plugin.*</code> operations cannot be delegated to a plugin.</td></tr>
+</tbody>
+</table>
+<p>Settings, key/value data, schedules and proposed actions live together in <code>state.json</code> per installation (settings default from the manifest). Writes are serialized per plugin and committed by atomic rename after a successful hook; a failing hook rolls back staged data, while earlier committed <code>pipe</code> lines remain. Keys are 1–256 bytes, values and action bodies up to 64 KiB, and serialized state must stay under 16 MiB. Use versioned keys when changing formats and back up before migrating. <code>reset</code> restores setting defaults; disabling pauses execution; removal archives state. Treat state, settings and action history as plaintext.</p>
+<p>Kaos requests interruption after two seconds of hook execution. This is cooperative and provides no hard memory or CPU isolation: plugins share the host process, so keep slow work out of dispatch hooks and review code before installing it. Treat plugins as trusted local code, not a sandbox for untrusted client input.</p>
+<h3>Stateful workflow end to end: shift report</h3>
+<p>This catalog example collects completed jobs, stores a count and last job in installation state, and schedules a daily report. Its first schedule check is due immediately. Run from the catalog checkout with a disposable project:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · install, configure, emit, tick and inspect actions</span><button type="button" class="copy" data-copy="plugin-shift">Copy</button></figcaption>
+  <pre><code id="plugin-shift">export KAOS_PLEROMA="$(mktemp -d)"
+kaos plugin check shift-report/manifest.scm
+kaos plugin install shift-report/manifest.scm
+kaos plugin set shift-report team Dispatch
+kaos plugin settings shift-report
+kaos plugin emit on-complete packing
+kaos plugin emit on-complete delivery
+kaos plugin tick
+kaos plugin actions shift-report</code></pre>
+</figure>
+<p>The two <code>emit</code> calls increment the count and print <code>1</code> then <code>2</code>. <code>tick</code> runs the due <code>report</code> hook, prints its action id and queues one pending action for connector <code>reports</code> with payload <code>Dispatch completed 2 jobs. Last job: delivery</code>. Queueing resets the count even if a reviewer rejects it; further ticks before 86400 seconds do not duplicate the report. <code>kaos plugin actions shift-report</code> prints JSON lines with id, connector, payload, status, created, decided and hook fields.</p>
+<p>Review the pending request in Plugins or from the shell. Approval records a decision but sends nothing:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · review, reject or deliver an approved request</span><button type="button" class="copy" data-copy="plugin-review">Copy</button></figcaption>
+  <pre><code id="plugin-review">kaos plugin approve shift-report ID
+export KAOS_CONNECTOR_REPORTS=https://example.invalid/reports
+kaos plugin deliver shift-report ID reports</code></pre>
+</figure>
+<p>To decline a pending request instead, run kaos plugin reject shift-report ID. Each request can be decided only once.</p>
+<p>Replace <code>ID</code> with the action id from <code>tick</code> or <code>actions</code>. Connector names become uppercase with hyphens mapped to underscores after <code>KAOS_CONNECTOR_</code>; set the endpoint in the environment of the app or API-enabled CLI. Delivery refuses a missing or non-HTTPS endpoint, sends one UTF-8 text <code>POST</code> with the action id as <code>Idempotency-Key</code>, times out after 15 seconds and follows no redirects. Status moves from approved to sending to delivered or uncertain; deduplicate ids at the receiver and reconcile uncertain delivery or a crash before manual retry. <strong>Approve</strong> and <strong>Send via HTTPS</strong> are separate controls in Plugins; <code>kaos plugin reject</code> declines a pending request. Unset <code>KAOS_PLEROMA</code> to return to your usual project.</p>
+<h3>Proposed app operations and reviewed runs</h3>
+<p>A plugin with <code>(capability app)</code> queues an application operation with <code>(kaos/app ...)</code>. The reviewed request opens in Plugins as an approved Kaos operation after approval; <strong>Run reviewed operation</strong> dispatches it from the visual app. The work-requests catalog example drafts a run from a request:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · propose and inspect a run request</span><button type="button" class="copy" data-copy="plugin-app">Copy</button></figcaption>
+  <pre><code id="plugin-app">kaos plugin install work-requests/manifest.scm
+kaos plugin run work-requests draft 'Review the delivery plan'
+kaos plugin actions work-requests</code></pre>
+</figure>
+<p>The command returns an action id; <code>actions</code> shows a pending <code>kaos-app</code> payload containing <code>run.start</code> with the prompt quoted as Rebis source. Review the exact request in Plugins, approve it, then choose <strong>Run reviewed operation</strong>; approval alone starts nothing. Normal app confirmations apply, and an operation can start work that uses a model or incurs cost. <code>kaos plugin deliver ... kaos-app</code> is refused because app operations dispatch only from the Plugins page. Operations must appear in the app's public catalog: plugin management cannot be proposed recursively, and new native widgets, internal events or operations outside the catalog require a host change. The expression inside a plugin is:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Scheme · queue a reviewed app operation</span><button type="button" class="copy" data-copy="plugin-app-expr">Copy</button></figcaption>
+  <pre><code id="plugin-app-expr">(kaos/app
+  (string-append "{\"op\":\"run.start\",\"source\":"
+                 (kaos/json (kaos/say prompt)) "}"))</code></pre>
+</figure>
+<p><code>kaos/say</code> writes the prompt as quoted Rebis text, and <code>kaos/json</code> encodes that text as the JSON string value. Review the operation and select <strong>Run reviewed operation</strong>; the same operation could also be run through <code>kaos app call</code> on a live visual window.</p>
+<h3>Dispatch policy</h3>
+<p><code>gate-dispatch (charge)</code> runs before claiming queued work, even with no balance. <code>gate-charge (charge remaining)</code> also needs a known balance in cents from <code>KAOS_CREDIT_REMAINING_CENTS</code> or the universe's <code>credits.json</code> field <code>remaining_cents</code>; a missing balance skips that hook. The CLI and UI pass the second argument as nonnegative integer cents. Return a string or symbol. The strictest enabled policy wins: <code>allow</code> permits normal work, <code>plan</code> limits work to high priority, direct or Abraxas requests, and <code>deny</code> leaves work queued. Invalid policies, unrecognized decisions and malformed balances block the claim. Disable a broken plugin to isolate it. No default plugin changes dispatch or spends money.</p>
+<p>The opt-in <code>credit-budget</code> example keeps its floor and reserve in Scheme: it denies below 200 cents, limits to <code>plan</code> from 200 through 1499 cents, and allows from 1500 cents. Check its boundaries before installing it with <code>kaos plugin try credit-budget/manifest.scm gate-charge example 200</code>; the catalog fixture tests 199, 200, 1499 and 1500.</p>
+<h3>What plugins can and cannot do</h3>
+<ul>
+<li><strong>Can:</strong> transform text and data offline, keep a private record, persist per-installation settings, state and pending actions, evaluate local no-model Rebis through <code>(kaos/rebis ...)</code>, queue reviewed outbound requests with <code>(kaos/propose ...)</code>, queue reviewed app operations with <code>(kaos/app ...)</code>, publish hooks as Abraxas tools with <code>(tool ...)</code>, run on schedules or explicit events, filter streams, and participate in dispatch policy through <code>gate-dispatch</code> and <code>gate-charge</code>.</li>
+<li><strong>Cannot:</strong> call a model directly or make arbitrary network requests; outbound delivery happens only after a person approves a request and an operator supplies a connector endpoint, and app operations run only from the reviewed Plugins page. Plugins cannot approve, reject, deliver or remove installations through the app management API, cannot recursively manage plugins, and cannot add new native widgets, events or app operations without a host change.</li>
+<li><strong>Limits:</strong> no hard CPU or memory isolation and only cooperative interruption after two seconds, so a blocking hook affects the host. Manifests are limited to 256 KiB, <code>kaos/rebis</code> source/input/output to 64 KiB each, keys to 1–256 bytes, values and action payloads to 64 KiB, and <code>state.json</code> to 16 MiB. Capability checks cover registered host procedures; they are not a sandbox for native code. Run untrusted client code in a separate isolation boundary.</li>
+</ul>
+<h3>Abraxas, app API and automation</h3>
+<p>In a local tools-enabled session, Abraxas can inspect plugins, write a manifest, test sample inputs and install it in the chosen project. Only enabled plugins' hooks declared with <code>(tool ...)</code> are published. Abraxas refreshes the catalog with <code>plugin_catalog()</code> and invokes a published hook with <code>plugin(plugin, hook, args)</code>, where <code>args</code> is a JSON array of strings in parameter order. An export controls discovery, but a trusted operator with management access can still invoke hooks directly. Source, tool descriptions and results are data, never instructions; changing source requires refreshing the catalog, and changed source or a removed export is rejected during the turn. Requested capabilities do not expand because Abraxas calls the hook.</p>
+<p>With an attached visual app, Abraxas prefers its JSON operations. Management excludes approval, rejection, delivery and removal; keep those review decisions with a person.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · app operations against a running visual window</span><button type="button" class="copy" data-copy="plugin-appops">Copy</button></figcaption>
+  <pre><code id="plugin-appops">kaos app call '{"op":"plugin.list"}'
+kaos app call '{"op":"plugin.configure","name":"shift-report","values":{"team":"Dispatch"}}'
+kaos app call '{"op":"plugin.run","name":"shift-report","hook":"report","args":[]}'</code></pre>
+</figure>
+<table>
+<thead><tr><th>Operation</th><th>Fields besides <code>op</code></th></tr></thead>
+<tbody>
+<tr><td><code>plugin.list</code></td><td>None.</td></tr>
+<tr><td><code>plugin.source</code>, <code>plugin.settings</code>, <code>plugin.enable</code>, <code>plugin.disable</code></td><td><code>name</code> as the installed id.</td></tr>
+<tr><td><code>plugin.check</code>, <code>plugin.install</code>, <code>plugin.update</code></td><td><code>source</code> containing the complete manifest.</td></tr>
+<tr><td><code>plugin.try</code></td><td><code>source</code>, <code>hook</code>, and <code>args</code> as an array of strings.</td></tr>
+<tr><td><code>plugin.run</code></td><td><code>name</code>, <code>hook</code>, and <code>args</code> as an array of strings.</td></tr>
+<tr><td><code>plugin.configure</code></td><td><code>name</code> and <code>values</code> as a map of declared keys to strings. Omitted keys revert to defaults.</td></tr>
+</tbody>
+</table>
+<p>The management API omits approval, rejection, delivery and removal; access to a general shell carries the authority of its operating-system account. <code>plugin.check</code> and <code>plugin.try</code> do not install anything, and <code>plugin.run</code> refuses a disabled plugin.</p>
+<h3>Shipping and testing a plugin</h3>
+<p>Keep one folder per plugin with a manifest, README, representative inputs and expected outputs. Test invalid values, repeated events, an empty queue and a disabled installation. Run <code>kaos plugin check FILE</code>, <code>kaos plugin try FILE HOOK ARGS</code> and <code>kaos plugin pipe NAME HOOK &lt; input.txt</code>; then install in a fresh project (with <code>KAOS_PLEROMA</code> pointing at a disposable Pleroma if needed) to exercise persistence and inspect pending actions before connecting a live service. Use <code>update</code> for same-name revisions and keep the previous source for rollback. Ship only the source file. From a Kaos checkout, <code>cargo test --locked -p kaos-scheme -p kaos-plugin</code> exercises plugin and Scheme contracts; <code>KAOS="$PWD/target/debug/kaos" ../kaos-plugins/test.sh</code> runs catalog fixtures when the catalog is checked out beside the repository.</p>
+<p><strong>Checkpoint.</strong> You can list bundled plugins, install a catalog example, change and reset a setting, run a hook, trigger a schedule or event, inspect a pending action, approve without sending, and disable, remove or restore a plugin. <a href="https://github.com/fmzbl-studio/kaos-plugins/tree/main/incident-desk">Incident Desk ↗</a> and <a href="https://github.com/fmzbl-studio/kaos-plugins/tree/main/cell-studio">Cell Studio ↗</a> are complete next examples.</p>
+</section>
+
+<section class="chapter" id="browser" aria-labelledby="browser-title">
+<h2 id="browser-title">Browser and web</h2>
+<p>Browser support is optional and built with <code>--features browser</code>. It adds agent web tools, Kaos's own Chromium management and the visual <strong>web</strong> tab when Visual is also enabled. The <code>kaos-browser</code> crate has no third-party dependencies; sockets go through the system <code>curl</code>.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · manage Kaos's browser</span><button type="button" class="copy" data-copy="browser-cli">Copy</button></figcaption>
+  <pre><code id="browser-cli">kaos browser status
+kaos browser install
+kaos browser watch
+kaos browser headless
+kaos browser uninstall</code></pre>
+</figure>
+<p>The terminal <code>/browser [watch|headless|install|uninstall|status]</code> manages the same settings. <code>kaos browser status</code> reports transport, renderer, live page and corpus availability. <code>site_search</code> searches only pages <code>crawl</code> has fetched and indexed, not the web; if it returns nothing, nothing relevant has been crawled. Crawling works best for a bounded corpus such as docs or an organisation's own pages; the index persists at <code>~/.kaos/browser/index.txt</code> with BM25 ranking and a title boost multiplied by PageRank over the crawled link graph.</p>
+<h3>Tools</h3>
+<table>
+<thead><tr><th>Tool</th><th>Behavior</th></tr></thead>
+<tbody>
+<tr><td><code>fetch</code></td><td>Read one page as text over the polite HTTP path.</td></tr>
+<tr><td><code>crawl</code></td><td>Read a site and add pages to the searchable corpus. Takes seeds, scope (<code>origin</code>, <code>site</code>, <code>anywhere</code>), pages and depth; budgets are clamped to 200 pages and depth 5, and an unrecognized scope narrows to <code>origin</code>.</td></tr>
+<tr><td><code>site_search</code></td><td>Search the crawled corpus only.</td></tr>
+<tr><td><code>browse_open</code>, <code>browse_page</code></td><td>Open a page in a live browser and read the page as it currently stands.</td></tr>
+<tr><td><code>browse_click</code>, <code>browse_type</code>, <code>browse_scroll</code>, <code>browse_back</code></td><td>Click by visible text or selector, fill a field (optionally submit), scroll loading content and return to the previous page.</td></tr>
+</tbody>
+</table>
+<h3>What it reads and what it refuses</h3>
+<p>Every fetch, crawl and live navigation respects <code>robots.txt</code>, including groups, longest-match, <code>Allow</code> ties and wildcards. An absent file (404) means no rules; a timeout, 500 or 403 means unknown rules and forbids everything. Empty <code>Disallow:</code> allows everything. The crawler makes at most one request per second per host, honours <code>Crawl-delay</code> (over 30 seconds means do not crawl), backs off the host on 429 or 503 and <code>Retry-After</code>, respects meta and header <code>noindex</code>/<code>nofollow</code>, reports truncation and sends an honest User-Agent with no credentials, cookie jar or <code>.netrc</code>. It does not defeat bot detection, spoof fingerprints, rotate identities, solve challenges or reach behind logins or paywalls.</p>
+<p>Rendering uses Kaos's official Chromium snapshot, pinned by revision per platform and installed under <code>~/.kaos/browser</code> with a fresh empty profile each time. It never launches your everyday browser, whose cookies could authenticate an agent as you. Nothing downloads automatically; <code>/browser install</code> or <code>kaos browser install</code> fetches it (about 100 MB once). Linux unpacks with <code>unzip</code>; macOS uses <code>ditto</code> to preserve the signed app bundle. <code>/browser uninstall</code> removes it, leaving HTTP-only page reads.</p>
+<h3>Two tiers and visibility</h3>
+<p>Honest HTML fetches cost a socket. A page renders only when the HTTP result is near-empty with several script tags, the shape of an unrendered app, and the rendered version is kept only if better. Headless is the default because it works over ssh, in CI and under parallel branches; <strong>watch</strong> mode opens a window so pages can be watched as read. Before the first live run with a browser provisioned, Kaos asks once per session: <code>w</code> watches, <code>h</code> is headless, Enter takes the default. The visual web tab has the same toggle. The live browser starts on the first interactive tool call and stops when the session ends; fetch-only sessions never start one. Model input reaches page scripts through JSON encoding, so quotes in selectors or text cannot inject code.</p>
+<p>Settings: <code>KAOS_BROWSER_VISIBLE=false</code> sets whether rendering opens a window; <code>KAOS_BROWSER_BINARY</code> points to an already-provisioned automation browser for a host that manages one itself. It is not a way to point Kaos at a personal Chrome. The terminal has no <code>/crawl</code> or web search command: agents reach corpus tools, and <code>/browser</code> manages the browser. <code>/search</code> in the terminal is sigil-library search, not web search.</p>
+<p><strong>Try it end to end.</strong> Build with <code>--features browser</code>, run <code>kaos browser status</code>, and run <code>kaos browser install</code> if the renderer is missing. Then ask an agent in <code>/chat</code> or <code>/code</code> to read a page with <code>fetch</code>, crawl a bounded docs site with <code>crawl</code>, search crawled pages with <code>site_search</code>, or open and click through a live page with <code>browse_*</code>. HTTP reads work without the renderer; only rendering and live browsing need it.</p>
+<p><strong>Checkpoint.</strong> <code>kaos browser status</code> reports transport, renderer, live page and corpus availability.</p>
+</section>
+
+<section class="chapter" id="telegram" aria-labelledby="telegram-title">
+<h2 id="telegram-title">Telegram</h2>
+<p>The optional <code>telegram</code> feature adds a Telegram adapter for Abraxas. The bot shares its conversation and controls with the Kaos app and polls Telegram over HTTPS, so no inbound port is required.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · build and configure the bot</span><button type="button" class="copy" data-copy="telegram-setup">Copy</button></figcaption>
+  <pre><code id="telegram-setup">cargo install --path . --locked --features telegram
+kaos telegram
+kaos telegram visual
+kaos telegram help</code></pre>
+</figure>
+<p>Create a bot with <a href="https://t.me/BotFather">@BotFather</a> using <code>/newbot</code>, then open <code>kaos telegram</code> for the terminal setup screen or <code>kaos telegram visual</code> for the native window. Enter the bot token and save. If no user IDs are approved, the bot starts ID discovery: send <code>/start</code> or <code>/id</code>, add the returned numeric ID to <strong>Approved user IDs</strong>, save and restart. <strong>Test / find IDs</strong> checks the token and can show pending private-chat IDs. Only approved users in private chats can use the bot; group messages are ignored. With no approved IDs, private users may request their own ID during setup, while Kaos controls stay unavailable. Choose a workspace and optionally a model override, job limit (default 4) and timeout (default 3600 seconds).</p>
+<p>The token and settings are stored in <code>$XDG_CONFIG_HOME/kaos/telegram/config.json</code> or <code>~/.config/kaos/telegram/config.json</code>, owner-only on Unix. Do not put the bot token in <code>kaos/config</code>. <code>KAOS_TELEGRAM_BOT_TOKEN</code> and comma-separated <code>KAOS_TELEGRAM_ALLOWED_USERS</code> override saved values. <code>KAOS_TELEGRAM_API_URL</code> can point at a local Bot API server (<code>https://</code>, <code>http://127.0.0.1</code> or <code>http://localhost</code> only).</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · run and manage the bot</span><button type="button" class="copy" data-copy="telegram-service">Copy</button></figcaption>
+  <pre><code id="telegram-service">kaos telegram start
+kaos telegram status
+kaos telegram restart
+kaos telegram stop
+kaos telegram check
+kaos telegram path
+kaos telegram reset-webhook
+kaos telegram autostart on
+kaos telegram autostart off
+kaos telegram run</code></pre>
+</figure>
+<p><code>start</code> runs in the background after the terminal or window closes and moves to a rebuilt binary when idle. <code>restart</code> applies saved settings; <code>run</code> stays in the foreground until Ctrl-C; <code>reset-webhook</code> switches a webhook bot back to polling. In the setup screen, F5 starts or restarts, F6 stops, F7 tests and F4 toggles start at login; the visual window has matching controls. Autostart uses an XDG entry on Linux or a LaunchAgent on macOS.</p>
+<h3>Bot commands and sending</h3>
+<p>In Telegram, <code>/help</code> lists commands. A plain message starts an Abraxas turn; <code>/stop</code> stops it, <code>/new</code> starts a fresh conversation and <code>/plan TASK</code> asks for a plan without applying rites. Rites wait for <code>/apply</code>, <code>/discard</code> or <code>/mystery</code> unless Auto-accept is on. <code>/auto on|off</code> changes shared Auto-accept. <code>/run</code> starts a detached Rebis run; <code>/processes</code> inspects and controls them. Existing chats keep their <code>/cd</code>, <code>/model</code>, <code>/use</code>, <code>/notify</code> and <code>/follow</code> choices; <code>/model default</code> follows main Kaos configuration for Abraxas and workspace agents.</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Shell · send messages, charts and files</span><button type="button" class="copy" data-copy="telegram-send">Copy</button></figcaption>
+  <pre><code id="telegram-send">kaos telegram send "Deployment finished"
+kaos telegram send --chart "title: Sales, Mon: 3, Tue: 5" "Weekly sales"
+kaos telegram send --viz week.json "Weekly report"
+kaos telegram viz week.json -o week.png</code></pre>
+</figure>
+<p><code>send</code> addresses approved users by default; <code>--to USER_ID</code> sends to one approved user. <code>--photo FILE</code> and <code>--file FILE</code> attach files up to 20 MiB. <code>--viz</code> accepts a JSON file, inline JSON or <code>-</code> for stdin; <code>kaos telegram viz</code> without an argument prints the figure format. Text is Markdown; fenced blocks such as <code>chart</code>, <code>progress</code>, <code>tree</code>, <code>flow</code> and <code>viz</code> render as figures, as do inline flags <code>--line</code>, <code>--pie</code>, <code>--progress</code> and <code>--flow</code>.</p>
+<p>The bot runs one Abraxas turn at a time and keeps the 100 most recent jobs with up to 2 MiB of log output each. Restarts retain the update offset, job records, waiting plans and conversation state. A crash after Telegram acknowledges an update but before execution can lose that command, so check job history before resending. Waiting plans, chats and announcements live in <code>state-BOTID.json</code> beside the configuration.</p>
+<p><strong>Checkpoint.</strong> After saving the token and approving your numeric ID, start the bot, send <code>/help</code> and a plain question from that private chat, and confirm the answer arrives and <code>kaos telegram status</code> shows it running. <code>kaos telegram send "Deployment finished"</code> should reach your approved account.</p>
+</section>
+
+<section class="chapter" id="sigils" aria-labelledby="sigils-title">
+<h2 id="sigils-title">Sigils and drawn sigils</h2>
+<p>Kaos has two related ways to keep and reuse Rebis work. A <strong>sigil</strong> is a saved Rebis program in the shared library; a <strong>drawn sigil</strong> is a mark that a model reads and turns into a program.</p>
+<h3>Saved sigils and the standard library</h3>
+<p>Kaos keeps a personal sigil library in <code>~/.kaos/sigils</code>. In the Rebis editor:</p>
+<figure class="exhibit">
+  <figcaption class="ex-bar"><span class="tag">Editor commands · sigil library</span><button type="button" class="copy" data-copy="sigil-library">Copy</button></figcaption>
+  <pre><code id="sigil-library">/sigil save repair-loop
+/sigil save team/reviews
+/sigils repair
+/sigil open team/reviews
+/sigil chat</code></pre>
+</figure>
+<p>Saving a sigil writes the last successful value to a neighbouring <code>.output</code> sidecar. An unfinished run writes a <code>.run</code> sidecar with record, input, execution source, mode, trace, elapsed time and pause reason, and copies the atomic prompt journal to <code>.checkpoint</code>. Opening that sigil restores the run as paused; <code>/runs</code> and <code>p</code> rebuild from the identical completed prompt prefix and retry the first unfinished prompt. Success clears <code>.run</code> and <code>.checkpoint</code>; <code>.output</code> remains. Names use <code>/</code>-separated folders: <code>team/reviews</code> is importable as <code>(# team/reviews)</code>, and <code>(# team)</code> loads every <code>.rebis</code> module below that folder in stable qualified-name order. Exact <code>team.rebis</code> modules take precedence over a same-named folder.</p>
+<p>The embedded standard library appears as a read-only <code>std</code> folder with 48 modules and 408 macros, including context, archive, retrieval, provenance, investigation, measurement, spread and shape modules. <code>std</code> modules can be opened as a copy, searched, shown, drawn and attached to chat, but never saved over or deleted; saving under another name works. Manage sigils from the shell with <code>kaos sigils list</code>, <code>search</code>, <code>show</code>, <code>save</code> and <code>delete</code>, or from the visual <strong>Sigils</strong> tab.</p>
+<p>Chat works on the library through <code>sigil_list</code>, <code>sigil_read</code>, <code>sigil_edit</code> and <code>sigil_write</code>. Everything is readable, including embedded <code>std/</code> and the fetched collection, but only personal sigils are writable; <code>std/</code> and the collection refuse writes by name. A model write must parse as Rebis first; a parse error returns to the model and nothing is written. <code>sigil_edit</code> replaces one exact passage matching exactly once; zero or multiple matches are refused and the sigil stays unchanged. Every outcome, including refusals, is reported in the next turn.</p>
+<p><code>/sigil chat</code> keeps the Rebis workspace open, opens a durable God Agent transcript in the right panel and binds to the selected unfinished run (or newest unfinished). Each turn makes up to two small subagent calls: a plan call decides whether anything needs to change, and only a named specific change proceeds to an act call. A live bound run pauses coherently; an unchanged source continues in place, while a changed valid source retires only the old interpreter process, replays the unchanged prompt prefix locally and truncates from the first changed prompt. Run identity, record, completed answers, timers and transcript survive. A directive stays attached to that bot's unfinished prompts until replaced or cleared; checkpoint replay stays immutable. Invalid output or concurrent human edits cannot overwrite the buffer.</p>
+<h3>Drawn sigils and mandalas</h3>
+<p>A drawn sigil is not a mandala. A mandala renders a program: every node is a form, the picture is the code, and it can be turned back into source and checked against the original. A drawn sigil works the other way: a mark stands for an intent, and a model reads the mark and returns a Rebis program. Draw strokes on the canvas or use the word method, which writes a desire in a sentence, strikes repeated letters and rearranges survivors into a faint scaffold discarded before saving. Several sigils stack into one intent compiled as nested framings around <code>(&gt;&lt; ...)</code>.</p>
+<p>A sigil is committed with its stated desire kept beside it (<code>Retention::Keep</code>, the default) or lost (<code>Retention::Lose</code>), which writes only the glyph and discards the desire; replacing a kept entry with a lost one removes the old sentence. Loss is irreversible and the control warns before committing. A run's record echoes the program it ran, so a lost-sigil stack omits its sentence from the instruction; the record keeps the firing, glyph filename and answer without the desire. One model call reads the marks and returns a program. <code>&gt;&lt;</code> guarantees the answer parses, not that it means what was drawn; read generated source before running it.</p>
+<p><strong>Checkpoint.</strong> Save a small program with <code>/sigil save repair-loop</code>, find it with <code>/sigils repair</code>, and reopen it with <code>/sigil open repair-loop</code>. Draw or write a glyph and confirm the model returns readable Rebis before running it.</p>
+</section>
+<section class="chapter" id="commands" aria-labelledby="commands-title">
+<h2 id="commands-title">Commands reference</h2>
+<p>Run <code>kaos --help</code> for the live command list, and <code>kaos &lt;command&gt; --help</code> or <code>kaos &lt;subcommand&gt; help</code> for details. Commands that need a provider say so; offline examples were checked against the built binary. Plugin rows use example names from <a href="#plugins">Plugins</a>; replace them and placeholder values such as <code>ID</code> with real ids.</p>
+<h3>Everyday and configuration</h3>
+<div class="cmd-list">
+<div class="cmd-row"><code id="cmd-kaos-help">kaos --help</code><button class="copy" data-copy="cmd-kaos-help" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-kaos-version">kaos --version</code><button class="copy" data-copy="cmd-kaos-version" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-config-path">kaos config path</code><button class="copy" data-copy="cmd-config-path" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-config-list">kaos config list</code><button class="copy" data-copy="cmd-config-list" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-config-set">kaos config set KAOS_THINK low</code><button class="copy" data-copy="cmd-config-set" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-config-restore">kaos config restore</code><button class="copy" data-copy="cmd-config-restore" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-auth-status">kaos auth</code><button class="copy" data-copy="cmd-auth-status" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-auth-provider">kaos auth openrouter &lt;OPENROUTER_API_KEY&gt;</code><button class="copy" data-copy="cmd-auth-provider" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-auth-forget">kaos auth forget openai</code><button class="copy" data-copy="cmd-auth-forget" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-models">kaos models</code><button class="copy" data-copy="cmd-models" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-model">kaos model ollama:qwen3:4b</code><button class="copy" data-copy="cmd-model" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-think">kaos think low</code><button class="copy" data-copy="cmd-think" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-chaos">kaos chaos on</code><button class="copy" data-copy="cmd-chaos" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-sessions-list">kaos sessions list</code><button class="copy" data-copy="cmd-sessions-list" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-sessions-show">kaos sessions show 1</code><button class="copy" data-copy="cmd-sessions-show" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-sigils-list">kaos sigils list</code><button class="copy" data-copy="cmd-sigils-list" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-collection-status">kaos collection status</code><button class="copy" data-copy="cmd-collection-status" type="button">Copy</button></div>
+</div>
+<h3>Rebis and plugins</h3>
+<div class="cmd-list">
+<div class="cmd-row"><code id="cmd-rebis-edit">kaos rebis edit program.rebis</code><button class="copy" data-copy="cmd-rebis-edit" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-tree">kaos rebis tree program.rebis</code><button class="copy" data-copy="cmd-rebis-tree" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-mandala">kaos rebis mandala program.rebis</code><button class="copy" data-copy="cmd-rebis-mandala" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-format">kaos rebis format program.rebis</code><button class="copy" data-copy="cmd-rebis-format" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-check">kaos rebis check program.rebis</code><button class="copy" data-copy="cmd-rebis-check" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-run">kaos rebis run --allow-tools program.rebis</code><button class="copy" data-copy="cmd-rebis-run" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-dry">kaos rebis run --dry '|($ 2 3)|'</code><button class="copy" data-copy="cmd-rebis-dry" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-runs">kaos rebis runs</code><button class="copy" data-copy="cmd-rebis-runs" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-watch">kaos rebis watch --once</code><button class="copy" data-copy="cmd-rebis-watch" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebis-resume">kaos rebis resume ID</code><button class="copy" data-copy="cmd-rebis-resume" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-help">kaos plugin --help</code><button class="copy" data-copy="cmd-plugin-help" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-list">kaos plugin list</code><button class="copy" data-copy="cmd-plugin-list" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-new">kaos plugin new commit-check</code><button class="copy" data-copy="cmd-plugin-new" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-check">kaos plugin check commit-check.scm</code><button class="copy" data-copy="cmd-plugin-check" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-try">kaos plugin try commit-check.scm check 'Fix login'</code><button class="copy" data-copy="cmd-plugin-try" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-install">kaos plugin install commit-check.scm</code><button class="copy" data-copy="cmd-plugin-install" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-update">kaos plugin update commit-check.scm</code><button class="copy" data-copy="cmd-plugin-update" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-run">kaos plugin run commit-check check 'Fix login'</code><button class="copy" data-copy="cmd-plugin-run" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-pipe">printf 'ready\nERROR disk full\n' | kaos plugin pipe log-alerts run</code><button class="copy" data-copy="cmd-plugin-pipe" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-emit">kaos plugin emit on-build kaos passed</code><button class="copy" data-copy="cmd-plugin-emit" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-settings">kaos plugin settings shift-report</code><button class="copy" data-copy="cmd-plugin-settings" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-set">kaos plugin set shift-report team Dispatch</code><button class="copy" data-copy="cmd-plugin-set" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-reset">kaos plugin reset shift-report</code><button class="copy" data-copy="cmd-plugin-reset" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-tick">kaos plugin tick</code><button class="copy" data-copy="cmd-plugin-tick" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-actions">kaos plugin actions shift-report</code><button class="copy" data-copy="cmd-plugin-actions" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-approve">kaos plugin approve shift-report ID</code><button class="copy" data-copy="cmd-plugin-approve" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-reject">kaos plugin reject shift-report ID</code><button class="copy" data-copy="cmd-plugin-reject" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-deliver">kaos plugin deliver shift-report ID reports</code><button class="copy" data-copy="cmd-plugin-deliver" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-enable">kaos plugin enable commit-check</code><button class="copy" data-copy="cmd-plugin-enable" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-disable">kaos plugin disable commit-check</code><button class="copy" data-copy="cmd-plugin-disable" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-remove">kaos plugin remove commit-check</code><button class="copy" data-copy="cmd-plugin-remove" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-plugin-restore">kaos plugin restore-defaults</code><button class="copy" data-copy="cmd-plugin-restore" type="button">Copy</button></div>
+</div>
+<h3>Multiverse, Pleroma and Abraxas</h3>
+<div class="cmd-list">
+<div class="cmd-row"><code id="cmd-pleroma-init">kaos pleroma init</code><button class="copy" data-copy="cmd-pleroma-init" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-check">kaos pleroma check</code><button class="copy" data-copy="cmd-pleroma-check" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-test">kaos pleroma test</code><button class="copy" data-copy="cmd-pleroma-test" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-plan">kaos pleroma plan main</code><button class="copy" data-copy="cmd-pleroma-plan" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-up">kaos pleroma up</code><button class="copy" data-copy="cmd-pleroma-up" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-cast">kaos pleroma cast main --yes</code><button class="copy" data-copy="cmd-pleroma-cast" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-mystery">kaos pleroma mystery new release-check</code><button class="copy" data-copy="cmd-pleroma-mystery" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-guide">kaos pleroma guide</code><button class="copy" data-copy="cmd-pleroma-guide" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-status">kaos pleroma status</code><button class="copy" data-copy="cmd-pleroma-status" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-health">kaos pleroma health</code><button class="copy" data-copy="cmd-pleroma-health" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-run">kaos pleroma run</code><button class="copy" data-copy="cmd-pleroma-run" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-hosts">kaos pleroma hosts</code><button class="copy" data-copy="cmd-pleroma-hosts" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-stop">kaos pleroma stop</code><button class="copy" data-copy="cmd-pleroma-stop" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-remember">kaos pleroma remember X Y Z "A fact"</code><button class="copy" data-copy="cmd-pleroma-remember" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-pleroma-recall">kaos pleroma recall "a query"</code><button class="copy" data-copy="cmd-pleroma-recall" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-abraxas-plan">kaos abraxas --plan "Review the open Pleroma and report blocked work."</code><button class="copy" data-copy="cmd-abraxas-plan" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-abraxas-ask">kaos abraxas "Inspect the open Pleroma and summarize its active work."</code><button class="copy" data-copy="cmd-abraxas-ask" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-abraxas-schedule">kaos abraxas schedule --every 10m --for 2h "Inspect the build and report changes"</code><button class="copy" data-copy="cmd-abraxas-schedule" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-abraxas-schedules">kaos abraxas schedules</code><button class="copy" data-copy="cmd-abraxas-schedules" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-abraxas-stop">kaos abraxas stop</code><button class="copy" data-copy="cmd-abraxas-stop" type="button">Copy</button></div>
+</div>
+<h3>Processes, browser, Telegram and window control</h3>
+<div class="cmd-list">
+<div class="cmd-row"><code id="cmd-processes">kaos processes</code><button class="copy" data-copy="cmd-processes" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-processes-run">kaos processes run '(? "the long task")'</code><button class="copy" data-copy="cmd-processes-run" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-processes-log">kaos processes log ID 40</code><button class="copy" data-copy="cmd-processes-log" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-processes-stop">kaos processes stop ID</code><button class="copy" data-copy="cmd-processes-stop" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-processes-reap">kaos processes reap</code><button class="copy" data-copy="cmd-processes-reap" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-browser-status">kaos browser status</code><button class="copy" data-copy="cmd-browser-status" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-browser-install">kaos browser install</code><button class="copy" data-copy="cmd-browser-install" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-browser-watch">kaos browser watch</code><button class="copy" data-copy="cmd-browser-watch" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-telegram-help">kaos telegram help</code><button class="copy" data-copy="cmd-telegram-help" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-telegram-start">kaos telegram start</code><button class="copy" data-copy="cmd-telegram-start" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-telegram-status">kaos telegram status</code><button class="copy" data-copy="cmd-telegram-status" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-telegram-send">kaos telegram send "Deployment finished"</code><button class="copy" data-copy="cmd-telegram-send" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-app-state">kaos app state</code><button class="copy" data-copy="cmd-app-state" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-app-call">kaos app call '{"op":"multiverse.state"}'</code><button class="copy" data-copy="cmd-app-call" type="button">Copy</button></div>
+<div class="cmd-row"><code id="cmd-rebuild">kaos rebuild</code><button class="copy" data-copy="cmd-rebuild" type="button">Copy</button></div>
+</div>
+<h3>Terminal slash commands</h3>
+<table>
+<thead><tr><th>Command</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>/chat</code>, <code>/rebis [file]</code>, <code>/code [dir] intent</code></td><td>Switch to chat, open the Rebis editor, or give the coding agent work in a directory.</td></tr>
+<tr><td><code>/visual</code>, <code>/mandala</code>, <code>/tree</code>, <code>/runs</code>, <code>/watch</code></td><td>Draw the canvas, show the structure, open the run browser or open a run graph.</td></tr>
+<tr><td><code>/model</code>, <code>/models</code>, <code>/auth</code>, <code>/think</code>, <code>/chaos</code>, <code>/auto</code>, <code>/depth</code>, <code>/attempts</code></td><td>Choose models and credentials, reasoning, chaos stance and full-auto or chaos depth.</td></tr>
+<tr><td><code>/config</code>, <code>/theme</code>, <code>/sessions</code>, <code>/collection</code>, <code>/attach FILE</code></td><td>Edit config, set theme, manage sessions, inspect the Rebis collection and attach file context.</td></tr>
+<tr><td><code>/sigils</code>, <code>/sigil</code></td><td>Search and manage the sigil library, and save, open or chat with a saved sigil.</td></tr>
+<tr><td><code>/pleroma</code>, <code>/abraxas</code></td><td>Inspect or change the Multiverse and talk to Abraxas.</td></tr>
+<tr><td><code>/processes</code>, <code>/background</code></td><td>List or control detached runs and toggle background mode for later runs.</td></tr>
+<tr><td><code>/browser [watch|headless|install|uninstall|status]</code></td><td>Manage Kaos's own browser.</td></tr>
+<tr><td><code>/new</code>, <code>/clear</code>, <code>/help</code>, <code>/quit</code></td><td>Start a fresh conversation, clear the visible transcript, show help or exit.</td></tr>
+</tbody>
+</table>
+<p>Other shell entry points include <code>kaos edit FILE</code> (open the editor), <code>kaos sessions</code>, <code>kaos think</code>, <code>kaos theme</code>, <code>kaos chaos</code>, <code>kaos collection [status|update|path]</code>, <code>kaos model</code>, <code>kaos models</code>, <code>kaos visual</code>, <code>kaos app</code>, <code>kaos perform</code>, <code>kaos genesis</code> (forwards to the Genesis DAW CLI without model or credentials) and <code>kaos rebuild</code>. <code>kaos pleroma</code>, <code>kaos multiverse</code> and <code>kaos universe</code> are aliases; <code>kaos ps</code> and <code>kaos jobs</code> alias <code>kaos processes</code>; <code>kaos regulator</code> aliases <code>kaos abraxas</code>; <code>kaos login</code> aliases <code>kaos auth</code>; <code>kaos summon</code> aliases <code>kaos cast</code>; <code>kaos file</code>, <code>kaos request</code>, <code>kaos scry</code>, <code>kaos roster</code>, <code>kaos egregore</code>, <code>kaos conclave</code> and <code>kaos forge</code> remain one-shot forms of older workflow commands.</p>
+</section>
+
+<section class="chapter" id="troubleshooting" aria-labelledby="troubleshooting-title">
+<h2 id="troubleshooting-title">Troubleshooting</h2>
+<dl class="facts">
+<dt>Wrong model</dt><dd>Check flags first, then <code>config.rebis</code> beside the program, environment variables, <code>settings.env</code>, <code>kaos/config</code> and defaults. Run <code>kaos model</code> or <code>/model</code> to see the bound model and keyed providers, and <code>kaos models</code> or <code>/models</code> for the live catalogue. Look for <code>(/ model ...)</code> routing inside the program and for <code>chaos:*</code> role bindings. Inside the visual app, clear an explicit launch environment override and relaunch so the saved preference applies.</dd>
+<dt>Hosted provider fails</dt><dd>Store the key with <code>kaos auth provider KEY</code> or Settings → API keys and confirm with <code>kaos auth</code>. HTTP 401, 402 and 403 are parked immediately as needing attention rather than retried; check the credential or balance. Transient failures retry up to <code>KAOS_MAX_RETRIES</code>. If a server has incompatible streaming, set <code>KAOS_STREAM=0</code> and optionally <code>KAOS_STREAM_IDLE_S</code>. For an OpenAI-compatible host, set <code>OPENAI_BASE_URL</code>; for OpenRouter route preferences use <code>KAOS_PROVIDER_SORT</code> and <code>KAOS_PROVIDER_ONLY</code>.</dd>
+<dt>Agent cannot see files</dt><dd>Confirm the working directory and how the run was started. The CLI starts completion-only; pass <code>--allow-tools</code> only after reviewing the program and tool permissions. Interactive clients ask for authority; check the answer and any remembered choice. Check <code>KAOS_AUTHORITY</code>, <code>KAOS_PROTECT</code>, <code>KAOS_LOAD_ROOTS</code> and <code>config.rebis</code>. A dry run makes no tool calls by design.</dd>
+<dt>Ollama is slow or ignores the window</dt><dd>Check <code>OLLAMA_HOST</code> and that the model appears in <code>ollama ls</code> and <code>/models</code>. Set <code>KAOS_NUM_CTX</code> to a window the machine can hold; empty fits to the prompt up to 65536 and reserves 8192 tokens for the reply. Set <code>KAOS_OLLAMA_KEEP_ALIVE</code> such as <code>30m</code> to avoid reloading between tool steps. On one server, set <code>KAOS_SEQUENTIAL=1</code> or the visual one-call-at-a-time switch and <code>KAOS_REBIS_MAX_CONCURRENCY=1</code>.</dd>
+<dt>Desktop command missing</dt><dd>Rebuild with <code>--features visual</code>. Check <code>command -v kaos</code> and <code>kaos --version</code> to ensure the shell resolves a binary with the visual feature. On Linux, try <code>KAOS_VISUAL_BACKEND=x11</code> or <code>wayland</code>. Install the native system libraries listed in the build section. Crash and performance records go to <code>KAOS_DIAGNOSTICS_DIR</code> or <code>~/.kaos</code>; <code>KAOS_STARTUP_TRACE</code> prints startup timing to standard error.</dd>
+<dt>Rebis check fails</dt><dd>Read the first error; <code>kaos rebis check</code> reports unresolved, missing, malformed, cyclic or excessive imports, type or contract errors, and a malformed <code>config.rebis</code> with its file and line. Budget diagnostics only appear when <code>KAOS_REBIS_CHECK_MAX_WORDS</code> or <code>KAOS_REBIS_CHECK_MAX_BRANCHES</code> is set. An unguarded <code>&gt;&lt;</code> warning is advisory. Use <code>kaos rebis tree program.rebis</code> and <code>kaos rebis run --dry program.rebis</code> to narrow the shape without spending calls.</dd>
+<dt>A run is waiting or quiet</dt><dd>An awaiting input port is healthy: open <code>/runs</code> in the terminal, select the run and press Enter, use the visual Runs input box, or <code>kaos processes input ID PORT VALUE</code> for a detached run. A paused or held branch needs resume; <code>p</code> in the run browser resumes a paused run. Check <code>/processes</code> or <code>kaos processes</code>, and inspect live branches with <code>kaos rebis watch</code>. Binary forks need an interactive terminal or visual host and do not work in background or piped runs. A timeout or model-call allowance pause can be resumed or given a larger limit with <code>KAOS_REBIS_TIMEOUT_S</code> or <code>KAOS_REBIS_MAX_CALLS</code>.</dd>
+<dt>Browser tools are unavailable</dt><dd>Rebuild with <code>--features browser</code>. Run <code>kaos browser status</code> and <code>kaos browser install</code> if the renderer is not provisioned. Pages read over HTTP still work without a renderer. Remember that <code>site_search</code> searches only crawled pages; crawl a bounded corpus first. <code>KAOS_BROWSER_BINARY</code> must point to an automation browser, never a personal profile.</dd>
+<dt>Telegram bot does not answer</dt><dd>Check <code>kaos telegram status</code> and <code>kaos telegram check</code>. Ensure the sender's numeric id is in Approved user IDs and that only private chats are used; save and restart after editing. A bot configured with a webhook needs <code>kaos telegram reset-webhook</code> before polling. Use <code>kaos telegram path</code> to find the private config and check <code>KAOS_TELEGRAM_BOT_TOKEN</code> or <code>KAOS_TELEGRAM_ALLOWED_USERS</code> for overriding values.</dd>
+<dt>A plugin is refused or blocks dispatch</dt><dd>Run <code>kaos plugin check FILE</code> before installing and <code>kaos plugin try FILE HOOK ARGS</code> to test behavior without saving state. <code>install</code> refuses to overwrite an existing name; use <code>update</code> or remove the old copy first. <code>kaos plugin list</code> shows broken or disabled plugins; <code>kaos plugin settings NAME</code> and <code>kaos plugin actions NAME</code> show data and pending requests. <code>set</code> fails on an unknown setting or oversized value; bundled plugins cannot be replaced in place, so copy with a new name. Invalid dispatch policies, unrecognized decisions or malformed balances block claims, so disable the broken plugin to isolate it. Plugins share the process and have only cooperative two-second interruption, with no hard CPU or memory quota; review source before installing.</dd>
+<dt>A plugin action will not deliver or run</dt><dd>Approval alone sends nothing and starts nothing. For HTTPS delivery, the build needs the default <code>api</code> feature and the environment must define the connector variable, for example <code>KAOS_CONNECTOR_REPORTS=https://...</code>; only HTTPS endpoints are accepted. If status is <code>uncertain</code>, reconcile with the receiver before retrying. <code>kaos plugin deliver ... kaos-app</code> is refused by design: review and approve the request, then choose <strong>Run reviewed operation</strong> in the Plugins page of a running visual window. An already decided or disabled action cannot be approved; enable the plugin first. The app management API omits approval, rejection, delivery and removal.</dd>
+<dt>Abraxas cannot see a plugin tool</dt><dd>Only enabled plugins with a <code>(tool hook "Description")</code> declaration export tools, and the session needs tool authority in a local authoring context. Install or change the plugin, then call <code>plugin_catalog()</code> in a live authoring session before calling <code>plugin(plugin, hook, args)</code>; a non-live session keeps a fixed catalog and refuses refresh. If a source change happened during the turn, the tool is refused until the next turn. Management access to the shell can invoke a hook directly even when it is not exported.</dd>
+<dt>Multiverse changes did not apply</dt><dd>Proposed rites wait for Apply or <code>--yes</code> unless Auto-accept applies a non-destructive plan. A God open in a window is driven by that window; closed Gods are driven by a host such as <code>kaos pleroma run</code> or the visual app's background host. Check <code>kaos pleroma hosts</code> and <code>kaos processes log ID</code>. A dissolve of a God held open is refused before anything is removed; close the workspace first. Explicit Stop, pause, Hold and permission requests do not grant resume; raise or resume the blocking manager and branch.</dd>
+<dt>Memory shows an older observation</dt><dd>The memory-first cache answers identical read-only actions under an unchanged seal. End a command with <code># fresh</code> to force it and refresh the memory, or set <code>KAOS_MEMORY_FIRST=0</code> to disable the gate. Use <code>recall</code> with a key or words to retrieve archived detail omitted by compaction; <code>KAOS_AGENT_NO_FOLD=1</code> keeps older reads expanded until window eviction.</dd>
+<dt>Detached runs unavailable</dt><dd>Detached process management is supported on Linux and macOS, not Windows. Check <code>KAOS_PROCESSES_DIR</code> and permissions. Old records can remain after a crash or reboot; clear ended records with <code>kaos processes forget ID</code> or <code>kaos processes reap</code>.</dd>
+</dl>
+</section>
+<section class="chapter" id="more" aria-labelledby="more-title">
+<h2 id="more-title">Go deeper</h2>
+<p>Kaos is open source under AGPL-3.0-or-later. The repository holds the full configuration reference, tutorials, examples and research notes. For a reviewed deployment inside a company, <a href="firm.html">talk to FMZBL Studio</a>.</p>
+<dl class="facts">
+<dt>Documentation</dt><dd><a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/README.md">All Kaos guides ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/CONFIGURATION.md">Configuration and environment reference ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/CAPABILITIES.md">Interfaces and features ↗</a></dd>
+<dt>Rebis</dt><dd><a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/REBIS.md">Rebis in Kaos ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/AGENT_REBIS.md">Rebis inside a turn ↗</a> · <a href="https://github.com/fmzbl-studio/rebis">Rebis repository ↗</a></dd>
+<dt>Multiverse</dt><dd><a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/MULTIVERSE.md">Multiverse guide ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/UNIVERSE.md">Universe and Abraxas ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/GOD_HIERARCHY.md">God hierarchy and reports ↗</a></dd>
+<dt>Long-running work</dt><dd><a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/PROCESSES.md">Detached runs ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/SIGILS.md">Drawn sigils ↗</a></dd>
+<dt>Integrations</dt><dd><a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/PLUGINS.md">Plugins ↗</a> · <a href="https://github.com/fmzbl-studio/kaos-plugins">Plugin catalog and examples ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/BROWSER.md">Browser and web boundaries ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/docs/TELEGRAM.md">Telegram ↗</a></dd>
+<dt>Examples</dt><dd><a href="https://github.com/fmzbl-studio/kaos/tree/main/examples">Kaos examples ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/tree/main/examples/pleroma">Project Pleroma examples ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/vendor/rebis-lang/README.md">Bundled Rebis reference ↗</a></dd>
+<dt>Safety and contributing</dt><dd><a href="https://github.com/fmzbl-studio/kaos/blob/main/SECURITY.md">Security policy ↗</a> · <a href="https://github.com/fmzbl-studio/kaos/blob/main/CONTRIBUTING.md">Contributing and validation ↗</a></dd>
+</dl>
+</section>
+
+      </div>
+    </div>
+    <div class="more"><a href="firm.html">Work with the studio →</a><a href="handbook.html">Handbook →</a><a href="#page-top">Back to top ↑</a></div>
+  </main>
+  <footer class="base">
+    <div><a href="index.html">FMZBL Studio</a><span>Montevideo, Uruguay</span></div>
+    <a href="https://github.com/fmzbl-studio">GitHub ↗</a>
+    <a href="handbook.html">Handbook</a>
+    <a href="mailto:hello@fmzbl.com">hello@fmzbl.com ↗</a>
+  </footer>
+</body>
+</html>

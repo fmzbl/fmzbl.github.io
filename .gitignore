@@ -1,0 +1,12 @@
+# Local studio files
+/private/
+/office/
+.env
+.env.*
+*.xlsx
+*.docx
+*.pptx
+/FMZBL-STUDIO.zip
+
+# Local installer copies in the artwork archive
+/assets/pieces/balenaEtcher-linux-x64-2.1.4*
