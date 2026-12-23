@@ -1,0 +1,4 @@
+# Source artwork stays in Git. It is not served or packaged with the public site.
+exclude:
+  - tools
+  - README.md

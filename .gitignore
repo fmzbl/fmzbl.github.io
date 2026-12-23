@@ -1,0 +1,16 @@
+# Local studio files
+/private/
+/office/
+.env
+.env.*
+*.xlsx
+*.docx
+*.pptx
+/FMZBL Studio-STUDIO.zip
+
+# Source artwork stays outside this repository
+/assets/pieces/
+/assets/scans/
+
+# Rust sandbox build cache
+/sandbox/target/
